@@ -285,7 +285,7 @@ $('#exs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const E=+b
  if(key in res)return;
  if(ex.type==='mc'){const ok=+b.dataset.k===it[2];res[key]=ok;
   const gap=$('#g'+key),right=it[1][it[2]],mine=it[1][+b.dataset.k];
-  if(gap){b.parentNode.remove();if(it[5])$('#m'+key).innerHTML=model('Variante con otra persona (el verbo no cambia):',it[5]);gap.className='gap full';gap.innerHTML=ok?`<span class="good">${esc(right)}</span>`:`<span class="bad">${esc(mine)}</span> <span class="good">${esc(right)}</span>`;
+  if(gap){b.parentNode.remove();$('#m'+key).innerHTML=model('Se dice:',it[0].replace('___',right));gap.className='gap full';gap.innerHTML=ok?`<span class="good">${esc(right)}</span>`:`<span class="bad">${esc(mine)}</span> <span class="good">${esc(right)}</span>`;
    fb.className='fb '+(ok?'ok':'ko');fb.textContent=ok?'✓ '+it[3]:`✗ No es «${mine}». `+it[3]}
   else{b.parentNode.querySelectorAll('button').forEach(x=>{x.disabled=true;x.classList.toggle('sel',x===b)});
    fb.className='fb '+(ok?'ok':'ko');fb.textContent=(ok?'✓ ':'✗ ')+it[3];if(it[4])$('#m'+key).innerHTML=model('Se dice:',it[4])}
