@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El verbo gustar</title>
+<meta name="claude:search" content="Actividad interactiva de español para aprender el verbo gustar en tres fases: descubrir la regla a partir de frases, ver la regla explicada con un constructor de oraciones y practicar con ejercicios corregidos al momento. Frases hechas de fichas de colores, como piezas de una oración. Gramática de ELE, nivel A1-A2.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: maestro cercano, claro, sin ruido; para alumnos de collège (sirve también a dys).
+   IDEA: la oración como fichas de colores que se encajan, como en un juego de construcción.
+   PICTURE: la frase en fichas grandes (pronombre, verbo, lo que gusta) arriba de cada fase.
+   COLOUR and TYPE: paleta de hispaprofe: fondo #f4f9fc, azul cielo #0b8ad1 (pronombre), coral #e0566e (verbo), lila #6a5ad8 (lo que gusta), tinta #143a4f; Nunito.
+   LAYOUT: tres pestañas en fila (Descubre · Regla · Practica), una columna de 880px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f9fc,#0f2533);--ink:light-dark(#143a4f,#eaf7fe);--mute:light-dark(#5a7a8c,#93b4c6);
+--card:light-dark(#ffffff,#16303f);--line:light-dark(#c9ebfc,#2a4a5c);
+--pro:light-dark(#0b8ad1,#4fbff5);--verb:light-dark(#e0566e,#e97a8c);--obj:light-dark(#6a5ad8,#b9a6f2);
+--pro-bg:light-dark(#eaf7fe,#123b52);--verb-bg:light-dark(#fdeaef,#43202b);--obj-bg:light-dark(#ece5ff,#2b2650);
+--ok:light-dark(#18988a,#6fd6c4);--ok-bg:light-dark(#e4f5ef,#123d38);--bad:light-dark(#d93a3a,#ff9f87);--sol:#f5ce3d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:880px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px) 64px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+h2{font-size:26px;line-height:1.15;margin:36px 0 10px;text-wrap:balance}
+h3{font-size:19px;margin:24px 0 8px}
+p{margin:0 0 12px;max-width:68ch}.mute{color:var(--mute)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 8px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}
+.tabs a{flex:1 1 160px;text-decoration:none;color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-weight:600;min-height:44px}
+.tabs a small{display:block;color:var(--mute);font-weight:400;font-size:14px}
+.tabs a{background:var(--card)}.tabs a[aria-current=page]{border-color:var(--pro);background:var(--pro-bg)}
+section[hidden]{display:none}
+.strip{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:18px 0;padding:18px;border-radius:18px;background:var(--card)}
+.tile{border-radius:12px;padding:8px 14px 10px;background:var(--card);border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
+.tile b{display:block;font-size:clamp(20px,4vw,28px);line-height:1.2}
+.tile span{font-size:13px;color:var(--mute)}
+.t-pro{background:var(--pro-bg);border-color:var(--pro);box-shadow:0 3px 0 var(--pro)}.t-pro b{color:var(--pro)}
+.t-verb{background:var(--verb-bg);border-color:var(--verb);box-shadow:0 3px 0 var(--verb)}.t-verb b{color:var(--verb)}
+.t-obj{background:var(--obj-bg);border-color:var(--obj);box-shadow:0 3px 0 var(--obj)}.t-obj b{color:var(--obj)}
+.t-ton{border-style:dashed;box-shadow:none}.t-ton.off{display:none}
+.pro{color:var(--pro);font-weight:700}.verb{color:var(--verb);font-weight:700}.obj{color:var(--obj);font-weight:700}
+button,.btn{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 14px;cursor:pointer}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--pro);outline-offset:2px}
+button.sel{border-color:var(--pro);background:var(--pro-bg)}
+button.main{background:var(--pro);border-color:var(--pro);color:#fff;font-weight:700;padding:10px 20px;box-shadow:0 3px 0 #0f6fa8}
+button:disabled{opacity:.55;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.card{background:var(--card);border-radius:16px;padding:16px 18px;margin:12px 0}
+.sort{display:grid;gap:8px;margin:12px 0}
+.sort{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.sort .s{display:flex;flex-direction:column;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px}
+.sort .s p{margin:0;font-size:19px}
+.sort .s .row{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sort .s .row button{font-size:18px;font-weight:800;color:var(--verb);background:var(--verb-bg);border-color:var(--verb);box-shadow:0 3px 0 var(--verb)}
+.sort .s .row button:disabled{box-shadow:none}
+.sort .s.ok{border-color:var(--ok);background:var(--ok-bg)}
+.sort .s.sg .obj{color:light-dark(#8a7cec,#cfc3ff)}.sort .s.sg .verb{color:light-dark(#e0566e,#f2a0ae)}
+.sort .s.pl .obj{color:light-dark(#3d2c9e,#9d8bff)}.sort .s.pl .verb{color:light-dark(#a3223e,#ff6f86)}.sort .s.ko{border-color:var(--bad)}
+.gap{display:inline-block;min-width:4.2em;border-bottom:3px dashed var(--verb);text-align:center}
+.gap.full{border-bottom-color:transparent;font-weight:800}
+@media(prefers-reduced-motion:no-preference){.gap.full{animation:in .3s ease-out}@keyframes in{from{transform:translateY(8px);opacity:0}}}
+.model{margin:10px 0 0;padding:12px 16px;border-radius:12px;background:var(--ok-bg);border:2px solid var(--ok)}
+.model span{display:block;font-size:14px;color:var(--mute);margin-bottom:2px}
+.model b{display:block;font-size:clamp(20px,3.6vw,24px);line-height:1.3;color:var(--ink)}
+.why{margin:0;padding:10px 12px;border-radius:12px;background:var(--verb-bg);border-left:4px solid var(--verb);font-size:16px;line-height:1.5}
+.sort .s .blank{display:inline-block;min-width:4.2em;border-bottom:3px dashed var(--verb);text-align:center}
+.fb{min-height:1.6em;font-weight:600;margin:6px 0}.fb.ok{color:var(--ok)}.fb.ko{color:var(--bad)}
+textarea{width:100%;font:inherit;font-size:16px;border:2px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);color:var(--ink);min-height:90px}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--mute);font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.bad{color:var(--bad);text-decoration:line-through}.good{color:var(--ok);font-weight:600}
+.ex{border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0}
+.ex .q{font-size:20px;margin:4px 0 10px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:8px;border:2px dashed var(--line);border-radius:12px;margin:8px 0}
+.score{font-size:clamp(28px,6vw,40px);font-weight:700}
+.next{display:flex;justify-content:flex-end;margin-top:28px}
+@media(prefers-reduced-motion:no-preference){.tile{transition:transform .25s}.tile.pop{transform:translateY(-4px)}}
+@media(max-width:600px){body{font-size:16px}.tabs{position:static}.strip{padding:12px}table{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Me gusta, me gustan</h1>
+<p class="mute">Tres pasos: primero descubres tú la regla, luego la comprobamos y al final practicas.</p>
+<nav class="tabs" aria-label="Fases">
+<a href="#descubre" data-f="descubre">1. Descubre<small>Observa y saca tu regla</small></a>
+<a href="#regla" data-f="regla">2. La regla<small>Compruébala y constrúyela</small></a>
+<a href="#practica" data-f="practica">3. Practica<small>Ejercicios con corrección</small></a>
+</nav>
+
+<section id="f-descubre">
+<div class="strip" aria-hidden="true">
+<div class="tile"><b>A Lucía</b><span>¿?</span></div><div class="tile"><b>le</b><span>¿?</span></div><div class="tile"><b>gustan</b><span>¿?</span></div><div class="tile"><b>los gatos</b><span>¿?</span></div>
+</div>
+<h2>Paso A · Mira el verbo</h2>
+<p>Lee cada frase. ¿Dice <b>gusta</b> o <b>gustan</b>? Elige. Fíjate bien en lo que viene <b>después</b> del verbo.</p>
+<div class="sort" id="sortA"></div>
+<p class="fb" id="fbA" aria-live="polite"></p>
+
+<h2>Paso B · ¿De qué depende?</h2>
+<p>Compara las frases con <b>gusta</b> y las frases con <b>gustan</b>. El verbo cambia según…</p>
+<div class="row" id="hypo"></div>
+<p class="fb" id="fbB" aria-live="polite"></p>
+
+<h2>Paso C · ¿Y la persona?</h2>
+<p>En las frases aparece una palabrita delante del verbo. Une cada persona con su palabrita. Ojo: hay dos personas que no salen en las frases.</p>
+<div id="match"></div>
+<p class="fb" id="fbC" aria-live="polite"></p>
+
+<h2>Paso D · Tu regla</h2>
+<p>Escribe con tus palabras cuándo se dice <b>gusta</b>, cuándo <b>gustan</b>, y qué palabra va delante.</p>
+<textarea id="mine" placeholder="Se dice «gusta» cuando… Se dice «gustan» cuando…"></textarea>
+<p class="mute" style="font-size:14px">Se guarda solo en este navegador.</p>
+<div class="next"><button class="main" data-go="regla">Comprobar mi regla →</button></div>
+</section>
+
+<section id="f-regla" hidden>
+<h2 style="margin-top:12px">La regla</h2>
+<div class="card" id="yourRule" hidden><b>Tu regla:</b> <span id="yourRuleTxt"></span></div>
+<div class="grid2">
+<div class="card"><h3 style="margin-top:0">1. El verbo mira a <span class="obj">lo que gusta</span></h3>
+<p><span class="verb">gusta</span> + una cosa: <i>me gusta <span class="obj">el chocolate</span></i></p>
+<p><span class="verb">gusta</span> + un verbo: <i>me gusta <span class="obj">bailar</span></i></p>
+<p style="margin:0"><span class="verb">gustan</span> + varias cosas: <i>me gustan <span class="obj">los perros</span></i></p></div>
+<div class="card"><h3 style="margin-top:0">2. <span class="pro">El pronombre</span> dice a quién</h3>
+<table><thead><tr><th>Énfasis (opcional)</th><th>Pronombre (obligatorio)</th></tr></thead><tbody id="ptab"></tbody></table></div>
+</div>
+<h3>Constrúyela tú</h3>
+<p>Elige una persona y algo que guste. Mira cómo cambian las fichas.</p>
+<div class="strip" id="bStrip">
+<div class="tile t-ton" id="tTon"><b id="wTon"></b><span>énfasis · opcional</span></div>
+<div class="tile t-pro"><b id="wPro"></b><span>pronombre</span></div>
+<div class="tile t-verb"><b id="wVerb"></b><span>verbo</span></div>
+<div class="tile t-obj"><b id="wObj"></b><span>lo que gusta</span></div>
+</div>
+<p id="why" aria-live="polite"></p>
+<div class="row" id="bPer" role="group" aria-label="Persona"></div>
+<div class="row" id="bObj" role="group" aria-label="Lo que gusta"></div>
+<div class="row"><button id="bNeg" aria-pressed="false">Añadir «no»</button><button id="bTon" aria-pressed="true">Quitar el énfasis</button></div>
+<h3>Errores típicos</h3>
+<div class="grid2">
+<div class="card"><span class="bad">Yo gusto el fútbol.</span><br><span class="good">(A mí) me gusta el fútbol.</span><p class="mute" style="margin:6px 0 0">«Gustar» no funciona como «aimer».</p></div>
+<div class="card"><span class="bad">A mí gusta el fútbol.</span><br><span class="good">A mí me gusta el fútbol.</span><p class="mute" style="margin:6px 0 0">El pronombre nunca se quita.</p></div>
+<div class="card"><span class="bad">Me gustan bailar y cantar.</span><br><span class="good">Me gusta bailar y cantar.</span><p class="mute" style="margin:6px 0 0">Con verbos, siempre «gusta».</p></div>
+<div class="card"><span class="bad">A mi me gusta…</span><br><span class="good">A mí me gusta…</span><p class="mute" style="margin:6px 0 0">«mí» con tilde; «ti», sin tilde.</p></div>
+</div>
+<div class="next"><button class="main" data-go="practica">A practicar →</button></div>
+</section>
+
+<section id="f-practica" hidden>
+<h2 style="margin-top:12px">Practica</h2>
+<p>Cuatro ejercicios. Cada respuesta se corrige al momento.</p>
+<div id="exs"></div>
+<div class="card" id="total" aria-live="polite"></div>
+<div class="row"><button id="reset">Empezar de nuevo</button></div>
+</section>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* ---------- navegación ---------- */
+const model=(l,t)=>`<div class="model">${l?`<span>${esc(l)}</span>`:''}<b>${esc(t)}</b></div>`;
+const PH=['descubre','regla','practica'];
+function show(){const h=location.hash.slice(1);const f=PH.includes(h)?h:'descubre';
+ PH.forEach(p=>{$('#f-'+p).hidden=p!==f;document.querySelector(`.tabs a[data-f=${p}]`).toggleAttribute('aria-current',p===f);
+  if(p===f)document.querySelector(`.tabs a[data-f=${p}]`).setAttribute('aria-current','page')});
+ if(f==='regla'){const r=($('#mine').value||'').trim();$('#yourRule').hidden=!r;$('#yourRuleTxt').textContent=r}}
+addEventListener('hashchange',()=>{show();scrollTo(0,0)});
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.go});
+
+/* ---------- fase 1 ---------- */
+const CORPUS=[
+ ['A mí me','el chocolate.','gusta','No es «gustan»: «el chocolate» es una sola cosa (fíjate en «el», que es singular). «Gustan» sirve para varias cosas.'],
+ ['A Lucía le','los gatos.','gustan','No es «gusta»: «los gatos» son varios gatos (fíjate en «los» y en la -s final). «Gusta» sirve para una sola cosa.'],
+ ['¿A ti te','bailar?','gusta','No es «gustan»: «bailar» no es una cosa, es un verbo (termina en -ar). Un verbo cuenta como una sola acción.'],
+ ['A nosotros nos','las vacaciones.','gustan','No es «gusta»: «las vacaciones» está en plural (fíjate en «las» y en la -s final).'],
+ ['A mis padres les','la música clásica.','gusta','¡Cuidado con la trampa! «Mis padres» son dos personas, pero el verbo no mira a la persona. Mira lo que viene después: «la música clásica» es una sola cosa (fíjate en «la»).'],
+ ['A mí no me','los lunes.','gustan','No es «gusta»: «los lunes» son muchos lunes (fíjate en «los» y en la -s final). El «no» no cambia nada en el verbo.'],
+ ['A vosotros os','jugar al fútbol.','gusta','¡Cuidado con la trampa! «Vosotros» son varias personas, pero el verbo no mira a la persona. «Jugar» es un verbo (termina en -ar): cuenta como una sola acción.'],
+ ['A Hugo le','los videojuegos.','gustan','No es «gusta»: «los videojuegos» son varios (fíjate en «los» y en la -s final). Aunque Hugo es una sola persona, lo que le gusta son varias cosas.']];
+const doneA=new Set();
+$('#sortA').innerHTML=CORPUS.map((c,i)=>`<div class="s" id="sA${i}"><p>${esc(c[0])} <span class="blank">&nbsp;</span> ${esc(c[1])}</p><span class="row"><button data-a="${i}" data-v="gusta">gusta</button><button data-a="${i}" data-v="gustan">gustan</button></span><p class="why" id="wA${i}" aria-live="polite" hidden></p></div>`).join('');
+$('#sortA').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.a,c=CORPUS[i],row=$('#sA'+i);
+ if(b.dataset.v===c[2]){row.className='s ok '+(c[2]==='gusta'?'sg':'pl');row.querySelector('p').innerHTML=`${esc(c[0])} <span class="verb">${c[2]}</span> <span class="obj">${esc(c[1])}</span>`;row.querySelector('.row').remove();$('#wA'+i).hidden=true;doneA.add(i)}
+ else{row.className='s ko';const w=$('#wA'+i);w.hidden=false;w.textContent=c[3]+' Prueba otra vez.';return}
+ $('#fbA').className='fb ok';$('#fbA').textContent=doneA.size===CORPUS.length?'¡Todas bien! Mira los colores de las palabras: claros con «gusta», oscuros con «gustan». ¿Qué tienen en común las palabras oscuras?':`${doneA.size} de ${CORPUS.length}`};
+
+const HYPO=[['de la persona que habla (yo, tú, él…)',0,'No: en «A mí me gusta el chocolate» y «A mí no me gustan los lunes» la persona es la misma, pero el verbo cambia.'],
+ ['de lo que gusta: una cosa o varias',1,'¡Eso es! El verbo concuerda con lo que gusta (en lila). Y con un verbo como «bailar», siempre gusta.'],
+ ['de si la frase es negativa',0,'No: «A mí no me gustan los lunes» lleva «gustan», y «No nos gusta el frío» lleva «gusta». El «no» no cambia nada.']];
+$('#hypo').innerHTML=HYPO.map((h,i)=>`<button data-h="${i}">${esc(h[0])}</button>`).join('');
+$('#hypo').onclick=e=>{const b=e.target.closest('button');if(!b)return;const h=HYPO[b.dataset.h];
+ $('#hypo').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));$('#fbB').className='fb '+(h[1]?'ok':'ko');$('#fbB').textContent=h[2]};
+
+const PERS=[
+ ['A mis padres','les','Búscalo en el paso A:','A mis padres les gusta la música clásica.'],
+ ['A ti','te','Búscalo en el paso A:','¿A ti te gusta bailar?'],
+ ['A Hugo y a Lucía','les','Son dos personas, como «mis padres». Mira esta frase del paso A:','A mis padres les gusta la música clásica.'],
+ ['A mí','me','Búscalo en el paso A:','A mí me gusta el chocolate.'],
+ ['A mi profesora','le','Es una sola persona, como Lucía o Hugo. Mira esta frase del paso A:','A Lucía le gustan los gatos.'],
+ ['A vosotros','os','Búscalo en el paso A:','A vosotros os gusta jugar al fútbol.'],
+ ['A nosotros','nos','Búscalo en el paso A:','A nosotros nos gustan las vacaciones.']];
+const PRO_OPTS=['me','te','le','nos','os','les'];
+const matched={};
+const WHO={me:'«yo» (a mí)',te:'«tú» (a ti)',le:'una sola persona: él o ella (a Lucía, a Hugo)',nos:'«nosotros»: yo y otras personas',os:'«vosotros»: tú y otras personas',les:'varias personas: ellos o ellas (a mis padres)'};
+$('#match').innerHTML=PERS.map((p,i)=>`<div class="row" style="align-items:center"><b style="min-width:10em">${p[0]} →</b>${rnd(PRO_OPTS,i*5+7).map(o=>`<button data-m="${i}" data-o="${o}">${o}</button>`).join('')}</div><div class="why" id="wC${i}" aria-live="polite" hidden></div>`).join('');
+$('#match').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.m,ok=PERS[i][1]===b.dataset.o;
+ const w=$('#wC'+i);
+ if(ok){matched[i]=1;w.hidden=true;b.parentNode.querySelectorAll('button').forEach(x=>{x.disabled=x!==b;x.classList.toggle('sel',x===b)})}
+ else{const o=b.dataset.o;w.hidden=false;w.innerHTML=esc(`No: «${o}» es para ${WHO[o]}. ${PERS[i][2]}`)+model('',PERS[i][3]);b.disabled=true;return}
+ const n=Object.keys(matched).length;$('#fbC').className='fb '+(ok?'ok':'ko');
+ $('#fbC').textContent=ok?(n===PERS.length?'¡Completo! Busca estas palabritas en las frases del paso A.':`Bien (${n}/${PERS.length}).`):'Busca esa persona en las frases del paso A.'};
+
+$('#mine').value=store.get('gustar.regla')||'';$('#mine').oninput=()=>store.set('gustar.regla',$('#mine').value);
+
+/* ---------- fase 2 ---------- */
+const SUJ=[['A mí','me'],['A ti','te'],['A él / ella / usted','le'],['A nosotros/as','nos'],['A vosotros/as','os'],['A ellos / ellas / ustedes','les']];
+$('#ptab').innerHTML=SUJ.map(s=>`<tr><td>${s[0]}</td><td class="pro">${s[1]}</td></tr>`).join('');
+const OBJ=[['el chocolate','s'],['los perros','p'],['bailar','i'],['las matemáticas','p'],['la pizza','s'],['ir al cine','i']];
+const st={p:0,o:0,neg:false,ton:true};
+$('#bPer').innerHTML=SUJ.map((s,i)=>`<button data-p="${i}">${s[0]}</button>`).join('');
+$('#bObj').innerHTML=OBJ.map((o,i)=>`<button data-o="${i}">${o[0]}</button>`).join('');
+function build(){const s=SUJ[st.p],o=OBJ[st.o],v=o[1]==='p'?'gustan':'gusta';
+ const pro=(st.neg?'no ':'')+s[1];
+ $('#tTon').classList.toggle('off',!st.ton);$('#wTon').textContent=s[0];
+ $('#wPro').textContent=st.ton?pro:pro[0].toUpperCase()+pro.slice(1);$('#wVerb').textContent=v;$('#wObj').textContent=o[0];
+ $('#why').innerHTML=`<span class="verb">${v}</span> porque <span class="obj">${esc(o[0])}</span> ${o[1]==='p'?'son varias cosas (plural)':o[1]==='i'?'es un verbo (infinitivo)':'es una sola cosa (singular)'}; <span class="pro">${s[1]}</span> porque es ${esc(s[0].toLowerCase())}.${st.neg?' El «no» va delante del pronombre.':''}`;
+ document.querySelectorAll('#bPer button').forEach(b=>b.classList.toggle('sel',+b.dataset.p===st.p));
+ document.querySelectorAll('#bObj button').forEach(b=>b.classList.toggle('sel',+b.dataset.o===st.o));
+ $('#bNeg').textContent=st.neg?'Quitar «no»':'Añadir «no»';$('#bNeg').setAttribute('aria-pressed',st.neg);
+ $('#bTon').textContent=st.ton?'Quitar el énfasis':'Poner el énfasis';$('#bTon').setAttribute('aria-pressed',st.ton);
+ document.querySelectorAll('#bStrip .tile').forEach(t=>{t.classList.add('pop');setTimeout(()=>t.classList.remove('pop'),250)})}
+$('#bPer').onclick=e=>{const b=e.target.closest('button');if(b){st.p=+b.dataset.p;build()}};
+$('#bObj').onclick=e=>{const b=e.target.closest('button');if(b){st.o=+b.dataset.o;build()}};
+$('#bNeg').onclick=()=>{st.neg=!st.neg;build()};$('#bTon').onclick=()=>{st.ton=!st.ton;build()};
+build();
+
+/* ---------- fase 3 ---------- */
+const EX=[
+ {t:'1. ¿Gusta o gustan?',type:'mc',items:[
+  ['A mi hermano le ___ los coches.',['gusta','gustan'],1,'«los coches» son varios: gustan.','','Me gustan los coches.'],
+  ['A mis padres les ___ mucho el jazz.',['gusta','gustan'],0,'Lo que gusta es «el jazz» (una cosa). Los padres no cambian el verbo.','','Me gusta mucho el jazz.'],
+  ['Nos ___ nadar en el mar.',['gusta','gustan'],0,'«nadar» es un verbo: siempre gusta.','','A ti te gusta nadar en el mar.'],
+  ['Me ___ la pizza y la pasta.',['gusta','gustan'],1,'Son dos cosas (la pizza + la pasta): gustan.','','A nosotros nos gustan la pizza y la pasta.'],
+  ['A mis amigas les ___ las series de Netflix.',['gusta','gustan'],1,'«las series» es plural: gustan.','','Me gustan las series de Netflix.'],
+  ['No me ___ levantarme temprano.',['gusta','gustan'],0,'«levantarme» es un verbo: gusta.','','A mi hermana no le gusta levantarse temprano.'],
+  ['¿Os ___ las clases de español?',['gusta','gustan'],1,'«las clases» es plural: gustan.','','¿Te gustan las clases de español?']]},
+ {t:'2. ¿Qué pronombre falta?',type:'mc',items:[
+  ['A mí ___ encanta leer novelas.',['mi','me','le'],1,'A mí → me. «mi» no va delante del verbo.'],
+  ['¿A ti ___ gustan las películas de miedo?',['ti','os','te'],2,'A ti → te.'],
+  ['A Elena y a Marcos ___ gusta cocinar.',['le','les','nos'],1,'Dos personas → les.'],
+  ['A mi hermano y a mí ___ gustan los cómics.',['les','me','nos'],2,'Mi hermano + yo = nosotros → nos.'],
+  ['A usted ___ gusta el té, ¿verdad?',['te','le','lo'],1,'Usted funciona como él/ella → le.'],
+  ['¿A ti y a tu hermana ___ gusta el verano?',['os','les','te'],0,'Tú + tu hermana = vosotros → os.']]},
+ {t:'3. ¿Está bien o mal?',type:'mc',items:[
+  ['Yo gusto los perros.',['Bien','Mal'],1,'«Gustar» no va con «yo».','Me gustan los perros.'],
+  ['A mis primos les gusta el baloncesto.',['Bien','Mal'],0,'Correcto: lo que gusta es «el baloncesto» (una cosa). Los primos no cambian el verbo.'],
+  ['A Sara gustan los caballos.',['Bien','Mal'],1,'Falta el pronombre «le».','A Sara le gustan los caballos.'],
+  ['¿Os gusta las fiestas?',['Bien','Mal'],1,'«las fiestas» es plural.','¿Os gustan las fiestas?'],
+  ['Nos gusta cantar y bailar.',['Bien','Mal'],0,'Correcto: con verbos, siempre «gusta», aunque sean dos.'],
+  ['A mi me gusta el chocolate.',['Bien','Mal'],1,'Falta la tilde en «mí».','A mí me gusta el chocolate.'],
+  ['A ti te gustan los videojuegos.',['Bien','Mal'],0,'Correcto: a ti → te; los videojuegos → gustan.']]},
+ {t:'4. Ordena la frase (¡sobra una palabra!)',type:'ord',items:[
+  ['A ti te gustan los perros','tú, los perros','gusta'],
+  ['A Marta no le gusta el café','Marta, el café, frase negativa','gustan'],
+  ['Nos gusta ir a la playa','nosotros, ir a la playa','gustan'],
+  ['A mis abuelos les gustan las flores','mis abuelos, las flores','le']]}];
+const res={};
+function rnd(a,seed){const o=a.slice();let x=seed*9301+49297;for(let i=o.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=x%(i+1);[o[i],o[j]]=[o[j],o[i]]}return o}
+function renderEx(){
+ $('#exs').innerHTML=EX.map((ex,e)=>`<div class="ex"><h3 style="margin-top:0">${ex.t}</h3>${ex.items.map((it,i)=>ex.type==='mc'
+  ?`<div class="q" id="q${e}_${i}"><p style="margin:0 0 6px">${esc(it[0]).replace('___',`<span class="gap" id="g${e}_${i}">&nbsp;</span>`)}</p><div class="row" style="margin:0">${it[1].map((o,k)=>`<button data-e="${e}" data-i="${i}" data-k="${k}">${esc(o)}</button>`).join('')}</div><p class="fb" id="f${e}_${i}"></p><div id="m${e}_${i}"></div></div>`
+  :`<div class="q" id="q${e}_${i}"><p class="mute" style="margin:0;font-size:15px">Pista: ${esc(it[1])}</p><div class="bank" id="ans${e}_${i}" aria-label="Tu frase"></div><div class="row">${rnd(it[0].split(' ').concat(it[2]),i+3).map(w=>`<button data-e="${e}" data-i="${i}" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div><div class="row"><button data-e="${e}" data-i="${i}" data-undo="1">Borrar</button></div><p class="fb" id="f${e}_${i}"></p><div id="m${e}_${i}"></div></div>`).join('')}</div>`).join('');
+ tally()}
+function tally(){const tot=EX.reduce((a,x)=>a+x.items.length,0),done=Object.keys(res).length,ok=Object.values(res).filter(Boolean).length;
+ $('#total').innerHTML=`<span class="score">${ok} / ${tot}</span><p style="margin:4px 0 0">${done<tot?`Llevas ${done} de ${tot} respondidas.`:ok>=tot-2?'¡Excelente! Dominas «gustar».':ok>=tot/2?'Bien. Repasa la fase 2 para los fallos.':'Vuelve a la fase 2 y mira otra vez las fichas de colores.'}</p>`}
+$('#exs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const E=+b.dataset.e,I=+b.dataset.i,key=E+'_'+I,ex=EX[E],it=ex.items[I],fb=$('#f'+key);
+ if(key in res)return;
+ if(ex.type==='mc'){const ok=+b.dataset.k===it[2];res[key]=ok;
+  const gap=$('#g'+key),right=it[1][it[2]],mine=it[1][+b.dataset.k];
+  if(gap){b.parentNode.remove();if(it[5])$('#m'+key).innerHTML=model('Variante con otra persona (el verbo no cambia):',it[5]);gap.className='gap full';gap.innerHTML=ok?`<span class="good">${esc(right)}</span>`:`<span class="bad">${esc(mine)}</span> <span class="good">${esc(right)}</span>`;
+   fb.className='fb '+(ok?'ok':'ko');fb.textContent=ok?'✓ '+it[3]:`✗ No es «${mine}». `+it[3]}
+  else{b.parentNode.querySelectorAll('button').forEach(x=>{x.disabled=true;x.classList.toggle('sel',x===b)});
+   fb.className='fb '+(ok?'ok':'ko');fb.textContent=(ok?'✓ ':'✗ ')+it[3];if(it[4])$('#m'+key).innerHTML=model('Se dice:',it[4])}
+  tally();return}
+ const bank=$('#ans'+key);
+ if(b.dataset.undo){bank.textContent='';b.closest('.q').querySelectorAll('[data-w]').forEach(x=>x.disabled=false);fb.textContent='';return}
+ const w=document.createElement('span');w.className='tile';w.textContent=b.dataset.w;bank.append(w);b.disabled=true;
+ const words=[...bank.children].map(x=>x.textContent);
+ if(words.length===it[0].split(' ').length){const ok=words.join(' ')===it[0];res[key]=ok;
+  b.closest('.q').querySelectorAll('button').forEach(x=>x.disabled=true);
+  fb.className='fb '+(ok?'ok':'ko');fb.textContent=ok?'✓ ¡Bien ordenada!':'✗ No es el orden correcto.';if(!ok)$('#m'+key).innerHTML=model('Se dice:',it[0]+'.');tally()}};
+$('#reset').onclick=()=>{for(const k in res)delete res[k];renderEx();$('#exs').scrollIntoView({behavior:'smooth'})};
+renderEx();
+show();
+}
+</script>
+</body>
+</html>

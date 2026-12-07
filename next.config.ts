@@ -13,6 +13,13 @@ const nextConfig: NextConfig = {
       { source: "/corregir/:intentoId", destination: "/pendientes/:intentoId", permanent: false },
     ];
   },
+  // Actividades fijas de public/actividades servidas sin «.html» en la dirección:
+  // reescritura, no redirección, para que la barra muestre la dirección limpia.
+  async rewrites() {
+    return [
+      { source: "/actividades/gustar", destination: "/actividades/gustar.html" },
+    ];
+  },
 };
 
 export default nextConfig;
