@@ -18,6 +18,7 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       { source: "/actividades/gustar", destination: "/actividades/gustar.html" },
+      { source: "/actividades/louvre", destination: "/actividades/louvre.html" },
     ];
   },
 };

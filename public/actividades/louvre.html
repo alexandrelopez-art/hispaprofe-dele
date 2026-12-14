@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>El Louvre ya no cuesta igual para todos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f9fc,#0f2533);--ink:light-dark(#143a4f,#eaf7fe);--mute:light-dark(#4f6f81,#9dbccd);
+--card:light-dark(#fff,#16303f);--line:light-dark(#c9ebfc,#2a4a5c);
+--sky:light-dark(#0878b8,#4fbff5);--sky-bg:light-dark(#eaf7fe,#123b52);
+--coral:light-dark(#c93f58,#f08d9d);--coral-bg:light-dark(#fdeaef,#43202b);
+--lila:light-dark(#6a5ad8,#b9a6f2);--lila-bg:light-dark(#ece5ff,#2b2650);
+--ok:light-dark(#0f7569,#6fd6c4);--ok-bg:light-dark(#e4f5ef,#123d38)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Nunito,system-ui,sans-serif}
+main,header,nav{max-width:880px;margin:auto;padding:0 20px}
+header{padding-top:36px}h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+h2{font-size:1.6rem;line-height:1.25;margin:32px 0 8px}h3{font-size:1.15rem;margin:0 0 8px}
+p{margin:0 0 12px}.mute{color:var(--mute)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+button,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px 16px;font-weight:600;min-height:44px}
+button:hover{border-color:var(--sky)}:focus-visible{outline:3px solid var(--lila);outline-offset:2px}
+button:disabled{opacity:.55;cursor:default}
+nav button[aria-selected=true],.main{background:var(--sky);border-color:var(--sky);color:light-dark(#fff,#0f2533)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}
+.item{padding:14px 0;border-top:1px solid var(--line)}.item:first-of-type{border-top:0}
+.frase{font-size:1.1rem;margin:0 0 8px}.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops button{font-weight:600;text-align:left}
+.hueco{display:inline-block;min-width:2.2em;text-align:center;border-bottom:3px solid var(--sky);color:var(--sky);font-weight:800}
+.hueco.ok{color:var(--ok);border-color:var(--ok);min-width:0}
+.ops .mal{border-color:var(--coral);background:var(--coral-bg)}
+.fb{margin:10px 0 0;padding:10px 14px;border-radius:10px;background:var(--coral-bg)}.fb.ok{background:var(--ok-bg)}
+.fb:empty{display:none}
+.noticia{font-size:1.15rem;line-height:1.9}.noticia button{all:unset;cursor:pointer;border-radius:6px;padding:1px 2px}
+.noticia button:hover{background:var(--sky-bg)}.noticia button:focus-visible{outline:3px solid var(--lila)}
+.noticia .si{background:var(--ok-bg);color:var(--ok);font-weight:800}.noticia .no{background:var(--coral-bg)}
+.chip{display:inline-block;background:var(--lila-bg);border-radius:10px;padding:4px 12px;margin:0 6px 8px 0}
+.reto{font-size:1.35rem;line-height:1.4;font-weight:600;background:var(--sky-bg);border-radius:12px;padding:20px;margin:12px 0}
+textarea{width:100%;min-height:260px;padding:14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);resize:vertical}
+input[type=text]{width:10em;max-width:100%;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg)}
+ul,ol{margin:0 0 12px;padding-left:1.3em}.lista{list-style:none;padding:0}.lista li.ok{color:var(--ok);font-weight:600}
+.carta{border-left:5px solid var(--lila);padding-left:16px}audio{width:100%;margin-top:10px}
+.fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.pie{display:flex;justify-content:flex-end;margin:24px 0 60px}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header><h1>El Louvre ya no cuesta igual para todos</h1>
+<p class="mute">Español B2 para profesionales del turismo. Una noticia, un debate y un correo, con el oído puesto en <b>ie</b>.</p></header>
+<nav role="tablist" aria-label="Partes de la lección" id="nav"></nav>
+<main>
+
+<section data-t="Hoy">
+<h2>Orden del día</h2>
+<p>Una hora, cinco partes. Al terminar sabrás explicar un cambio de precio a un cliente, por teléfono y por escrito, sin tropezar con <b>ie</b>.</p>
+<div id="orden"></div>
+</section>
+
+<section data-t="Sonido">
+<h2>¿E, ie o ei?</h2>
+<p class="mute" id="aviso" hidden>Tus grabaciones solo salen de este navegador si pulsas «Enviar». Se guardan en el Drive privado de tu profesor, que las escucha y prepara la corrección con ayuda de una inteligencia artificial.</p>
+<p>Graba esta frase antes de empezar. La escucharás otra vez al final.</p>
+<div class="card"><p class="reto">Prefiero que el cliente tenga tiempo y no pierda dinero.</p><div data-rec="antes"></div></div>
+<div class="card"><h3>Descubre</h3><p>Completa la palabra española. Fíjate en la portuguesa, pero no te fíes siempre de ella.</p><div id="descubre"></div></div>
+<div class="card"><h3>Formula la regla</h3><div id="regla"></div></div>
+<div class="card" id="reglaVista" hidden><h3>La regla</h3>
+<ul><li>El <b>ei</b> portugués suele ser <b>e</b> en español: <i>janeiro → enero, solteiro → soltero</i>.</li>
+<li>La <b>e</b> portuguesa con acento a veces se abre en <b>ie</b>: <i>terra → tierra, vento → viento</i>. No siempre: <i>mesa → mesa</i>.</li>
+<li>Unas pocas palabras sí llevan <b>ei</b>: <i>aceite, peine, veinte</i>.</li>
+<li>En <b>ie</b>, la i es muy breve y la fuerza cae en la <b>e</b>. Ya lo dices en italiano: <i>piede, vieni, ieri</i>.</li></ul>
+<p>Dilo en cadena: <b>ro → fiero → prefiero</b>. Después: <b>piede → pie → piedra</b>.</p></div>
+<div class="card"><h3>Practica con «preferir»</h3><p>El diptongo aparece y desaparece. ¿Qué vocal falta?</p><div id="preferir"></div></div>
+</section>
+
+<section data-t="Noticia">
+<h2>La noticia</h2>
+<p>Léela en voz alta. Después toca todas las palabras que tienen <b>ie</b>.</p>
+<div class="card"><p class="noticia" id="noticia"></p><p id="caza" aria-live="polite"><b></b></p><p class="fb" id="cazaFb" aria-live="polite"></p>
+<p class="mute">Texto adaptado a partir de <a href="https://www.euronews.com/2026/01/14/paris-louvre-leads-french-museums-in-raising-entry-fees-for-non-europeans">Euronews</a>, 14 de enero de 2026. Las tarifas pueden haber cambiado: consulta la web del museo antes de informar a un cliente.</p></div>
+<div class="card"><h3>¿Qué dice exactamente el texto?</h3><div id="comprension"></div></div>
+<div class="card"><h3>Cuéntala tú</h3><p>Resume la noticia en tres frases, sin mirar el texto. Usa al menos cuatro palabras:</p>
+<span class="chip">tiene</span><span class="chip">cliente</span><span class="chip">dinero</span><span class="chip">siempre</span><span class="chip">siguiente</span><span class="chip">primero</span><span class="chip">también</span><div data-rec="resumen"></div></div>
+</section>
+
+<section data-t="Debate">
+<h2>Habla</h2>
+<div class="card"><h3>Si cambiara la situación…</h3><p>Escribe el verbo en la forma correcta.</p><div id="subj"></div></div>
+<div class="card"><h3>Defiende tu opinión</h3><p>Saca una pregunta. Da dos razones y un ejemplo de tu trabajo.</p>
+<p class="reto" id="pregunta" aria-live="polite">¿Prefieres un precio único o que paguen más los visitantes de fuera?</p><button class="main" id="otraP">Sacar otra pregunta</button>
+<p style="margin-top:16px"><span class="chip">Prefiero que…</span><span class="chip">No creo que…</span><span class="chip">Si yo fuera…</span><span class="chip">Entiendo que…, pero…</span><span class="chip">No me parece justo que…</span></p></div>
+<div class="card"><h3>Cliente difícil</h3><p>Tu profesor es el cliente. Escúchalo, cálmalo y ofrécele dos soluciones. Tenéis cinco minutos.</p>
+<p class="reto" id="rol" aria-live="polite">«He venido desde São Paulo y nadie me avisó de que iba a pagar más que un italiano. ¡Esto es una vergüenza!»</p>
+<div class="fila"><button id="otroR">Cambiar de cliente</button><button class="main" id="crono">Empezar 5:00</button></div></div>
+</section>
+
+<section data-t="Mensaje">
+<h2>Un correo profesional</h2>
+<div class="card carta"><p><b>De:</b> Lucía Ferreyra, agencia Rumbo Sur (Buenos Aires)<br><b>Asunto:</b> Visita al Louvre del viernes</p>
+<p>Buenos días:</p><p>Tenemos un grupo de 24 adultos argentinos y nos gustaría contratar una visita guiada al Louvre este viernes por la mañana. Entendemos que la entrada cuesta 22 euros por persona y que iremos todos juntos. ¿Nos lo puede confirmar?</p><p>Un saludo cordial,<br>Lucía Ferreyra</p></div>
+<div class="card"><h3>¿Qué frase enviarías?</h3><div id="registro"></div></div>
+<div class="card"><h3>Responde a Lucía</h3><p>Escribe entre 100 y 120 palabras. Corrige sus dos errores con tacto y propón una solución.</p>
+<p><span class="chip">Le agradezco…</span><span class="chip">Lamento informarle de que…</span><span class="chip">Le propondría que dividiéramos…</span><span class="chip">Quedo pendiente de…</span></p>
+<label for="correo"><b>Tu respuesta</b></label><textarea id="correo" lang="es" spellcheck="false"></textarea>
+<p class="mute"><b id="npal">0</b> palabras. El borrador se guarda solo en este navegador.</p>
+<ul class="lista" id="check"></ul><p class="fb" id="ei" aria-live="polite"></p>
+<div class="fila"><button class="main" id="enviarT" hidden>Enviar el correo al profesor</button><button id="copiar">Copiar el correo</button><button id="verModelo" disabled>Ver un modelo (desde 80 palabras)</button></div>
+<div id="modelo" class="carta" style="margin-top:20px" hidden><p>Estimada Lucía:</p><p>Le agradezco su mensaje y el interés de su agencia.</p><p>Lamento informarle de que la tarifa ha cambiado: los visitantes que no residen en el Espacio Económico Europeo pagan ahora 28 euros por persona si vienen en grupo con guía. Además, cada grupo tiene un límite de veinte personas, de modo que no podríamos entrar todos juntos.</p><p>Le propondría que dividiéramos a sus clientes en dos grupos de doce, con una hora de diferencia. Si lo prefiere, también podemos buscar otro día con más disponibilidad.</p><p>¿Sería tan amable de confirmarme qué opción les conviene? En cuanto tenga su respuesta, le enviaré el presupuesto definitivo.</p><p>Quedo pendiente de sus noticias.</p><p>Un cordial saludo,</p></div></div>
+<div class="card"><h3>Ahora, como nota de voz</h3><p>Lee tu correo en voz alta, con calma. Cuida cada <b>ie</b>.</p><div data-rec="correo"></div></div>
+</section>
+
+<section data-t="Cierre">
+<h2>Antes y después</h2>
+<div class="card"><p class="reto">Prefiero que el cliente tenga tiempo y no pierda dinero.</p><div data-rec="despues"></div>
+<div id="compara" hidden><p style="margin-top:16px"><b>Así sonaba al empezar:</b></p><audio controls id="audioAntes"></audio></div>
+<p style="margin-top:16px">¿Qué ha cambiado? ¿Qué palabra se te resiste todavía?</p></div>
+<div class="card"><h3>Tus tres palabras</h3><p>Elige las tres que más te cuestan y di una frase con cada una.</p><div class="ops" id="tres"></div><p class="fb ok" id="tresFb" aria-live="polite"></p></div>
+<div class="card" id="entrega" hidden><h3>Entrega</h3><p>Envía lo que falte: grabaciones, correo y respuestas.</p><button class="main" id="enviarTodo">Enviar todo al profesor</button><p class="fb" id="entregaFb" aria-live="polite"></p></div>
+<div class="card"><h3>Para casa</h3><p>Graba un audio de WhatsApp de un minuto. Un cliente italiano viaja a París con su familia y te pregunta cuánto paga en el Louvre. Explícale qué cambia para él, qué no cambia y qué visita le recomiendas.</p><p>Incluye tus tres palabras difíciles y una frase con <b>«prefiero que…»</b> o <b>«si prefiere…»</b>.</p></div>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const mezcla=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const guarda=(k,v)=>{try{localStorage.setItem(k,v)}catch{}},lee=k=>{try{return localStorage.getItem(k)||''}catch{return''}};
+
+/* orden del día: [minutos, qué se consigue, ejercicios] */
+const ORDEN=[[12,'Distinguir e, ie y ei',['Grabar la frase inicial','Descubrir la vocal que falta','Formular la regla','Practicar con «preferir»']],
+[13,'Entender y contar una noticia',['Leer en voz alta y cazar los ie','Verdadero, falso o no se dice','Resumen oral en tres frases']],
+[15,'Opinar y calmar a un cliente',['Completar frases con subjuntivo','Defender una opinión','Juego de rol: el cliente difícil']],
+[14,'Responder a una agencia',['Elegir la frase adecuada','Escribir el correo','Leerlo como nota de voz']],
+[6,'Comparar y cerrar',['Grabar otra vez la frase inicial','Elegir tus tres palabras','Corrección y tarea']]];
+/* pestañas */
+const secs=$$('section');
+function ir(i,subir=true){secs.forEach((s,j)=>s.hidden=j!==i);$$('#nav button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));if(subir)scrollTo({top:0});if(i===5)compara()}
+secs.forEach((s,i)=>{const b=el('button','',i?`${i}. ${s.dataset.t}`:s.dataset.t);b.setAttribute('role','tab');b.onclick=()=>ir(i);$('#nav').append(b);s.setAttribute('role','tabpanel');
+ if(i<secs.length-1){const p=el('div','pie'),n=el('button','main',`Seguir: ${secs[i+1].dataset.t}`);n.onclick=()=>ir(i+1);p.append(n);s.append(p)}});
+
+ORDEN.forEach(([min,meta,ej],i)=>{const c=el('div','card'),h=el('h3','',`${i+1}. ${secs[i+1].dataset.t}: ${meta.toLowerCase()}`),u=el('ul'),b=el('button','','Ir a esta parte');ej.forEach(x=>u.append(el('li','',x)));b.setAttribute('aria-label',`Ir a ${secs[i+1].dataset.t}`);b.onclick=()=>ir(i+1);c.append(h,el('p','mute',`${min} minutos`),u,b);$('#orden').append(c)});
+
+/* ejercicios de elegir: f lleva ___ ; ops = {opción: explicación}; ok = correcta */
+const fallos=[];
+function elegir(caja,items,fin){let hechos=0;mezcla(items).forEach(it=>{
+ const d=el('div','item'),p=el('p','frase'),o=el('div','ops'),fb=el('p','fb');fb.setAttribute('aria-live','polite');
+ const [a,b]=it.f.split('___');p.append(a);let h;if(b!==undefined){h=el('span','hueco','…');p.append(h,b)}
+ if(it.pt)p.append(el('span','mute',`  (portugués: ${it.pt})`));
+ const ops=it.fijo?Object.keys(it.ops):mezcla(Object.keys(it.ops));
+ ops.forEach(k=>{const btn=el('button','',k);btn.onclick=()=>{fb.textContent=it.ops[k];
+  if(k===it.ok){fb.className='fb ok';if(h){h.textContent=k;h.classList.add('ok');o.remove()}else{[...o.children].forEach(x=>{x.disabled=true});btn.disabled=false;btn.onclick=null;btn.style.borderColor='var(--ok)'}
+   if(++hechos===items.length&&fin)fin()}
+  else{fb.className='fb';btn.classList.add('mal');fallos.push(`${it.f} → ${k}`)}};o.append(btn)});
+ d.append(p,o,fb);caja.append(d)})}
+
+const V=(f,pt,ok,bien,e,ie,ei)=>({f,pt,ok,fijo:true,ops:{e:ok==='e'?bien:e,ie:ok==='ie'?bien:ie,ei:ok==='ei'?bien:ei}});
+const pocas='Pocas palabras españolas llevan ei, y esta no es una de ellas.';
+elegir($('#descubre'),[
+ V('t___mpo','tempo','ie','Tiempo: la e portuguesa se ha abierto en ie.','Se acerca al portugués, pero en español esta e tónica se abre.','','Has puesto las vocales al revés: la i va delante y es muy breve.'),
+ V('prim___ro','primeiro','e','Primero: el ei portugués se queda en una sola e.','','Aquí no hay diptongo. Busca una solución más simple.','Ese es el diptongo portugués. En español, la terminación cambia.'),
+ V('din___ro','dinheiro','e','Dinero: la misma terminación que «primero».','','Aquí no hay diptongo. Compara con el italiano «denaro».','Ese es el diptongo portugués de «dinheiro».'),
+ V('m___do','medo','ie','Miedo: la e se abre en ie.','Así queda como en portugués. En español esta e se abre.','',pocas),
+ V('m___sa','mesa','e','Mesa: igual que en portugués. No todas las e se abren.','','Cuidado con pasarse: esta e no cambia.',pocas),
+ V('r___na','rainha','ei','Reina: una de las pocas que sí llevan ei.','Falta una vocal. Piensa en el francés «reine».','Al revés. Aquí la e va delante.',''),
+ V('man___ra','maneira','e','Manera: otra vez, ei portugués y e española.','','Aquí no hay diptongo. Piensa en la pareja «primeiro / primero».','Ese es el diptongo portugués de «maneira».'),
+ V('f___sta','festa','ie','Fiesta: e portuguesa, ie española.','Es la forma portuguesa y la italiana. En español se abre.','',pocas),
+ V('tr___nta','trinta','ei','Treinta: los números 20 y 30 llevan ei.','Falta una vocal. El italiano dice «trenta», pero el español añade otra.','Al revés. Piensa en cómo dices 20.',''),
+ V('pref___ro','prefiro','ie','Prefiero: primero la i, breve; después la e, fuerte.','Falta la i breve.','','Es el cruce típico: suena a portugués, pero ni el portugués lo dice así. La i va delante.')]);
+elegir($('#regla'),[
+ {f:'El ei de «dinheiro» suele convertirse en ___.',ok:'una e',ops:{'una e':'Sí: primero, dinero, manera.','un ie':'Mira arriba cómo se escriben «primero» y «dinero».','una i':'Ninguna de las palabras de arriba lo hace.'}},
+ {f:'La e tónica de «tempo» ___ se convierte en ie.',ok:'a veces',ops:{'a veces':'Sí: tiempo y miedo, pero mesa.','siempre':'Hay una palabra arriba que lo desmiente.','nunca':'Mira «tiempo» y «fiesta».'}},
+ {f:'Al decir «prefiero», la fuerza cae en la ___.',ok:'segunda e',ops:{'segunda e':'Eso es: pre-FIE-ro. La i solo da paso a la e.','i':'Si cargas la i, oirás «pre-fí-ero», con una sílaba de más.','primera e':'La sílaba fuerte es la penúltima: pre-FIE-ro.'}}],()=>$('#reglaVista').hidden=false);
+const P=(f,ok,bien,mal)=>({f,ok,fijo:true,ops:Object.fromEntries(['e','ie','ei','i'].map(k=>[k,k===ok?bien:(mal[k]||(k==='ei'?'Ninguna forma de «preferir» lleva ei.':mal.x))]))});
+elegir($('#preferir'),[
+ P('Mis clientes pref___ren los grupos pequeños.','ie','La sílaba es fuerte, así que la e se abre.',{x:'En presente, con «ellos», la sílaba fuerte lleva diptongo.'}),
+ P('En nuestra agencia pref___rimos confirmar por escrito.','e','Con «nosotros», la fuerza pasa a -ri- y la e no se abre.',{x:'Fíjate en la sílaba fuerte: prefe-RI-mos. ¿Necesita diptongo la anterior?'}),
+ P('Ayer la clienta pref___rió cambiar la hora.','i','En el indefinido, la tercera persona cambia la e por i: prefirió, prefirieron.',{x:'«Ayer» pide indefinido. Recuerda «pidió», de Luis XIV.'}),
+ P('Yo pref___riría ir a pie si no lloviera.','e','Preferiría: la fuerza está en -rí-, así que la raíz no cambia.',{x:'La fuerza cae en -rí-, no en la raíz. Sin fuerza no hay diptongo.'}),
+ P('Podemos empezar a las nueve, a menos que usted pref___ra otra hora.','ie','Subjuntivo con «usted»: la sílaba es fuerte y la e se abre.',{x:'«A menos que» pide subjuntivo, y la sílaba fuerte es la de la raíz.'})
+]);
+
+/* noticia */
+const N='Desde enero de 2026, los visitantes de fuera del Espacio Económico Europeo pagan treinta y dos euros por entrar en el Louvre, diez más que antes. Si vienen en grupo con guía, la entrada cuesta veintiocho euros por persona y el grupo no puede pasar de veinte. El museo quiere financiar así su renovación. Los menores de dieciocho años siguen entrando gratis. Sin embargo, la medida tiene enemigos: los sindicatos del museo la consideran chocante desde el punto de vista filosófico, social y humano. Versalles también cobra ya precios diferentes.';
+let tot=0,hall=0;const cuenta=()=>$('#caza b').textContent=hall===tot?`Las tienes todas: ${tot} de ${tot}. Léelas ahora en voz alta.`:`${hall} de ${tot} encontradas`;
+N.split(' ').forEach(w=>{const b=el('button','',w),si=/i[eé]/i.test(w);if(si)tot++;b.onclick=()=>{const f=$('#cazaFb'),l=w.replace(/[.,:]/g,'');if(si){if(!b.classList.contains('si')){b.className='si';hall++;cuenta()}f.textContent=''}
+ else{b.className='no';f.textContent=/ei/.test(w)?`«${l}» lleva ei, no ie. Di las dos seguidas: «${l}», «tiene».`:`«${l}» no tiene ie.`}};$('#noticia').append(b,' ')});cuenta();
+const C=(f,ok,v,m,n)=>({f,ok,fijo:true,ops:{Verdadero:v,Falso:m,'No se dice':n}});
+elegir($('#comprension'),[
+ C('Un turista brasileño que entra solo paga 28 euros.','Falso','Ese precio tiene una condición. Busca «si vienen en grupo…».','Exacto: solo paga 32. Los 28 son para grupos con guía.','Sí se dice. Busca las dos tarifas.'),
+ C('Antes de la subida, esos visitantes pagaban 22 euros.','Verdadero','Exacto: 32 euros son diez más que antes.','Haz la resta: «diez más que antes».','No aparece la cifra, pero puedes calcularla.'),
+ C('Un grupo de 24 personas tiene que dividirse.','Verdadero','Exacto: el máximo es de veinte personas.','Busca el límite de personas por grupo.','Se deduce del límite de personas por grupo.'),
+ C('Los guías han ido a la huelga contra la medida.','No se dice','El texto habla de críticas, pero ¿de quién? ¿Y habla de huelga?','No puedes negarlo con este texto: no habla de huelgas.','Exacto: solo menciona las críticas de los sindicatos del museo.'),
+ C('El Louvre es el único lugar con precios distintos.','Falso','Relee la última frase.','Exacto: Versalles también los aplica.','Sí se dice, al final del texto.')]);
+
+/* subjuntivo: escribir */
+[['Si los guías ',' (protestar), el museo tendría que escucharlos.',['protestaran','protestasen'],'protestaron'],
+ ['Si yo ',' (ser) la directora, bajaría los precios.',['fuera','fuese'],'fueron'],
+ ['El cliente nos pidió que le ',' (decir, nosotros) el precio exacto.',['dijéramos','dijésemos'],'dijeron'],
+ ['Cambiaron la ley para que los extranjeros ',' (pagar) más.',['pagaran','pagasen'],'pagaron'],
+ ['Si mañana ',' (tener, tú) tiempo, te enseño Versalles.',['tienes'],null]
+].forEach(([a,b,ok,base])=>{const d=el('div','item'),p=el('p','frase'),i=el('input'),bt=el('button','','Comprobar'),fb=el('p','fb');i.type='text';i.autocomplete='off';i.autocapitalize='off';i.spellcheck=false;i.setAttribute('aria-label','Verbo: '+a+'…'+b);fb.setAttribute('aria-live','polite');
+ const ver=()=>{const v=i.value.trim().toLowerCase();if(!v)return;const sin=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'');
+ if(ok.includes(v)){fb.className='fb ok';fb.textContent=base?`Correcto. También vale «${ok.find(x=>x!==v)}».`:'Correcto. Es una condición posible, así que va en presente de indicativo.';const s=el('span','hueco ok',v);i.replaceWith(s);bt.remove()}
+ else{fallos.push(`${a}___${b} → ${v}`);fb.className='fb';fb.textContent=ok.some(x=>sin(x)===sin(v))?'La forma es correcta, pero revisa la tilde.':base?`Parte del indefinido «ellos ${base}», quita -ron y añade la terminación. Fíjate también en la persona.`:'Mira la segunda parte: «te enseño», no «te enseñaría». La condición es real. ¿Necesitas subjuntivo?'}};
+ bt.onclick=ver;i.onkeydown=e=>{if(e.key==='Enter')ver()};p.append(a,i,b);d.append(p,bt,fb);$('#subj').append(d)});
+
+/* cartas */
+function baraja(btn,caja,lista){let m=[];btn.onclick=()=>{if(!m.length)m=mezcla(lista.filter(x=>x!==caja.textContent));caja.textContent=m.pop()}}
+baraja($('#otraP'),$('#pregunta'),['¿Prefieres un precio único o que paguen más los visitantes de fuera?','Si fueras la directora del Louvre, ¿de dónde sacarías el dinero para las obras?','Si todos los guías de París protestaran juntos, ¿cambiaría algo?','¿Quién pierde más con esta medida: el turista, el guía o el museo?','¿Debería pagar menos quien vive en la ciudad? ¿Y en Venecia o en Roma?','¿Prefieres que tus clientes sepan el precio desde el principio o explicárselo en persona?']);
+baraja($('#otroR'),$('#rol'),['«He venido desde São Paulo y nadie me avisó de que iba a pagar más que un italiano. ¡Esto es una vergüenza!»','«Somos veintitrés amigos y no pienso separarme del grupo. Usted es la guía: arréglelo.»','«En internet ponía 22 euros. O me respeta ese precio o le dejo una mala reseña.»','«Mi marido es francés y yo soy argentina. ¿De verdad pagamos distinto? Explíquemelo, porque no entiendo nada.»']);
+let tic;$('#crono').onclick=e=>{const b=e.currentTarget;if(tic){clearInterval(tic);tic=0;b.textContent='Empezar 5:00';return}const fin=Date.now()+300000;const pinta=()=>{const s=Math.max(0,Math.ceil((fin-Date.now())/1000));b.textContent=s?`Parar ${s/60|0}:${String(s%60).padStart(2,'0')}`:'Tiempo. Empezar otra vez';if(!s){clearInterval(tic);tic=0}};tic=setInterval(pinta,500);pinta()};
+
+/* registro */
+const R=(f,ok,bien,o)=>({f,ok,ops:{[ok]:bien,...o}});
+elegir($('#registro'),[
+ R('Para corregir el precio:','Lamento informarle de que la tarifa ha cambiado.','Es claro y cortés, y no culpa a la clienta.',{'Se equivoca, la entrada no cuesta eso.':'La información es cierta, pero suena a reproche.','Lamento informarle que las tajas han cambiado.':'«Tajas» no existe con ese sentido: se dice «tasas» o, mejor aquí, «tarifas».'}),
+ R('Para proponer dos grupos:','Le propondría que dividiéramos el grupo en dos.','Condicional + que + imperfecto de subjuntivo: una propuesta muy cortés.',{'Le propondría que dividimos el grupo en dos.':'El tono es bueno, pero «propondría que» necesita subjuntivo.','Hay que partir el grupo y ya está.':'Es una orden. Una clienta espera una propuesta.'}),
+ R('Para despedirte:','Quedo pendiente de su respuesta.','Es una fórmula habitual y profesional.',{'Espero que me respondes pronto.':'Después de «espero que» va subjuntivo, y conviene mantener el usted.','Venga, ya me dirás.':'Funciona con un amigo, no con una agencia que no conoces.'})]);
+
+/* correo */
+const tx=$('#correo'),reglas=[['Saludas con una fórmula formal',/\b(estimad[oa]s?|buen[oa]s (d[ií]as|tardes))/i],['Agradeces el mensaje',/agrade|gracias/i],['Das el precio correcto para un grupo con guía',/\b28\b|veintiocho/i],['Explicas el límite de personas',/\b20\b|veinte\b/i],['Propones una división en grupos',/divid|dos grupos|\b12\b|doce/i],['Pides una confirmación',/confirm|respuesta|noticias/i]];
+const lis=reglas.map(([t])=>{const l=el('li','','○ '+t);$('#check').append(l);return l});
+function mira(){const v=tx.value,n=(v.match(/[\p{L}\d]+/gu)||[]).length;$('#npal').textContent=n;guarda('louvre-correo',v);
+ reglas.forEach(([t,r],i)=>{const s=r.test(v);lis[i].className=s?'ok':'';lis[i].textContent=(s?'✓ ':'○ ')+t});
+ const m=[...new Set(v.match(/\p{L}*(prefeir|queir|teimp|seimpr|beinv|cleint|seint|veirn|teine|tambei|veine|peird|primeir|dineir|maneir|pendeint|entein|puedei|depeind)\p{L}*/giu)||[])];
+ $('#ei').textContent=m.length?`Revisa el orden de las vocales en: ${m.join(', ')}.`:'';
+ $('#verModelo').disabled=n<80}
+tx.value=lee('louvre-correo');tx.oninput=mira;mira();
+$('#verModelo').onclick=()=>$('#modelo').hidden=!$('#modelo').hidden;
+$('#copiar').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(tx.value);b.textContent='Copiado'}catch{tx.select();b.textContent='Seleccionado: cópialo tú'}setTimeout(()=>b.textContent='Copiar el correo',2000)};
+
+/* entrega: solo con el enlace de la clase (#clase=código) */
+const codigo=new URLSearchParams(location.hash.slice(1)).get('clase')||'';
+const blobs={},enviado=new Set();
+if(codigo)['#aviso','#enviarT','#entrega'].forEach(x=>$(x).hidden=false);
+async function enviar(pieza,blob){const tipoMime=blob.type.split(';')[0];
+ const p=await fetch('/actividades/louvre/permiso',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codigo,pieza,tipoMime,bytes:blob.size})});
+ const d=await p.json().catch(()=>({}));if(!p.ok)throw new Error(d.error||'No se pudo enviar.');
+ const s=await fetch(d.url,{method:'PUT',headers:{'Content-Type':tipoMime},body:blob});if(!s.ok)throw new Error('La subida se ha cortado. Vuelve a intentarlo.')}
+const trabajo=()=>new Blob([`CORREO\n${tx.value.trim()||'(sin escribir)'}\n\nTRES PALABRAS\n${[...el3].join(', ')||'(sin elegir)'}\n\nFALLOS EN LOS EJERCICIOS\n${fallos.join('\n')||'(ninguno)'}\n`],{type:'text/plain'});
+const mensaje=e=>e instanceof TypeError?'No hay conexión. Vuelve a intentarlo.':e.message;
+$('#enviarT').onclick=async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='Enviando…';try{await enviar('trabajo',trabajo());b.textContent='Enviado. Enviar otra vez'}catch(x){b.textContent=mensaje(x)}b.disabled=false};
+$('#enviarTodo').onclick=async e=>{const b=e.currentTarget,f=$('#entregaFb');b.disabled=true;f.className='fb ok';f.textContent='Enviando…';
+ try{for(const k of Object.keys(blobs))if(!enviado.has(k)){const x=blobs[k];await enviar(k,x);if(blobs[k]===x){enviado.add(k);document.dispatchEvent(new CustomEvent('enviado',{detail:k}))}}await enviar('trabajo',trabajo());f.textContent='Todo enviado. Tu profesor ya puede preparar la corrección.'}catch(x){f.className='fb';f.textContent=mensaje(x)}b.disabled=false};
+addEventListener('beforeunload',e=>{if(codigo&&Object.keys(blobs).some(k=>!enviado.has(k)))e.preventDefault()});
+
+/* grabadora */
+const audios={};let activa=null;
+function compara(){if(audios.antes){$('#audioAntes').src=audios.antes;$('#compara').hidden=false}}
+$$('[data-rec]').forEach(c=>{const k=c.dataset.rec,f=el('div','fila'),b=el('button','main','Grabar'),au=el('audio'),dl=el('a','','Descargar'),en=el('button','','Enviar al profesor'),fb=el('p','fb');en.hidden=true;au.controls=true;au.hidden=dl.hidden=true;fb.setAttribute('aria-live','polite');f.append(b,en,dl);c.append(f,au,fb,el('p','mute',codigo?'Sin enviar, el audio se pierde al cerrar la página.':'El audio se queda en tu navegador y se borra al cerrar la página. Descárgalo si quieres guardarlo.'));
+ const listo=()=>{en.textContent='Enviado';en.disabled=true};document.addEventListener('enviado',e=>{if(e.detail===k)listo()});
+ en.onclick=async()=>{const x=blobs[k];en.disabled=true;en.textContent='Enviando…';fb.textContent='';try{await enviar(k,x);if(blobs[k]===x){enviado.add(k);listo()}}catch(y){fb.textContent=mensaje(y);en.disabled=false;en.textContent='Enviar al profesor'}};
+ b.onclick=async()=>{if(activa){if(activa.k===k)activa.r.stop();else fb.textContent='Ya hay otra grabación en marcha. Párala primero.';return}
+ fb.textContent='';activa={k,r:{stop(){}}};let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true});const r=new MediaRecorder(st),t=[];activa={k,r};r.ondataavailable=e=>t.push(e.data);
+ r.onstop=()=>{st.getTracks().forEach(x=>x.stop());const bl=new Blob(t,{type:r.mimeType});blobs[k]=bl;enviado.delete(k);en.hidden=!codigo;en.disabled=false;en.textContent='Enviar al profesor';if(audios[k])URL.revokeObjectURL(audios[k]);audios[k]=au.src=dl.href=URL.createObjectURL(bl);dl.download=`louvre-${k}.${/mp4/.test(r.mimeType)?'m4a':'webm'}`;au.hidden=dl.hidden=false;b.textContent='Grabar otra vez';activa=null;if(k==='despues')compara()};
+ r.start();b.textContent='Parar'}catch{if(st)st.getTracks().forEach(x=>x.stop());activa=null;fb.textContent='No puedo usar el micrófono. Permítelo en el navegador y vuelve a pulsar «Grabar».'}}});
+
+/* tres palabras */
+const el3=new Set();['prefiero','tiempo','siempre','cliente','también','dinero','primero','manera','viernes','quiere','siguiente','treinta'].forEach(w=>{const b=el('button','',w);b.setAttribute('aria-pressed','false');b.onclick=()=>{if(el3.has(w))el3.delete(w);else if(el3.size<3)el3.add(w);const s=el3.has(w);b.setAttribute('aria-pressed',s);b.style.background=s?'var(--lila-bg)':'';$('#tresFb').textContent=el3.size===3?`Tus palabras: ${[...el3].join(', ')}.`:''};$('#tres').append(b)});
+ir(0,false);
+</script>
+</body>
+</html>
