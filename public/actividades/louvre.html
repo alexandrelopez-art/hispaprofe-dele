@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --bg:light-dark(#f4f9fc,#0f2533);--ink:light-dark(#143a4f,#eaf7fe);--mute:light-dark(#4f6f81,#9dbccd);
 --card:light-dark(#fff,#16303f);--line:light-dark(#c9ebfc,#2a4a5c);
 --sky:light-dark(#0878b8,#4fbff5);--sky-bg:light-dark(#eaf7fe,#123b52);
@@ -48,6 +48,20 @@ ul,ol{margin:0 0 12px;padding-left:1.3em}.lista{list-style:none;padding:0}.lista
 .carta{border-left:5px solid var(--lila);padding-left:16px}audio{width:100%;margin-top:10px}
 .fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.pie{display:flex;justify-content:flex-end;margin:24px 0 60px}
 table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+details.card{padding:0}summary{cursor:pointer;list-style:none;padding:18px 20px;display:flex;align-items:center;gap:14px;border-radius:16px}
+summary::-webkit-details-marker{display:none}summary:hover{background:var(--sky-bg)}
+summary .num{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font-weight:800}
+summary .tit{flex:1;font-weight:800;font-size:1.15rem;line-height:1.3}summary .tit small{display:block;font-weight:400;font-size:1rem;color:var(--mute)}
+summary::after{content:"";flex:none;width:10px;height:10px;border:solid var(--mute);border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:rotate(225deg)}.dentro{padding:0 20px 20px 72px}
+.marcha{display:flex;justify-content:space-between;gap:12px;font-weight:600;color:var(--mute)}
+.cartas{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.cartas button{min-height:120px;padding:10px 6px;font-size:1.3rem;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:16px;overflow-wrap:anywhere}
+.cartas small{font-size:1rem;font-weight:600;color:var(--mute)}.cartas button:disabled{opacity:1}
+.cartas .mal{background:var(--coral-bg);border-color:var(--coral)}.cartas .bien{background:var(--ok-bg);border-color:var(--ok)}
+.cartas .tapada{background:var(--lila-bg);border-color:var(--lila)}
+@media(max-width:600px){.cartas{grid-template-columns:1fr 1fr}.cartas button{min-height:92px}.dentro{padding-left:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -58,7 +72,7 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px;bord
 
 <section data-t="Hoy">
 <h2>Orden del día</h2>
-<p>Una hora, cinco partes. Al terminar sabrás explicar un cambio de precio a un cliente, por teléfono y por escrito, sin tropezar con <b>ie</b>.</p>
+<p>Una hora, cinco partes. Abre cada una para ver sus ejercicios. Al terminar sabrás explicar un cambio de precio a un cliente, por teléfono y por escrito, sin tropezar con <b>ie</b>.</p>
 <div id="orden"></div>
 </section>
 
@@ -67,7 +81,8 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px;bord
 <p class="mute" id="aviso" hidden>Tus grabaciones solo salen de este navegador si pulsas «Enviar». Se guardan en el Drive privado de tu profesor, que las escucha y prepara la corrección con ayuda de una inteligencia artificial.</p>
 <p>Graba esta frase antes de empezar. La escucharás otra vez al final.</p>
 <div class="card"><p class="reto">Prefiero que el cliente tenga tiempo y no pierda dinero.</p><div data-rec="antes"></div></div>
-<div class="card"><h3>Descubre</h3><p>Completa la palabra española. Fíjate en la portuguesa, pero no te fíes siempre de ella.</p><div id="descubre"></div></div>
+<div class="card" id="juego"><h3>Cuatro lenguas, una española</h3><p>Todas significan lo mismo. Toca la palabra <b>española</b> y memorízala: después se tapan y tendrás que completarla.</p><div id="mesa"></div></div>
+<div class="card"><h3>Una familia con sorpresa</h3><p>Conoces siete, fiesta e invierno. ¿Qué pasa con sus parientes?</p><div id="familia"></div></div>
 <div class="card"><h3>Formula la regla</h3><div id="regla"></div></div>
 <div class="card" id="reglaVista" hidden><h3>La regla</h3>
 <ul><li>El <b>ei</b> portugués suele ser <b>e</b> en español: <i>janeiro → enero, solteiro → soltero</i>.</li>
@@ -131,7 +146,7 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 const guarda=(k,v)=>{try{localStorage.setItem(k,v)}catch{}},lee=k=>{try{return localStorage.getItem(k)||''}catch{return''}};
 
 /* orden del día: [minutos, qué se consigue, ejercicios] */
-const ORDEN=[[12,'Distinguir e, ie y ei',['Grabar la frase inicial','Descubrir la vocal que falta','Formular la regla','Practicar con «preferir»']],
+const ORDEN=[[12,'Distinguir e, ie y ei',['Grabar la frase inicial','Encontrar la palabra española entre cuatro lenguas','Completarla de memoria','Descubrir una familia con sorpresa','Formular la regla','Practicar con «preferir»']],
 [13,'Entender y contar una noticia',['Leer en voz alta y cazar los ie','Verdadero, falso o no se dice','Resumen oral en tres frases']],
 [15,'Opinar y calmar a un cliente',['Completar frases con subjuntivo','Defender una opinión','Juego de rol: el cliente difícil']],
 [14,'Responder a una agencia',['Elegir la frase adecuada','Escribir el correo','Leerlo como nota de voz']],
@@ -142,7 +157,8 @@ function ir(i,subir=true){secs.forEach((s,j)=>s.hidden=j!==i);$$('#nav button').
 secs.forEach((s,i)=>{const b=el('button','',i?`${i}. ${s.dataset.t}`:s.dataset.t);b.setAttribute('role','tab');b.onclick=()=>ir(i);$('#nav').append(b);s.setAttribute('role','tabpanel');
  if(i<secs.length-1){const p=el('div','pie'),n=el('button','main',`Seguir: ${secs[i+1].dataset.t}`);n.onclick=()=>ir(i+1);p.append(n);s.append(p)}});
 
-ORDEN.forEach(([min,meta,ej],i)=>{const c=el('div','card'),h=el('h3','',`${i+1}. ${secs[i+1].dataset.t}: ${meta.toLowerCase()}`),u=el('ul'),b=el('button','','Ir a esta parte');ej.forEach(x=>u.append(el('li','',x)));b.setAttribute('aria-label',`Ir a ${secs[i+1].dataset.t}`);b.onclick=()=>ir(i+1);c.append(h,el('p','mute',`${min} minutos`),u,b);$('#orden').append(c)});
+const TONOS=['#0878b8','#c93f58','#6a5ad8','#0f7569','#0878b8'];
+ORDEN.forEach(([min,meta,ej],i)=>{const c=el('details','card'),h=el('summary'),n=el('span','num',i+1),t=el('span','tit',secs[i+1].dataset.t),d=el('div','dentro'),u=el('ul'),b=el('button','main',`Empezar ${secs[i+1].dataset.t}`);c.name='orden';c.style.setProperty('--c',TONOS[i]);t.append(el('small','',`${meta} · ${min} min`));h.append(n,t);ej.forEach(x=>u.append(el('li','',x)));b.onclick=()=>ir(i+1);d.append(u,b);c.append(h,d);$('#orden').append(c)});
 
 /* ejercicios de elegir: f lleva ___ ; ops = {opción: explicación}; ok = correcta */
 const fallos=[];
@@ -157,22 +173,47 @@ function elegir(caja,items,fin){let hechos=0;mezcla(items).forEach(it=>{
   else{fb.className='fb';btn.classList.add('mal');fallos.push(`${it.f} → ${k}`)}};o.append(btn)});
  d.append(p,o,fb);caja.append(d)})}
 
-const V=(f,pt,ok,bien,e,ie,ei)=>({f,pt,ok,fijo:true,ops:{e:ok==='e'?bien:e,ie:ok==='ie'?bien:ie,ei:ok==='ei'?bien:ei}});
-const pocas='Pocas palabras españolas llevan ei, y esta no es una de ellas.';
-elegir($('#descubre'),[
- V('t___mpo','tempo','ie','Tiempo: la e portuguesa se ha abierto en ie.','Se acerca al portugués, pero en español esta e tónica se abre.','','Has puesto las vocales al revés: la i va delante y es muy breve.'),
- V('prim___ro','primeiro','e','Primero: el ei portugués se queda en una sola e.','','Aquí no hay diptongo. Busca una solución más simple.','Ese es el diptongo portugués. En español, la terminación cambia.'),
- V('din___ro','dinheiro','e','Dinero: la misma terminación que «primero».','','Aquí no hay diptongo. Compara con el italiano «denaro».','Ese es el diptongo portugués de «dinheiro».'),
- V('m___do','medo','ie','Miedo: la e se abre en ie.','Así queda como en portugués. En español esta e se abre.','',pocas),
- V('m___sa','mesa','e','Mesa: igual que en portugués. No todas las e se abren.','','Cuidado con pasarse: esta e no cambia.',pocas),
- V('r___na','rainha','ei','Reina: una de las pocas que sí llevan ei.','Falta una vocal. Piensa en el francés «reine».','Al revés. Aquí la e va delante.',''),
- V('man___ra','maneira','e','Manera: otra vez, ei portugués y e española.','','Aquí no hay diptongo. Piensa en la pareja «primeiro / primero».','Ese es el diptongo portugués de «maneira».'),
- V('f___sta','festa','ie','Fiesta: e portuguesa, ie española.','Es la forma portuguesa y la italiana. En español se abre.','',pocas),
- V('tr___nta','trinta','ei','Treinta: los números 20 y 30 llevan ei.','Falta una vocal. El italiano dice «trenta», pero el español añade otra.','Al revés. Piensa en cómo dices 20.',''),
- V('pref___ro','prefiro','ie','Prefiero: primero la i, breve; después la e, fuerte.','Falta la i breve.','','Es el cruce típico: suena a portugués, pero ni el portugués lo dice así. La i va delante.')]);
+/* juego: [portugués, italiano, francés, español, frase con hueco, vocal, explicación] */
+const JUEGO=[
+ ['primeiro','primo','premier','primero','Prim___ro visitamos la cripta.','e','El ei de «primeiro» se queda en una sola e.'],
+ ['pedra','pietra','pierre','piedra','La fachada es de p___dra.','ie','Aquí el español va con el italiano y el francés: los tres llevan ie.'],
+ ['maneira','maniera','manière','manera','No hay otra man___ra de entrar.','e','Las otras tres llevan diptongo. El español, no.'],
+ ['sete','sette','sept','siete','Quedan s___te plazas libres.','ie','Solo el español abre esta e en ie.'],
+ ['inteiro','intero','entier','entero','El grupo ent___ro llega tarde.','e','Como «primero»: ei en portugués, e en español.'],
+ ['medo','paura','peur','miedo','A un cliente le da m___do subir a la torre.','ie','La e de «medo» se abre en ie.'],
+ ['rainha','regina','reine','reina','En Versalles vivió la r___na María Antonieta.','ei','Una de las pocas palabras españolas con ei, como en el francés escrito.'],
+ ['trinta','trenta','trente','treinta','La visita dura tr___nta minutos.','ei','Veinte y treinta llevan ei. Siete y diez, ie.'],
+ ['dinheiro','denaro','argent','dinero','No llevo din___ro en efectivo.','e','El mismo cambio que en «primeiro / primero».'],
+ ['prefiro','preferisco','préfère','prefiero','Pref___ro empezar por el Louvre.','ie','Primero la i, muy breve; después la e, fuerte: pre-FIE-ro.']];
+const LENG=['portugués','italiano','francés','español'];
+(()=>{const orden=[...mezcla(JUEGO.slice(0,-1)),JUEGO.at(-1)],mesa=$('#mesa');let n=0,bien=0;
+ function ronda(){mesa.replaceChildren();const [,,,es,frase,ok,porque]=orden[n],pal=orden[n];let limpio=true;
+  const m=el('div','marcha'),g=el('div','cartas'),z=el('div'),fb=el('p','fb');fb.setAttribute('aria-live','polite');
+  m.append(el('span','',`Palabra ${n+1} de ${orden.length}`),el('span','',`Sin fallos: ${bien}`));
+  const cs=mezcla([0,1,2,3]).map(i=>{const b=el('button','',pal[i]);b.dataset.i=i;b.onclick=()=>{
+   if(i!==3){limpio=false;fallos.push(`Buscar «${es}» → ${pal[i]} (${LENG[i]})`);b.className='mal';b.disabled=true;b.append(el('small','',LENG[i]));fb.className='fb';fb.textContent=pal[i]==='primo'?'Es italiano. En español «primo» existe, pero es el hijo de tu tío.':`«${pal[i]}» es ${LENG[i]}. Sigue buscando.`;return}
+   cs.forEach(c=>{c.disabled=true;if(!c.querySelector('small'))c.append(el('small','',LENG[c.dataset.i]))});b.className='bien';fb.className='fb ok';fb.textContent=`Sí, «${es}». Mírala bien y dila en voz alta.`;
+   const t=el('button','main','Tapar y completar');t.onclick=()=>completar();z.append(t);t.focus({preventScroll:true})};g.append(b);return b});
+  function completar(){z.replaceChildren();fb.textContent='';cs.forEach(c=>{c.className='tapada';c.replaceChildren('?',el('small','',LENG[c.dataset.i]))});
+   const p=el('p','frase'),o=el('div','ops'),h=el('span','hueco','…'),[a,c]=frase.split('___');p.append(a,h,c);
+   ['e','ie','ei'].forEach(k=>{const b=el('button','',k);b.onclick=()=>{
+    if(k!==ok){limpio=false;fallos.push(`${frase} → ${k}`);b.classList.add('mal');b.disabled=true;fb.className='fb';fb.textContent=ok==='e'?'Aquí no hay diptongo: basta una vocal.':k==='e'?'Falta una vocal. ¿Va antes o después de la e?':'Las vocales están al revés. Dila despacio.';return}
+    h.textContent=k;h.classList.add('ok');o.remove();if(limpio)bien++;fb.className='fb ok';fb.textContent=porque;
+    cs.forEach(x=>{const i=+x.dataset.i;x.className=i===3?'bien':'';x.replaceChildren(pal[i],el('small','',LENG[i]))});
+    const s=el('button','main',n+1<orden.length?'Siguiente palabra':'Ver el resultado');s.style.marginTop='14px';s.onclick=()=>{n++;n<orden.length?ronda():final()};fb.after(s);s.focus({preventScroll:true})};o.append(b)});
+   z.append(p,o)}
+  mesa.append(m,g,z,fb)}
+ function final(){const b=el('button','','Jugar otra vez');b.onclick=()=>{n=bien=0;ronda()};mesa.replaceChildren(el('p','reto',`${bien} de ${orden.length} sin ningún fallo.`),el('p','','Di seguidas: piedra, siete, miedo, prefiero. Y ahora: primero, entero, manera, dinero.'),b)}
+ ronda()})();
+const V=(f,ok,bien,mal)=>({f,ok,fijo:true,ops:Object.fromEntries(['e','ie','ei'].map(k=>[k,k===ok?bien:mal]))});
+elegir($('#familia'),[
+ V('Hay s___tecientas personas en la cola.','e','Siete, pero setecientas: la fuerza se ha ido a otra sílaba.','¿Dónde cae la fuerza: en la primera sílaba o en -cien-?'),
+ V('El lunes es un día f___stivo.','e','Fiesta, pero festivo: la fuerza pasa a -ti-.','La fuerza cae en -ti-. ¿Se abre una e sin fuerza?'),
+ V('Me duele un d___nte.','ie','Diente: la e lleva la fuerza y se abre.','Aquí la fuerza sí cae en esta sílaba. Y la i va primero.'),
+ V('En diciembre hay horario inv___rnal.','e','Invierno, pero invernal: la fuerza está en -nal.','La fuerza cae en -nal, al final.')]);
 elegir($('#regla'),[
- {f:'El ei de «dinheiro» suele convertirse en ___.',ok:'una e',ops:{'una e':'Sí: primero, dinero, manera.','un ie':'Mira arriba cómo se escriben «primero» y «dinero».','una i':'Ninguna de las palabras de arriba lo hace.'}},
- {f:'La e tónica de «tempo» ___ se convierte en ie.',ok:'a veces',ops:{'a veces':'Sí: tiempo y miedo, pero mesa.','siempre':'Hay una palabra arriba que lo desmiente.','nunca':'Mira «tiempo» y «fiesta».'}},
+ {f:'El ei de «dinheiro» suele convertirse en ___.',ok:'una e',ops:{'una e':'Sí: primero, dinero, manera.','un ie':'Recuerda cómo se escriben «primero» y «dinero».','una i':'Ninguna palabra del juego lo hace.'}},
+ {f:'Una e portuguesa con fuerza, como la de «medo», ___ se abre en ie.',ok:'a veces',ops:{'a veces':'Sí: miedo y siete, pero mesa se queda igual.','siempre':'Piensa en «mesa»: ¿cambia del portugués al español?','nunca':'Recuerda «piedra» y «siete».'}},
  {f:'Al decir «prefiero», la fuerza cae en la ___.',ok:'segunda e',ops:{'segunda e':'Eso es: pre-FIE-ro. La i solo da paso a la e.','i':'Si cargas la i, oirás «pre-fí-ero», con una sílaba de más.','primera e':'La sílaba fuerte es la penúltima: pre-FIE-ro.'}}],()=>$('#reglaVista').hidden=false);
 const P=(f,ok,bien,mal)=>({f,ok,fijo:true,ops:Object.fromEntries(['e','ie','ei','i'].map(k=>[k,k===ok?bien:(mal[k]||(k==='ei'?'Ninguna forma de «preferir» lleva ei.':mal.x))]))});
 elegir($('#preferir'),[
