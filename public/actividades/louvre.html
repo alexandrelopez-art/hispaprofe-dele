@@ -57,7 +57,9 @@ details[open] summary::after{transform:rotate(225deg)}.dentro{padding:0 20px 20p
 .cartas small{font-size:1rem;font-weight:600;color:var(--mute)}.cartas button:disabled{opacity:1}.cartas button:disabled:not(.mal,.bien,.tapada){border-color:var(--line)}
 .bandera{display:block;width:54px;height:36px;margin-top:6px;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px #143a4f33}.bandera svg{display:block;width:100%;height:100%}
 .cartas .mal{background:var(--coral-bg);border-color:var(--coral)}.cartas .bien{background:var(--ok-bg);border-color:var(--ok)}
-.pasos{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0 20px;border-bottom:2px solid var(--line)}
+.pasos{display:flex;flex-wrap:wrap;gap:12px 34px;margin:14px 0 20px}.grupo>div{display:flex;flex-wrap:wrap;gap:0 18px;border-bottom:2px solid var(--line);margin-top:4px}
+.etq{display:inline-block;font-size:.85rem;font-weight:700;border-radius:8px;padding:1px 10px;background:var(--sky-bg);color:var(--sky)}.etq.casa{background:var(--lila-bg);color:var(--lila)}.etq.antes{background:var(--coral-bg);color:var(--coral)}.card>.etq{margin-bottom:8px}.previa{border-left:6px solid var(--coral)}
+.enlace{border:0;background:none;padding:6px 0;text-align:left;color:var(--sky);text-decoration:underline}
 .pasos button{border:0;background:none;border-radius:0;padding:8px 2px;color:var(--mute);border-bottom:4px solid transparent;margin-bottom:-2px}
 .pasos button:hover{color:var(--ink)}.pasos button[aria-current]{color:var(--sky);border-color:var(--sky);font-weight:800}
 .boton{display:inline-block;background:var(--sky);color:#fff;font-weight:800;text-decoration:none;border-radius:12px;padding:12px 22px;margin:4px 0 14px}.boton:hover{background:var(--ink)}
@@ -97,7 +99,7 @@ main{padding-bottom:35vh}#mesa{text-align:center;min-height:400px;scroll-margin:
 
 <section data-t="Hoy">
 <h2>Orden del día</h2>
-<p>Una hora, cinco partes. Abre cada una para ver sus ejercicios. Al terminar sabrás explicar un cambio de precio a un cliente, por teléfono y por escrito, sin tropezar con <b>ie</b>.</p>
+<p>Una hora de clase, cinco partes y una tarea para casa. Abre cada parte para ver sus ejercicios. Al terminar sabrás explicar un cambio de precio a un cliente, por teléfono y por escrito, sin tropezar con <b>ie</b>.</p>
 <div id="orden"></div>
 </section>
 
@@ -112,9 +114,6 @@ main{padding-bottom:35vh}#mesa{text-align:center;min-height:400px;scroll-margin:
 <div data-paso="Palabras">
 <div class="card" id="juego"><h3>Cuatro lenguas, una española</h3><p>Todas significan lo mismo. Fíjate bien y toca la palabra <b>española</b>: en cuanto aciertes, se esconden todas y tendrás que completarla de memoria.</p><div id="mesa"></div></div>
 </div>
-<div data-paso="Familia">
-<div class="card"><h3>Una familia con sorpresa</h3><p>Conoces siete, fiesta e invierno. ¿Qué pasa con sus parientes?</p><div id="familia"></div></div>
-</div>
 <div data-paso="Regla">
 <div class="card"><h3>Formula la regla</h3><div id="regla"></div></div>
 <div class="card" id="reglaVista" hidden><h3>La regla</h3>
@@ -124,7 +123,10 @@ main{padding-bottom:35vh}#mesa{text-align:center;min-height:400px;scroll-margin:
 <li>En <b>ie</b>, la i es muy breve y la fuerza cae en la <b>e</b>. Ya lo dices en italiano: <i>piede, vieni, ieri</i>.</li></ul>
 <p>Dilo en cadena: <b>ro → fiero → prefiero</b>. Después: <b>piede → pie → piedra</b>.</p></div>
 </div>
-<div data-paso="Práctica">
+<div data-cuando="casa" data-paso="Familia">
+<div class="card"><h3>Una familia con sorpresa</h3><p>Conoces siete, fiesta e invierno. ¿Qué pasa con sus parientes?</p><div id="familia"></div></div>
+</div>
+<div data-cuando="casa" data-paso="Práctica">
 <div class="card"><h3>Practica con «preferir»</h3><p>El diptongo aparece y desaparece. ¿Qué vocal falta?</p><div id="preferir"></div></div>
 </div>
 </section>
@@ -132,11 +134,11 @@ main{padding-bottom:35vh}#mesa{text-align:center;min-height:400px;scroll-margin:
 <section data-t="Noticia">
 <h2>«Es injusto», se quejan</h2>
 <div class="pasos"></div>
-<div data-paso="Antes de leer">
+<div data-cuando="antes" data-paso="Antes de leer">
 <div class="card"><h3>¿Quién dirá qué?</h3><p>Desde enero de 2026, los visitantes de fuera de Europa pagan más por entrar en el Louvre. En el artículo opinan tres turistas: una <b>uruguaya</b>, una <b>brasileña</b> y un <b>australiano</b>.</p><p class="reto">¿A quién le parecerá justo? ¿Qué argumento dará cada uno?</p><p>Dilo en voz alta. Después comprobarás si has acertado.</p></div>
 <div class="card"><h3>Palabras que vas a encontrar</h3><div id="lexico"></div></div>
 </div>
-<div data-paso="Lee">
+<div data-cuando="antes" data-paso="Lee">
 <div class="card articulo"><p class="mute">AFP, en la revista Expansión (México) · 14 de enero de 2026 · 5 minutos</p>
 <p class="titular">Los visitantes extranjeros del Louvre se quejan del nuevo precio</p>
 <a class="boton" href="https://expansion.mx/tendencias/2026/01/14/visitantes-extranjeros-al-museo-de-louvre-pagan-45-mas-es-injusto-se-quejan" target="_blank" rel="noopener">Leer el artículo en Expansión</a>
@@ -148,7 +150,23 @@ main{padding-bottom:35vh}#mesa{text-align:center;min-height:400px;scroll-margin:
 <div class="card"><h3>¿Quién lo piensa?</h3><div id="quien"></div></div>
 <div class="card"><h3>¿Qué dice exactamente el artículo?</h3><div id="comprension"></div></div>
 </div>
-<div data-paso="Mapa">
+<div data-paso="Trampas">
+<div class="card"><h3>Tus lenguas te tienden una trampa</h3><p>Cada lengua elige su verbo. Mira cómo se dice en las otras tres y completa la frase en español.</p><div id="trampas"></div></div>
+<div class="card"><h3>Ahora tú</h3><p class="reto">Cuenta una anécdota con un cliente. Usa tres: presentar una queja, hacer una pregunta, tomar una decisión, prestar atención, sacar una foto, dar un paseo.</p></div>
+</div>
+<div data-paso="Marcia">
+<div class="card tarea"><h3>Mini tarea final: contesta a Marcia</h3><p class="reto">Marcia es brasileña y cree que, en un país rico, ella no debería pagar más. Imagina que es clienta tuya y acaba de ver el precio. ¿Qué le dices?</p>
+<p>Contéstale de viva voz, como si la tuvieras delante. Habla entre uno y dos minutos.</p>
+<table class="criterios"><caption>Qué tendrá en cuenta tu profesor</caption><thead><tr><th scope="col">Criterio</th><th scope="col">Qué se espera</th><th scope="col">Puntos</th></tr></thead><tbody>
+<tr><th scope="row">Contenido</th><td>Comprendes su queja, explicas por qué paga más y le ofreces una solución.</td><td>2</td></tr>
+<tr><th scope="row">Trato</th><td>Le hablas de usted, con calma y cortesía.</td><td>2</td></tr>
+<tr><th scope="row">Vocabulario</th><td>Usas una colocación y un verbo con preposición, por ejemplo «presentar una queja» y «depender de».</td><td>2</td></tr>
+<tr><th scope="row">Conectores</th><td>Unes las ideas con dos o más: aunque, en cambio, así que…</td><td>2</td></tr>
+<tr><th scope="row">Pronunciación</th><td>Distingues <b>ie</b> y <b>e</b>: entiendo, tiene, pero dinero, primero.</td><td>2</td></tr>
+</tbody><tfoot><tr><th scope="row" colspan="2">Total</th><td>10</td></tr></tfoot></table>
+<div data-rec="marcia"></div></div>
+</div>
+<div data-cuando="casa" data-paso="Mapa">
 <div class="card"><h3>El texto, mapeado</h3><p>Este resumen usa expresiones del artículo. Elige un marcador y toca las que correspondan. Hay 16.</p>
 <div class="fila" id="marcadores" role="group" aria-label="Marcadores"></div>
 <div class="mapa"><div id="mapaTexto"></div><div id="mapaListas"></div></div>
@@ -156,44 +174,30 @@ main{padding-bottom:35vh}#mesa{text-align:center;min-height:400px;scroll-margin:
 <div class="card" id="mapaOriginal" hidden><h3>Búscalas en el artículo</h3><p>Estas expresiones salen tal cual en el original. <a href="https://expansion.mx/tendencias/2026/01/14/visitantes-extranjeros-al-museo-de-louvre-pagan-45-mas-es-injusto-se-quejan" target="_blank" rel="noopener">Ábrelo</a>, localízalas y lee la frase completa.</p><div class="familias" id="mapaEnlaces"></div></div>
 <div class="card"><h3>Úsalo</h3><p class="reto">Cuenta la historia de un cliente con un conector, una colocación y un verbo con preposición del mapa.</p></div>
 </div>
-<div data-paso="Preposiciones">
+<div data-cuando="casa" data-paso="Preposiciones">
 <div class="card"><h3>Termina la frase según el artículo</h3><p>Cada verbo pide su preposición. Escribe el final de la frase: <b>preposición + lo que cuenta el artículo</b>. No hay una sola respuesta correcta.</p><div id="prepos"></div></div>
 <div class="card" id="preposFin" hidden><h3>Llévatelos enteros</h3><p>Un verbo con preposición se aprende como una sola pieza: <b>quejarse de, protestar por, obligar a, depender de, consistir en, comparar con</b>.</p><p>Elige dos y di una frase sobre tu trabajo.</p></div>
 </div>
-<div data-paso="Parejas">
+<div data-cuando="casa" data-paso="Parejas">
 <div class="card"><h3>Palabras que van juntas</h3><p>Cada verbo tiene una pareja habitual. Casi todas salen en el artículo. Toca un verbo y después su pareja. <b>Sobran dos</b> de la derecha.</p>
 <div class="parejas"><div id="verbos" role="group" aria-label="Verbos"></div><div id="nombres" role="group" aria-label="Parejas"></div></div><p class="fb" id="parFb" aria-live="polite"></p><ul class="lista" id="hechas"></ul></div>
-<div class="card" id="parRegla" hidden><h3>¿Qué tienen en común?</h3><p>Son <b>colocaciones</b>: palabras que los hablantes juntan por costumbre. Otra combinación puede entenderse, pero suena rara. Por eso conviene aprenderlas enteras: no «huelga», sino <b>«convocar una huelga»</b>.</p><p>Han sobrado <b>una decisión</b> y <b>atención</b>. ¿Qué verbos les pondrías? Lo verás en la pantalla siguiente.</p></div>
+<div class="card" id="parRegla" hidden><h3>¿Qué tienen en común?</h3><p>Son <b>colocaciones</b>: palabras que los hablantes juntan por costumbre. Otra combinación puede entenderse, pero suena rara. Por eso conviene aprenderlas enteras: no «huelga», sino <b>«convocar una huelga»</b>.</p><p>Han sobrado <b>una decisión</b> y <b>atención</b>. ¿Qué verbos les pusimos en «Trampas»?</p></div>
 </div>
-<div data-paso="Trampas">
-<div class="card"><h3>Tus lenguas te tienden una trampa</h3><p>Cada lengua elige su verbo. Mira cómo se dice en las otras tres y completa la frase en español.</p><div id="trampas"></div></div>
-<div class="card"><h3>Ahora tú</h3><p class="reto">Cuenta una anécdota con un cliente. Usa tres: presentar una queja, hacer una pregunta, tomar una decisión, prestar atención, sacar una foto, dar un paseo.</p></div>
-</div>
-<div data-paso="Cuéntala">
-<div class="card"><h3>Para empezar: resume el artículo</h3><p>En un minuto y sin mirarlo: qué ha cambiado, quién se queja y por qué. Usa al menos cuatro de estas palabras y márcalas cuando las hayas dicho:</p>
+<div data-cuando="casa" data-paso="Resumen">
+<div class="card"><h3>Resume el artículo</h3><p>En un minuto y sin mirarlo: qué ha cambiado, quién se queja y por qué. Usa al menos cuatro de estas palabras y márcalas cuando las hayas dicho:</p>
 <div class="usadas" id="usadas"></div><p id="usadasN" aria-live="polite"></p><div data-rec="resumen"></div></div>
-<div class="card tarea"><h3>Mini tarea final: contesta a Marcia</h3><p class="reto">Marcia es brasileña y cree que, en un país rico, ella no debería pagar más. Imagina que es clienta tuya y acaba de ver el precio. ¿Qué le dices?</p>
-<p>Contéstale de viva voz, como si la tuvieras delante. Habla entre uno y dos minutos.</p>
-<table class="criterios"><caption>Qué tendrá en cuenta tu profesor</caption><thead><tr><th scope="col">Criterio</th><th scope="col">Qué se espera</th><th scope="col">Puntos</th></tr></thead><tbody>
-<tr><th scope="row">Contenido</th><td>Comprendes su queja, explicas por qué paga más y le ofreces una solución.</td><td>2</td></tr>
-<tr><th scope="row">Trato</th><td>Le hablas de usted, con calma y cortesía.</td><td>2</td></tr>
-<tr><th scope="row">Vocabulario</th><td>Usas dos expresiones trabajadas: una colocación y un verbo con preposición.</td><td>2</td></tr>
-<tr><th scope="row">Conectores</th><td>Unes las ideas con dos o más: aunque, en cambio, así que…</td><td>2</td></tr>
-<tr><th scope="row">Pronunciación</th><td>Distingues <b>ie</b> y <b>e</b>: entiendo, tiene, pero dinero, primero.</td><td>2</td></tr>
-</tbody><tfoot><tr><th scope="row" colspan="2">Total</th><td>10</td></tr></tfoot></table>
-<div data-rec="marcia"></div></div>
 </div>
 </section>
 
 <section data-t="Debate">
 <h2>Habla</h2>
-<div class="card"><h3>Si cambiara la situación…</h3><p>Escribe el verbo en la forma correcta.</p><div id="subj"></div></div>
-<div class="card"><h3>Defiende tu opinión</h3><p>Saca una pregunta. Da dos razones y un ejemplo de tu trabajo.</p>
-<p class="reto" id="pregunta" aria-live="polite">¿Prefieres un precio único o que paguen más los visitantes de fuera?</p><button class="main" id="otraP">Sacar otra pregunta</button>
-<p style="margin-top:16px"><span class="chip">Prefiero que…</span><span class="chip">No creo que…</span><span class="chip">Si yo fuera…</span><span class="chip">Entiendo que…, pero…</span><span class="chip">No me parece justo que…</span></p><p>Graba tu respuesta: uno o dos minutos, sin leer.</p><div data-rec="debate"></div></div>
 <div class="card"><h3>Cliente difícil</h3><p>Tu profesor es el cliente. Escúchalo, cálmalo y ofrécele dos soluciones. Tenéis cinco minutos.</p>
 <p class="reto" id="rol" aria-live="polite">«He venido desde São Paulo y nadie me avisó de que iba a pagar más que un italiano. ¡Esto es una vergüenza!»</p>
 <div class="fila"><button id="otroR">Cambiar de cliente</button><button class="main" id="crono">Empezar 5:00</button></div></div>
+<div class="card"><span class="etq casa">Para casa</span><h3>Si cambiara la situación…</h3><p>Escribe el verbo en la forma correcta.</p><div id="subj"></div></div>
+<div class="card"><span class="etq casa">Para casa</span><h3>Defiende tu opinión</h3><p>Saca una pregunta. Da dos razones y un ejemplo de tu trabajo.</p>
+<p class="reto" id="pregunta" aria-live="polite">¿Prefieres un precio único o que paguen más los visitantes de fuera?</p><button class="main" id="otraP">Sacar otra pregunta</button>
+<p style="margin-top:16px"><span class="chip">Prefiero que…</span><span class="chip">No creo que…</span><span class="chip">Si yo fuera…</span><span class="chip">Entiendo que…, pero…</span><span class="chip">No me parece justo que…</span></p><p>Graba tu respuesta: uno o dos minutos, sin leer.</p><div data-rec="debate"></div></div>
 </section>
 
 <section data-t="Mensaje">
@@ -201,7 +205,7 @@ main{padding-bottom:35vh}#mesa{text-align:center;min-height:400px;scroll-margin:
 <div class="card carta"><p><b>De:</b> Lucía Ferreyra, agencia Rumbo Sur (Buenos Aires)<br><b>Asunto:</b> Visita al Louvre del viernes</p>
 <p>Buenos días:</p><p>Tenemos un grupo de 24 adultos argentinos y nos gustaría contratar una visita guiada al Louvre este viernes por la mañana. Entendemos que la entrada cuesta 22 euros por persona y que iremos todos juntos. ¿Nos lo puede confirmar?</p><p>Un saludo cordial,<br>Lucía Ferreyra</p></div>
 <div class="card"><h3>¿Qué frase enviarías?</h3><div id="registro"></div></div>
-<div class="card"><h3>Responde a Lucía</h3><p>Escribe entre 100 y 120 palabras. Corrige sus dos errores con tacto y propón una solución.</p>
+<div class="card"><span class="etq casa">Empieza en clase, termina en casa</span><h3>Responde a Lucía</h3><p>Escribe entre 100 y 120 palabras. Corrige sus dos errores con tacto y propón una solución.</p>
 <div class="card" style="background:var(--sky-bg)"><b>Datos del museo</b><ul style="margin:6px 0 0"><li>Entrada individual: 22 € para residentes del Espacio Económico Europeo, 32 € para los demás.</li><li>Grupo con guía: 28 € por persona, más la reserva. Máximo, 20 participantes.</li></ul><p class="mute" style="margin:8px 0 0">Fuente: <a href="https://www.louvre.fr/es/visita/en-grupo" target="_blank" rel="noopener">web del Louvre</a>, consultada en diciembre de 2026.</p></div>
 <p><span class="chip">Le agradezco…</span><span class="chip">Lamento informarle de que…</span><span class="chip">Le propondría que dividiéramos…</span><span class="chip">Quedo pendiente de…</span></p>
 <div class="contador"><label for="correo"><b>Tu respuesta</b></label><span id="cuenta"><b id="npal">0</b> palabras <span id="npalMsg"></span></span></div><div class="barra" aria-hidden="true"><i id="barra"></i></div><textarea id="correo" lang="es" spellcheck="false"></textarea>
@@ -209,7 +213,7 @@ main{padding-bottom:35vh}#mesa{text-align:center;min-height:400px;scroll-margin:
 <ul class="lista" id="check"></ul><p class="fb" id="ei" aria-live="polite"></p>
 <div class="fila"><button class="main" id="enviarT" hidden>Enviar el correo al profesor</button><button id="copiar">Copiar el correo</button><button id="verModelo" disabled>Ver un modelo (desde 80 palabras)</button></div>
 <div id="modelo" class="carta" style="margin-top:20px" hidden><p>Estimada Lucía:</p><p>Le agradezco su mensaje y el interés de su agencia.</p><p>Lamento informarle de que la entrada para grupos con guía cuesta 28 euros por persona, más los gastos de reserva. Los 22 euros corresponden a la entrada individual de los residentes europeos. Además, cada grupo tiene un límite de veinte personas, de modo que no podríamos entrar todos juntos.</p><p>Le propondría que dividiéramos a sus clientes en dos grupos de doce, con una hora de diferencia. Si lo prefiere, también podemos buscar otro día con más disponibilidad.</p><p>¿Sería tan amable de confirmarme qué opción les conviene? En cuanto tenga su respuesta, le enviaré el presupuesto definitivo.</p><p>Quedo pendiente de sus noticias.</p><p>Un cordial saludo,</p></div></div>
-<div class="card"><h3>Ahora, como nota de voz</h3><p>Lee tu correo en voz alta, con calma. Cuida cada <b>ie</b>.</p><div data-rec="correo"></div></div>
+<div class="card"><span class="etq casa">Para casa</span><h3>Ahora, como nota de voz</h3><p>Lee tu correo en voz alta, con calma. Cuida cada <b>ie</b>.</p><div data-rec="correo"></div></div>
 </section>
 
 <section data-t="Cierre">
@@ -218,8 +222,8 @@ main{padding-bottom:35vh}#mesa{text-align:center;min-height:400px;scroll-margin:
 <div id="compara" hidden><p style="margin-top:16px"><b>Así sonaba al empezar:</b></p><audio controls id="audioAntes"></audio></div>
 <p style="margin-top:16px">¿Qué ha cambiado? ¿Qué palabra se te resiste todavía?</p></div>
 <div class="card"><h3>Tus tres palabras</h3><p>Elige las tres que más te cuestan y di una frase con cada una.</p><div class="ops" id="tres"></div><p class="fb ok" id="tresFb" aria-live="polite"></p></div>
-<div class="card" id="entrega" hidden><h3>Entrega</h3><p>Envía lo que falte: grabaciones, correo y respuestas.</p><button class="main" id="enviarTodo">Enviar todo al profesor</button><p class="fb" id="entregaFb" aria-live="polite"></p></div>
-<div class="card"><h3>Para casa</h3><p>Graba un audio de WhatsApp de un minuto. Un cliente italiano viaja a París con su familia y te pregunta cuánto paga en el Louvre. Explícale qué cambia para él, qué no cambia y qué visita le recomiendas.</p><p>Incluye tus tres palabras difíciles y una frase con <b>«prefiero que…»</b> o <b>«si prefiere…»</b>.</p></div>
+<div class="card" id="entrega" hidden><h3>Entrega</h3><p>Púlsalo <b>antes de cerrar la página</b>, al final de la clase y cuando termines en casa.</p><button class="main" id="enviarTodo">Enviar todo al profesor</button><p class="fb" id="entregaFb" aria-live="polite"></p></div>
+<div class="card"><h3>Para casa</h3><p>Más o menos una hora. Puedes repartirla en varios días.</p><ol id="tareas"></ol><p class="mute">Al terminar, vuelve aquí y envía lo nuevo al profesor.</p></div>
 </section>
 </main>
 <script>
@@ -228,20 +232,22 @@ const mezcla=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const guarda=(k,v)=>{try{localStorage.setItem(k,v)}catch{}},lee=k=>{try{return localStorage.getItem(k)||''}catch{return''}};
 
-/* orden del día: [minutos, qué se consigue, ejercicios] */
-const ORDEN=[[12,'Distinguir e, ie y ei',['Grabar la frase inicial','Encontrar la palabra española entre cuatro lenguas','Completarla de memoria','Descubrir una familia con sorpresa','Formular la regla','Practicar con «preferir»']],
-[20,'Entender y contar una noticia',['Predecir y preparar el vocabulario','Leer un artículo de prensa','Comprender quién piensa qué','Mapear las expresiones del texto','Terminar frases con verbos preposicionales','Formar colocaciones y evitar las trampas de otras lenguas','Resumirlo','Mini tarea final: contestar a Marcia']],
-[10,'Opinar y calmar a un cliente',['Completar frases con subjuntivo','Defender una opinión','Juego de rol: el cliente difícil']],
-[13,'Responder a una agencia',['Elegir la frase adecuada','Escribir el correo','Leerlo como nota de voz']],
-[5,'Comparar y cerrar',['Grabar otra vez la frase inicial','Elegir tus tres palabras','Corrección y tarea']]];
+/* orden del día: [minutos, qué se consigue, en clase, para casa]; para casa = [texto, parte, pantalla] */
+const ORDEN=[[10,'Distinguir e, ie y ei',['Grabar la frase inicial','Encontrar la palabra española y completarla','Formular la regla'],[['Una familia con sorpresa',1,'Familia'],['Practicar con «preferir»',1,'Práctica']]],
+[23,'Entender una noticia y contestar a una clienta',['Comprender quién piensa qué','Evitar las trampas de otras lenguas','Mini tarea final: contestar a Marcia'],[['Mapear las expresiones del texto',2,'Mapa'],['Terminar frases con preposición',2,'Preposiciones'],['Formar parejas de palabras',2,'Parejas'],['Resumir el artículo en un minuto',2,'Resumen']]],
+[10,'Calmar a un cliente',['Juego de rol: el cliente difícil'],[['Completar frases con subjuntivo y grabar tu opinión',3]]],
+[12,'Responder a una agencia',['Elegir la frase adecuada','Empezar el correo'],[['Terminar el correo y leerlo como nota de voz',4]]],
+[5,'Comparar y cerrar',['Grabar otra vez la frase inicial','Elegir tus tres palabras','Enviar lo hecho al profesor'],[]]];
+const irA=(q,pantalla)=>{ir(q);if(pantalla)pasear[q](secs[q].pantallas.indexOf(pantalla))};
 /* pestañas */
 const secs=$$('section');
-function ir(i,subir=true){secs.forEach((s,j)=>s.hidden=j!==i);$$('#nav button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));if(subir)scrollTo({top:0});if(activa)activa.r.stop();if(pasear[i])pasear[i](0,false);if(i===5)compara()}
+function ir(i,subir=true){secs.forEach((s,j)=>s.hidden=j!==i);$$('#nav button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));if(subir)scrollTo({top:0});if(activa)activa.r.stop();if(pasear[i])pasear[i](secs[i].primera,false);if(i===5)compara()}
 secs.forEach((s,i)=>{const b=el('button','',i?`${i}. ${s.dataset.t}`:s.dataset.t);b.setAttribute('role','tab');b.onclick=()=>ir(i);$('#nav').append(b);s.setAttribute('role','tabpanel');
  if(i<secs.length-1){const p=el('div','pie'),n=el('button','main',`Seguir: ${secs[i+1].dataset.t}`);n.onclick=()=>ir(i+1);p.append(n);s.append(p)}});
 
 const TONOS=['#0878b8','#c93f58','#6a5ad8','#0f7569','#0878b8'];
-ORDEN.forEach(([min,meta,ej],i)=>{const c=el('details','card'),h=el('summary'),n=el('span','num',i+1),t=el('span','tit',secs[i+1].dataset.t),d=el('div','dentro'),u=el('ul'),b=el('button','main',`Empezar ${secs[i+1].dataset.t}`);c.name='orden';c.style.setProperty('--c',TONOS[i]);t.append(el('small','',`${meta} · ${min} min`));h.append(n,t);ej.forEach(x=>u.append(el('li','',x)));b.onclick=()=>ir(i+1);d.append(u,b);c.append(h,d);$('#orden').append(c)});
+{const c=el('div','card previa');c.append(el('h3','','Antes de la clase'),el('p','','Lee el artículo y prepara el vocabulario. Unos 10 minutos.'));const b=el('button','','Ir al artículo');b.onclick=()=>irA(2,'Antes de leer');c.append(b);$('#orden').append(c)}
+ORDEN.forEach(([min,meta,ej,casa],i)=>{const c=el('details','card'),h=el('summary'),n=el('span','num',i+1),t=el('span','tit',secs[i+1].dataset.t),d=el('div','dentro'),u=el('ul'),b=el('button','main',`Empezar ${secs[i+1].dataset.t}`);c.name='orden';c.style.setProperty('--c',TONOS[i]);t.append(el('small','',`${meta} · ${min} min`));h.append(n,t);ej.forEach(x=>u.append(el('li','',x)));const deberes=el('div');if(casa.length){const v=el('ul');casa.forEach(([x])=>v.append(el('li','',x)));deberes.append(el('span','etq casa','Para casa'),v)}casa.forEach(([x,q,pa])=>{const l=el('li'),e=el('button','enlace',x);e.onclick=()=>irA(q,pa);l.append(e);$('#tareas').append(l)});b.onclick=()=>ir(i+1);d.append(u,deberes,b);c.append(h,d);$('#orden').append(c)});
 
 /* ejercicios de elegir: f lleva ___ ; ops = {opción: explicación}; ok = correcta */
 const fallos=[];
@@ -474,11 +480,11 @@ $$('[data-rec]').forEach(c=>{const k=c.dataset.rec,f=el('div','fila'),b=el('butt
 const el3=new Set();['prefiero','tiempo','siempre','cliente','también','dinero','primero','manera','viernes','quiere','siguiente','treinta'].forEach(w=>{const b=el('button','',w);b.setAttribute('aria-pressed','false');b.onclick=()=>{if(el3.has(w))el3.delete(w);else if(el3.size<3)el3.add(w);const s=el3.has(w);b.setAttribute('aria-pressed',s);b.style.background=s?'var(--lila-bg)':'';$('#tresFb').textContent=el3.size===3?`Tus palabras: ${[...el3].join(', ')}.`:''};$('#tres').append(b)});
 /* las partes con [data-paso] van por pantallas, una cada vez */
 const pasear={};
-secs.forEach((sec,q)=>{const pas=[...sec.querySelectorAll('[data-paso]')];if(!pas.length)return;const menu=sec.querySelector('.pasos'),pie=sec.querySelector(':scope > .pie');
- const paso=pasear[q]=(n,subir=true)=>{if(activa)activa.r.stop();pas.forEach((d,i)=>d.hidden=i!==n);[...menu.children].forEach((b,i)=>i===n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));pie.hidden=n!==pas.length-1;if(subir)menu.scrollIntoView({block:'start'})};
- pas.forEach((d,i)=>{const b=el('button','',d.dataset.paso);b.onclick=()=>paso(i,false);menu.append(b);
+secs.forEach((sec,q)=>{const pas=[...sec.querySelectorAll('[data-paso]')];if(!pas.length)return;const cu=pas.map(d=>d.dataset.cuando||'clase'),ultima=cu.lastIndexOf('clase'),GR={antes:'Antes de clase',clase:'En clase',casa:'Para casa'};sec.primera=cu.indexOf('clase');sec.pantallas=pas.map(d=>d.dataset.paso);const tabs=[];const menu=sec.querySelector('.pasos'),pie=sec.querySelector(':scope > .pie');
+ const paso=pasear[q]=(n,subir=true)=>{if(activa)activa.r.stop();pas.forEach((d,i)=>d.hidden=i!==n);tabs.forEach((b,i)=>i===n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));pie.hidden=n!==pas.length-1&&n!==ultima;if(subir)menu.scrollIntoView({block:'start'})};
+ pas.forEach((d,i)=>{const b=el('button','',d.dataset.paso);b.onclick=()=>paso(i,false);tabs.push(b);if(cu[i]!==cu[i-1]){const g=el('div','grupo '+cu[i]);g.append(el('span','etq '+cu[i],GR[cu[i]]),el('div'));menu.append(g)}menu.lastChild.lastChild.append(b);
   const f=el('div','fila mueve'),a=el('button','','Anterior');a.onclick=()=>paso(i-1);a.style.visibility=i?'':'hidden';f.append(a);
-  if(i<pas.length-1){const z=el('button','main',`Siguiente: ${pas[i+1].dataset.paso}`);z.onclick=()=>paso(i+1);f.append(z)}d.append(f)})});
+  if(i<pas.length-1){const z=el('button',i===ultima?'':'main',`${i===ultima?'Para casa':'Siguiente'}: ${pas[i+1].dataset.paso}`);z.onclick=()=>paso(i+1);f.append(z)}d.append(f)})});
 ir(0,false);
 </script>
 </body>
