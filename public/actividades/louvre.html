@@ -63,6 +63,10 @@ details[open] summary::after{transform:rotate(225deg)}.dentro{padding:0 20px 20p
 .boton{display:inline-block;background:var(--sky);color:#fff;font-weight:800;text-decoration:none;border-radius:12px;padding:12px 22px;margin:4px 0 14px}.boton:hover{background:var(--ink)}
 .titular{font-size:1.6rem;font-weight:800;line-height:1.25;text-wrap:balance}.articulo{border-left:6px solid var(--coral)}
 .card details{border:1px solid var(--line);border-radius:12px}.card details summary{padding:12px 16px}.card details .tit{font-size:1rem;font-weight:600}.dentro2{padding:0 16px 8px}
+.parejas{display:grid;grid-template-columns:1fr 1fr;gap:20px}.parejas>div{display:flex;flex-direction:column;gap:10px}.parejas button{font-size:1.1rem;font-weight:700;min-height:52px}
+#verbos button{border-color:var(--coral);background:var(--coral-bg)}#verbos button[aria-pressed=true]{background:var(--coral);color:#fff}#nombres button{border-color:var(--lila);background:var(--lila-bg)}
+#hechas{margin-top:14px}#hechas li{padding:8px 0;border-top:1px solid var(--line)}#hechas b{color:var(--ok)}
+.trampa{border-top:1px solid var(--line);padding:18px 0 6px}.trampa .item{border:0;padding-top:8px}.trampa .frase{font-size:1.25rem;font-weight:600}.pistas{display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--mute)}.pista{display:inline-flex;align-items:center;gap:8px}.pista .bandera{width:30px;height:20px;margin:0;border-radius:4px;flex:none}
 .mueve{justify-content:space-between}
 #mesa{text-align:center}#mesa .frase{font-size:clamp(1.5rem,4.500vw,2.1rem);font-weight:600;line-height:1.35;margin:28px 0 20px;text-wrap:balance}
 #mesa .ops{justify-content:center;gap:14px}#mesa .ops button{font-size:1.4rem;font-weight:800;min-width:92px;min-height:60px;text-align:center}
@@ -131,6 +135,15 @@ details[open] summary::after{transform:rotate(225deg)}.dentro{padding:0 20px 20p
 <div class="card"><h3>¿Quién lo piensa?</h3><div id="quien"></div></div>
 <div class="card"><h3>¿Qué dice exactamente el artículo?</h3><div id="comprension"></div></div>
 </div>
+<div data-paso="Parejas">
+<div class="card"><h3>Palabras que van juntas</h3><p>Cada verbo tiene una pareja habitual. Casi todas salen en el artículo. Toca un verbo y después su pareja. <b>Sobran dos</b> de la derecha.</p>
+<div class="parejas"><div id="verbos" role="group" aria-label="Verbos"></div><div id="nombres" role="group" aria-label="Parejas"></div></div><p class="fb" id="parFb" aria-live="polite"></p><ul class="lista" id="hechas"></ul></div>
+<div class="card" id="parRegla" hidden><h3>¿Qué tienen en común?</h3><p>Son <b>colocaciones</b>: palabras que los hablantes juntan por costumbre. Otra combinación puede entenderse, pero suena rara. Por eso conviene aprenderlas enteras: no «huelga», sino <b>«convocar una huelga»</b>.</p><p>Han sobrado <b>una decisión</b> y <b>atención</b>. ¿Qué verbos les pondrías? Lo verás en la pantalla siguiente.</p></div>
+</div>
+<div data-paso="Trampas">
+<div class="card"><h3>Tus lenguas te tienden una trampa</h3><p>Cada lengua elige su verbo. Mira cómo se dice en las otras tres y completa la frase en español.</p><div id="trampas"></div></div>
+<div class="card"><h3>Ahora tú</h3><p class="reto">Cuenta una anécdota con un cliente. Usa tres: presentar una queja, hacer una pregunta, tomar una decisión, prestar atención, sacar una foto, dar un paseo.</p></div>
+</div>
 <div data-paso="Cuéntala">
 <div class="card"><h3>Explícaselo a un colega</h3><p>Resume el artículo en un minuto, sin mirarlo: qué ha cambiado, quién se queja y por qué. Usa al menos cuatro palabras:</p>
 <span class="chip">tiene</span><span class="chip">dinero</span><span class="chip">también</span><span class="chip">quieren</span><span class="chip">siente</span><span class="chip">primero</span><span class="chip">manera</span><div data-rec="resumen"></div></div>
@@ -183,10 +196,10 @@ const guarda=(k,v)=>{try{localStorage.setItem(k,v)}catch{}},lee=k=>{try{return l
 
 /* orden del día: [minutos, qué se consigue, ejercicios] */
 const ORDEN=[[12,'Distinguir e, ie y ei',['Grabar la frase inicial','Encontrar la palabra española entre cuatro lenguas','Completarla de memoria','Descubrir una familia con sorpresa','Formular la regla','Practicar con «preferir»']],
-[13,'Entender y contar una noticia',['Predecir y preparar el vocabulario','Leer un artículo de prensa','Comprender quién piensa qué','Resumirlo y contestar a una turista']],
-[15,'Opinar y calmar a un cliente',['Completar frases con subjuntivo','Defender una opinión','Juego de rol: el cliente difícil']],
-[14,'Responder a una agencia',['Elegir la frase adecuada','Escribir el correo','Leerlo como nota de voz']],
-[6,'Comparar y cerrar',['Grabar otra vez la frase inicial','Elegir tus tres palabras','Corrección y tarea']]];
+[20,'Entender y contar una noticia',['Predecir y preparar el vocabulario','Leer un artículo de prensa','Comprender quién piensa qué','Formar colocaciones y evitar las trampas de otras lenguas','Resumirlo y contestar a una turista']],
+[10,'Opinar y calmar a un cliente',['Completar frases con subjuntivo','Defender una opinión','Juego de rol: el cliente difícil']],
+[13,'Responder a una agencia',['Elegir la frase adecuada','Escribir el correo','Leerlo como nota de voz']],
+[5,'Comparar y cerrar',['Grabar otra vez la frase inicial','Elegir tus tres palabras','Corrección y tarea']]];
 /* pestañas */
 const secs=$$('section');
 function ir(i,subir=true){secs.forEach((s,j)=>s.hidden=j!==i);$$('#nav button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));if(subir)scrollTo({top:0});if(activa)activa.r.stop();if(pasear[i])pasear[i](0,false);if(i===5)compara()}
@@ -286,6 +299,31 @@ elegir($('#comprension'),[
  C('En Venecia, los vecinos entran gratis en el Palacio Ducal.','Verdadero','Exacto: es una de las excepciones que cita el artículo.','Busca las excepciones, después de la lista de museos.','Sí se dice, entre las excepciones.'),
  C('Los guías turísticos apoyan el nuevo precio.','No se dice','El artículo da voz a turistas y a sindicatos del museo. ¿Y a los guías?','No puedes negarlo con este texto: no habla de los guías.','Exacto: nadie les ha preguntado. ¿Qué dirías tú?'),
  C('Los sindicatos critican solo sus condiciones de trabajo.','Falso','Lee el último párrafo.','Exacto: también consideran ofensivos los precios según el país.','Sí se dice, en el último párrafo.')]);
+
+/* colocaciones: [verbo, pareja, ejemplo, pista del verbo] */
+const COLO=[
+ ['entrar en','vigor','La nueva tarifa entró en vigor en enero.','Se dice de una ley o una norma cuando empieza a aplicarse.'],
+ ['convocar','una huelga','Los trabajadores convocaron una huelga.','Es llamar a la gente para que participe en algo.'],
+ ['cerrar','sus puertas','El museo cerró sus puertas el lunes.','Piensa en lo que hace un museo al terminar el día.'],
+ ['recaudar','fondos','Quieren recaudar fondos para las obras.','Es reunir dinero entre muchas personas.'],
+ ['recibir','el mismo trato','Todos deberían recibir el mismo trato.','Piensa en cómo se comporta alguien contigo.'],
+ ['fijar','las tarifas','El museo fija las tarifas cada año.','Es decidir una cantidad o una fecha concreta.']];
+(()=>{const vs=$('#verbos'),ns=$('#nombres'),fb=$('#parFb');let sel=null,n=0;
+ mezcla(COLO).forEach(c=>{const b=el('button','',c[0]);b.setAttribute('aria-pressed','false');b.onclick=()=>{[...vs.children].forEach(x=>x.setAttribute('aria-pressed',x===b));sel={c,b};fb.textContent=''};vs.append(b)});
+ mezcla([...COLO.map(c=>c[1]),'una decisión','atención']).forEach(t=>{const b=el('button','',t);b.onclick=()=>{
+  if(!sel){fb.className='fb';fb.textContent='Elige primero un verbo.';return}
+  const [v,par,ej,pista]=sel.c;
+  if(t!==par){fallos.push(`Colocación: ${v} + ${t}`);fb.className='fb';fb.textContent=`«${v} ${t}» no es la pareja que buscamos. «${v[0].toUpperCase()+v.slice(1)}»: ${pista[0].toLowerCase()+pista.slice(1)}`;return}
+  const l=el('li');l.append(el('b','',`${v} ${t}`),` · ${ej}`);$('#hechas').append(l);sel.b.remove();b.remove();sel=null;fb.className='fb ok';fb.textContent='Esa es la pareja. Dila entera en voz alta.';
+  if(++n===COLO.length){[...ns.children].forEach(x=>x.disabled=true);$('#parRegla').hidden=false}};ns.append(b)})})();
+/* [portugués, italiano, francés, frase, respuesta, explicación, otras opciones] */
+[['tirar uma foto','fare una foto','prendre une photo','¿Nos puede ___ una foto delante de la Pirámide?','sacar','También se dice «hacer» o «tomar» una foto.',{tirar:'Viene del portugués. Solo se oye en algunas zonas de América: mejor busca el verbo general.',prender:'Viene del francés «prendre». En español, prender es encender o detener.'}],
+ ['prestem atenção','fate attenzione','faites attention','Por favor, ___ atención al escalón.','presten','Aquí el portugués te ayuda: prestar atención.',{hagan:'Es el verbo del italiano y del francés. El portugués te da una pista mejor.',den:'Suena extraño en español. Mira el verbo portugués.'}],
+ ['fazer perguntas','fare domande','poser des questions','Pueden ___ preguntas durante la visita.','hacer','Como en portugués e italiano.',{posar:'Viene del francés «poser». En español, posar es quedarse quieto para un retrato.',poner:'Se parece al francés, pero en español las preguntas no se ponen.'}],
+ ['tomar uma decisão','prendere una decisione','prendre une décision','El grupo todavía no ha ___ una decisión.','tomado','Otra vez gana el portugués: tomar una decisión.',{prendido:'Viene del italiano y del francés. En español se prende una luz.',hecho:'Las decisiones no se hacen. Mira el verbo portugués.'}],
+ ['fazer uma reclamação','fare un reclamo','déposer une plainte','Una clienta ha ___ una queja en la agencia.','presentado','También se oye «poner una queja». Las dos son correctas.',{hecho:'Es el verbo del portugués y del italiano. En español suena a traducción.',depositado:'Viene del francés «déposer». En español se deposita dinero en el banco.'}],
+ ['dar um passeio','fare una passeggiata','faire une promenade','Después de comer, podemos ___ un paseo por el Sena.','dar','Como en portugués: dar un paseo.',{hacer:'Es el verbo del italiano y del francés. Mira el portugués.',tomar:'Se toma un café o un taxi, pero no un paseo.'}]
+].forEach(([pt,it,fr,f,ok,bien,o])=>{const c=el('div','trampa'),l=el('div','pistas');[pt,it,fr].forEach((t,i)=>{const x=el('span','pista');x.append(bandera(i),t);l.append(x)});c.append(l);elegir(c,[{f,ok,ops:{[ok]:bien,...o}}]);$('#trampas').append(c)});
 
 /* subjuntivo: escribir */
 [['Si los guías ',' (protestar), el museo tendría que escucharlos.',['protestaran','protestasen'],'protestaron'],
