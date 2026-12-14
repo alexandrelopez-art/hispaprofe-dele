@@ -82,7 +82,7 @@ details[open] summary::after{transform:rotate(225deg)}.dentro{padding:0 20px 20p
 <p class="mute" id="aviso" hidden>Tus grabaciones solo salen de este navegador si pulsas «Enviar». Se guardan en el Drive privado de tu profesor, que las escucha y prepara la corrección con ayuda de una inteligencia artificial.</p>
 <p>Graba esta frase antes de empezar. La escucharás otra vez al final.</p>
 <div class="card"><p class="reto">Prefiero que el cliente tenga tiempo y no pierda dinero.</p><div data-rec="antes"></div></div>
-<div class="card" id="juego"><h3>Cuatro lenguas, una española</h3><p>Todas significan lo mismo. Toca la palabra <b>española</b> y memorízala: después se tapan y tendrás que completarla.</p><div id="mesa"></div></div>
+<div class="card" id="juego"><h3>Cuatro lenguas, una española</h3><p>Todas significan lo mismo. Fíjate bien y toca la palabra <b>española</b>: en cuanto aciertes, se esconden todas y tendrás que completarla de memoria.</p><div id="mesa"></div></div>
 <div class="card"><h3>Una familia con sorpresa</h3><p>Conoces siete, fiesta e invierno. ¿Qué pasa con sus parientes?</p><div id="familia"></div></div>
 <div class="card"><h3>Formula la regla</h3><div id="regla"></div></div>
 <div class="card" id="reglaVista" hidden><h3>La regla</h3>
@@ -199,8 +199,7 @@ const bandera=i=>{const b=el('span','bandera');b.setAttribute('role','img');b.se
   m.append(el('span','',`Palabra ${n+1} de ${orden.length}`),el('span','',`Sin fallos: ${bien}`));
   const cs=mezcla([0,1,2,3]).map(i=>{const b=el('button','',pal[i]);b.dataset.i=i;b.onclick=()=>{
    if(i!==3){limpio=false;fallos.push(`Buscar «${es}» → ${pal[i]} (${LENG[i]})`);b.className='mal';b.disabled=true;b.append(bandera(i));fb.className='fb';fb.textContent=pal[i]==='primo'?'Es italiano. En español «primo» existe, pero es el hijo de tu tío.':`«${pal[i]}» es ${LENG[i]}. Sigue buscando.`;return}
-   cs.forEach(c=>{c.disabled=true;if(!c.querySelector('.bandera'))c.append(bandera(c.dataset.i))});b.className='bien';fb.className='fb ok';fb.textContent=`Sí, «${es}». Mírala bien y dila en voz alta.`;
-   const t=el('button','main','Tapar y completar');t.onclick=()=>completar();z.append(t);t.focus({preventScroll:true})};g.append(b);return b});
+   cs.forEach(c=>{c.disabled=true});completar()};g.append(b);return b});
   function completar(){z.replaceChildren();fb.textContent='';cs.forEach(c=>{c.className='tapada';c.replaceChildren('?',bandera(c.dataset.i))});
    const p=el('p','frase'),o=el('div','ops'),h=el('span','hueco','…'),[a,c]=frase.split('___');p.append(a,h,c);
    ['e','ie','ei'].forEach(k=>{const b=el('button','',k);b.onclick=()=>{
