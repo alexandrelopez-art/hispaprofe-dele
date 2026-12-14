@@ -66,7 +66,6 @@ details[open] summary::after{transform:rotate(225deg)}.dentro{padding:0 20px 20p
 .titular{font-size:1.6rem;font-weight:800;line-height:1.25;text-wrap:balance}.articulo{border-left:6px solid var(--coral)}
 .card details{border:1px solid var(--line);border-radius:12px}.card details summary{padding:12px 16px}.card details .tit{font-size:1rem;font-weight:600}.dentro2{padding:0 16px 8px}
 .marca{padding:1px 5px;border-radius:4px;font-weight:700}.marca.c{background:#ffd98a;text-decoration:underline solid 2px;text-underline-offset:4px}.marca.p{background:#bfe6d4;text-decoration:underline dashed 2px;text-underline-offset:4px}.marca.x{background:#bfe3fb;text-decoration:underline dotted 2px;text-underline-offset:4px}
-.prepo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:1.15rem}.prepo input[type=text]{flex:1 1 300px;width:auto}.prepo input.bien{border-color:var(--ok);background:var(--ok-bg)}
 .usadas{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}.usada{display:inline-flex;align-items:center;gap:10px;background:var(--lila-bg);border:2px solid transparent;border-radius:12px;padding:8px 16px;cursor:pointer;font-weight:600}.usada input{width:20px;height:20px;accent-color:var(--ok);margin:0}.usada:has(:checked){background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
 #usadasN{font-weight:700;color:var(--mute)}.contador{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px}#cuenta{font-size:1.1rem;font-variant-numeric:tabular-nums}#npal{font-size:1.6rem;color:var(--sky)}#cuenta.bien,#cuenta.bien #npal{color:var(--ok)}#cuenta.mas,#cuenta.mas #npal{color:var(--coral)}
 .barra{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin:6px 0 10px}.barra i{display:block;height:100%;width:0;background:var(--sky);transition:width .2s}.barra i.bien{background:var(--ok)}.barra i.mas{background:var(--coral)}
@@ -175,8 +174,8 @@ main{padding-bottom:35vh}#mesa{text-align:center;min-height:400px;scroll-margin:
 <div class="card"><h3>Úsalo</h3><p class="reto">Cuenta la historia de un cliente con un conector, una colocación y un verbo con preposición del mapa.</p></div>
 </div>
 <div data-cuando="casa" data-paso="Preposiciones">
-<div class="card"><h3>Termina la frase según el artículo</h3><p>Cada verbo pide su preposición. Escribe el final de la frase: <b>preposición + lo que cuenta el artículo</b>. No hay una sola respuesta correcta.</p><div id="prepos"></div></div>
-<div class="card" id="preposFin" hidden><h3>Llévatelos enteros</h3><p>Un verbo con preposición se aprende como una sola pieza: <b>quejarse de, protestar por, obligar a, depender de, consistir en, comparar con</b>.</p><p>Elige dos y di una frase sobre tu trabajo.</p></div>
+<div class="card"><h3>¿Con qué preposición va cada verbo?</h3><p>Elige la preposición.</p><div id="prepos"></div></div>
+<div class="card" id="preposFin" hidden><h3>Apréndelos juntos</h3><p><b>quejarse de · protestar por · obligar a · depender de · consistir en · comparar con</b></p></div>
 </div>
 <div data-cuando="casa" data-paso="Parejas">
 <div class="card"><h3>Palabras que van juntas</h3><p>Cada verbo tiene una pareja habitual. Casi todas salen en el artículo. Toca un verbo y después su pareja. <b>Sobran dos</b> de la derecha.</p>
@@ -234,7 +233,7 @@ const guarda=(k,v)=>{try{localStorage.setItem(k,v)}catch{}},lee=k=>{try{return l
 
 /* orden del día: [minutos, qué se consigue, en clase, para casa]; para casa = [texto, parte, pantalla] */
 const ORDEN=[[10,'Distinguir e, ie y ei',['Grabar la frase inicial','Encontrar la palabra española y completarla','Formular la regla'],[['Una familia con sorpresa',1,'Familia'],['Practicar con «preferir»',1,'Práctica']]],
-[23,'Entender una noticia y contestar a una clienta',['Comprender quién piensa qué','Evitar las trampas de otras lenguas','Mini tarea final: contestar a Marcia'],[['Mapear las expresiones del texto',2,'Mapa'],['Terminar frases con preposición',2,'Preposiciones'],['Formar parejas de palabras',2,'Parejas'],['Resumir el artículo en un minuto',2,'Resumen']]],
+[23,'Entender una noticia y contestar a una clienta',['Comprender quién piensa qué','Evitar las trampas de otras lenguas','Mini tarea final: contestar a Marcia'],[['Mapear las expresiones del texto',2,'Mapa'],['Elegir la preposición de cada verbo',2,'Preposiciones'],['Formar parejas de palabras',2,'Parejas'],['Resumir el artículo en un minuto',2,'Resumen']]],
 [10,'Calmar a un cliente',['Juego de rol: el cliente difícil'],[['Completar frases con subjuntivo y grabar tu opinión',3]]],
 [12,'Responder a una agencia',['Elegir la frase adecuada','Empezar el correo'],[['Terminar el correo y leerlo como nota de voz',4]]],
 [5,'Comparar y cerrar',['Grabar otra vez la frase inicial','Elegir tus tres palabras','Enviar lo hecho al profesor'],[]]];
@@ -364,27 +363,18 @@ const RESUMEN=['Visitar el Louvre cuesta más si vienes de lejos. El nuevo preci
    else tr.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)||!/\p{L}/u.test(w)){p.append(w);return}const b=el('button','',w);b.tabIndex=-1;b.onclick=()=>{fb.className='fb';fb.textContent=`«${w.replace(/[.,:]/g,'')}» no forma parte de ninguna expresión del mapa.`};p.append(b)})});$('#mapaTexto').append(p)});
  $('#mapaTodo').onclick=()=>{exprs.forEach(pinta);fb.className='fb ok';fb.textContent='Este es el mapa completo. Elige cinco expresiones para tu cuaderno.'}})();
 
-/* verbos con preposición: [principio, preposiciones válidas, sentido, pista de sentido, ejemplo, {preposición errónea: explicación}, pista] */
+/* verbos con preposición: [infinitivo, antes, preposición, después, {errónea: explicación}] */
 const PREPOS=[
- ['La turista uruguaya se queja',['de'],/preci|tarif|car[oa]|pag|cost|cuest|aument|subid|diferenc|injust|viaj|lej|distan/,'¿Qué le parece injusto a Pamela?','del nuevo precio, porque el viaje ya le sale muy caro',{por:'«Quejarse por» existe, pero para decir de qué se queja alguien lo habitual es otra preposición. La misma que en francés: «se plaindre…».'},'Piensa en el francés: «se plaindre…».'],
- ['El personal del museo protesta',['por','contra'],/condicion|trabaj|laboral|sueld|salari|preci|tarif|medida/,'¿Qué quieren mejorar los trabajadores?','por sus condiciones de trabajo',{de:'«Protestar» no va con «de». Busca la preposición de la causa.'},'Es la preposición de la causa, o la de estar en contra.'],
- ['Las huelgas obligaron al museo',['a'],/cerr|cierr/,'¿Qué tuvo que hacer el museo el 12 de enero?','a cerrar sus puertas',{de:'«Obligar» no lleva «de». En tus otras tres lenguas va con la misma que en español.',que:'Con «que» necesitas también la preposición: «obligar a que…».'},'Es la misma que en portugués, italiano y francés.'],
- ['Ahora, el precio de la entrada depende',['de'],/pais|proced|orig|nacional|resid|lugar|vien|pasaport|donde|visitante/,'¿Por qué unos pagan 22 euros y otros 32?','del país de procedencia del visitante',{da:'Esa es la preposición italiana: «dipende da». En español cambia una letra.',a:'No es esa. Compara con el francés: «dépendre…».'},'En italiano es «dipende da». En español cambia una letra.'],
- ['La medida consiste',['en'],/cobr|pag|preci|tarif|sub|aument|pon|impon/,'¿Qué ha decidido hacer el Louvre?','en cobrar más a los visitantes de fuera de Europa',{a:'Es la del francés «consister à». En español va como en portugués: «consistir em».',de:'No es esa. Compara con el portugués: «consistir em».'},'Compara con el portugués: «consistir em».'],
- ['La turista brasileña compara París',['con'],/india/,'¿De qué otro país habla Marcia?','con la India, donde le parece justo que el turista pague más',{a:'A veces se oye «comparar a», pero para poner dos lugares frente a frente usa la preposición del portugués: «comparar com».',y:'Falta la preposición. Compara con el portugués: «comparar com».'},'Compara con el portugués: «comparar com».']];
-const escritas=[];
-(()=>{const limpio=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[.…]+$/,'').trim().replace(/\s+/g,' ');let hechas=0;
- PREPOS.forEach(([ini,preps,sentido,pregunta,ej,malas,pista],q)=>{const d=el('div','item'),l=el('label','prepo'),i=el('input'),f=el('div','fila'),b=el('button','','Comprobar'),v=el('button','','Ver un ejemplo'),fb=el('p','fb');
-  l.append(el('b','',ini),i);i.type='text';i.autocomplete='off';i.autocapitalize='off';i.spellcheck=false;i.placeholder='…';fb.setAttribute('aria-live','polite');v.hidden=true;f.append(b,v);d.append(l,f,fb);$('#prepos').append(d);
-  let bien=false;const mal=t=>{fb.className='fb';i.classList.remove('bien');fb.textContent=t;v.hidden=false};
-  const ver=()=>{const t=limpio(i.value);if(!t)return;escritas[q]=`${ini} ${i.value.trim()}`;const w=t.split(' '),pr={del:'de',al:'a'}[w[0]]||w[0];
-   if(!preps.includes(pr)){fallos.push(`Preposición: ${ini} ${i.value.trim()}`);mal(malas[pr]||`${/^(de|a|en|con|por|para|sobre|contra|entre|desde|da|di|em|com)$/.test(pr)?`«${pr}» no es la preposición de este verbo.`:'Empieza por la preposición.'} ${pista}`);return}
-   if(/^(de|a) el /.test(t+' ')){mal(`La preposición es correcta, pero «${w[0]} el» se une: «${w[0]==='de'?'del':'al'}».`);return}
-   if(w.length<2){mal('La preposición es correcta. Ahora termina la frase.');return}
-   if(!sentido.test(t)){mal(`La preposición es correcta. Comprueba el sentido en el artículo: ${pregunta[0]+pregunta.slice(1)}`);return}
-   fb.className='fb ok';fb.textContent=`Muy bien. Otra posibilidad: «${ini} ${ej}».`;v.hidden=true;i.classList.add('bien');if(!bien){bien=true;if(++hechas===PREPOS.length)$('#preposFin').hidden=false}};
-  b.onclick=ver;i.onkeydown=e=>{if(e.key==='Enter')ver()};i.oninput=()=>i.classList.remove('bien');
-  v.onclick=()=>{fb.className='fb';fb.textContent=`Por ejemplo: «${ini} ${ej}». Ahora escríbela a tu manera.`}})})();
+ ['quejarse','Los turistas se quejan','de','los nuevos precios.',{por:'Para decir de qué se queja alguien, lo habitual es «de», como en francés: «se plaindre de».'}],
+ ['protestar','El personal protesta','por','sus condiciones de trabajo.',{de:'«Protestar» no va con «de». Busca la preposición de la causa.'}],
+ ['obligar','Las huelgas obligaron al museo','a','cerrar sus puertas.',{de:'Es la misma que en portugués, italiano y francés, y no es «de».'}],
+ ['depender','El precio depende','de','la procedencia del visitante.',{a:'En italiano es «dipende da». En español cambia una letra.'}],
+ ['consistir','La medida consiste','en','cobrar más a algunos visitantes.',{a:'Es la del francés «consister à». En español va como en portugués: «consistir em».'}],
+ ['comparar','Marcia compara París','con','la India.',{a:'«Comparar a» existe, pero para poner dos lugares frente a frente usa la del portugués: «comparar com».'}]];
+(()=>{let hechas=0;PREPOS.forEach(([inf,antes,ok,despues,malas])=>{const d=el('div','item'),f=el('p'),h=el('b','','___'),o=el('div','fila'),fb=el('p','fb');fb.setAttribute('aria-live','polite');f.append(`${antes} `,h,` ${despues}`);
+  ['a','con','de','en','por'].forEach(x=>{const b=el('button','',x);b.onclick=()=>{if(x===ok){h.textContent=x;b.classList.add('bien');o.querySelectorAll('button').forEach(y=>y.disabled=true);fb.className='fb ok';fb.textContent=`Sí: ${inf} ${ok}.`;if(++hechas===PREPOS.length)$('#preposFin').hidden=false}
+   else{b.disabled=true;b.classList.add('mal');fallos.push(`Preposición: ${inf} ${x} (es ${ok})`);fb.className='fb';fb.textContent=malas[x]||`«${inf}» no va con «${x}». Prueba otra.`}};o.append(b)});
+  d.append(f,o,fb);$('#prepos').append(d)})})();
 
 /* colocaciones: [verbo, pareja, ejemplo, pista del verbo] */
 const COLO=[
@@ -458,7 +448,7 @@ async function enviar(pieza,blob){const tipoMime=blob.type.split(';')[0];
  const p=await fetch('/actividades/louvre/permiso',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codigo,pieza,tipoMime,bytes:blob.size})});
  const d=await p.json().catch(()=>({}));if(!p.ok)throw new Error(d.error||'No se pudo enviar.');
  const s=await fetch(d.url,{method:'PUT',headers:{'Content-Type':tipoMime},body:blob});if(!s.ok)throw new Error('La subida se ha cortado. Vuelve a intentarlo.')}
-const trabajo=()=>new Blob([`CORREO\n${tx.value.trim()||'(sin escribir)'}\n\nTRES PALABRAS\n${[...el3].join(', ')||'(sin elegir)'}\n\nPREGUNTA DEL DEBATE\n${preguntaDebate||'(sin grabar)'}\n\nRESUMEN\nPalabras marcadas: ${[...usadas].join(', ')||'(ninguna)'}\n\nFRASES CON PREPOSICIÓN (último intento)\n${escritas.filter(Boolean).join('\n')||'(sin hacer)'}\n\nFALLOS EN LOS EJERCICIOS\n${fallos.join('\n')||'(ninguno)'}\n`],{type:'text/plain'});
+const trabajo=()=>new Blob([`CORREO\n${tx.value.trim()||'(sin escribir)'}\n\nTRES PALABRAS\n${[...el3].join(', ')||'(sin elegir)'}\n\nPREGUNTA DEL DEBATE\n${preguntaDebate||'(sin grabar)'}\n\nRESUMEN\nPalabras marcadas: ${[...usadas].join(', ')||'(ninguna)'}\n\nFALLOS EN LOS EJERCICIOS\n${fallos.join('\n')||'(ninguno)'}\n`],{type:'text/plain'});
 const mensaje=e=>e instanceof TypeError?'No hay conexión. Vuelve a intentarlo.':e.message;
 $('#enviarT').onclick=async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='Enviando…';try{await enviar('trabajo',trabajo());b.textContent='Enviado. Enviar otra vez'}catch(x){b.textContent=mensaje(x)}b.disabled=false};
 $('#enviarTodo').onclick=async e=>{const b=e.currentTarget,f=$('#entregaFb');b.disabled=true;f.className='fb ok';f.textContent='Enviando…';
