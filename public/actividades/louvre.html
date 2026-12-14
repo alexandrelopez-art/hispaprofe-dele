@@ -90,7 +90,7 @@ details[open] summary::after{transform:rotate(225deg)}.dentro{padding:0 20px 20p
 <div class="card"><h3>Formula la regla</h3><div id="regla"></div></div>
 <div class="card" id="reglaVista" hidden><h3>La regla</h3>
 <ul><li>El <b>ei</b> portugués suele ser <b>e</b> en español: <i>janeiro → enero, solteiro → soltero</i>.</li>
-<li>La <b>e</b> portuguesa con acento a veces se abre en <b>ie</b>: <i>terra → tierra, vento → viento</i>. No siempre: <i>mesa → mesa</i>.</li>
+<li>En algunas palabras, la <b>e</b> portuguesa pasa a <b>ie</b>: <i>terra → tierra, vento → viento</i>. En otras no cambia: <i>mesa → mesa</i>.</li>
 <li>Unas pocas palabras sí llevan <b>ei</b>: <i>aceite, peine, veinte</i>.</li>
 <li>En <b>ie</b>, la i es muy breve y la fuerza cae en la <b>e</b>. Ya lo dices en italiano: <i>piede, vieni, ieri</i>.</li></ul>
 <p>Dilo en cadena: <b>ro → fiero → prefiero</b>. Después: <b>piede → pie → piedra</b>.</p></div>
@@ -222,7 +222,7 @@ elegir($('#familia'),[
  V('En diciembre hay horario inv___rnal.','e','Invierno, pero invernal: la fuerza está en -nal.','La fuerza cae en -nal, al final.')]);
 elegir($('#regla'),[
  {f:'El ei de «dinheiro» suele convertirse en ___.',ok:'una e',ops:{'una e':'Sí: primero, dinero, manera.','un ie':'Recuerda cómo se escriben «primero» y «dinero».','una i':'Ninguna palabra del juego lo hace.'}},
- {f:'Una e portuguesa con fuerza, como la de «medo», ___ se abre en ie.',ok:'a veces',ops:{'a veces':'Sí: miedo y siete, pero mesa se queda igual.','siempre':'Piensa en «mesa»: ¿cambia del portugués al español?','nunca':'Recuerda «piedra» y «siete».'}},
+ {f:'Portugués «medo», español «miedo»: la e pasa a ie ___.',ok:'en algunas palabras',ops:{'en algunas palabras':'Sí. Cambian medo → miedo y sete → siete, pero mesa → mesa se queda igual.','en todas las palabras':'Piensa en «mesa»: ¿cambia del portugués al español?','solo en «miedo»':'Recuerda también «pedra → piedra» y «sete → siete».'}},
  {f:'Al decir «prefiero», la fuerza cae en la ___.',ok:'segunda e',ops:{'segunda e':'Eso es: pre-FIE-ro. La i solo da paso a la e.','i':'Si cargas la i, oirás «pre-fí-ero», con una sílaba de más.','primera e':'La sílaba fuerte es la penúltima: pre-FIE-ro.'}}],()=>$('#reglaVista').hidden=false);
 const P=(f,ok,bien,mal)=>({f,ok,fijo:true,ops:Object.fromEntries(['e','ie','ei','i'].map(k=>[k,k===ok?bien:(mal[k]||(k==='ei'?'Ninguna forma de «preferir» lleva ei.':mal.x))]))});
 elegir($('#preferir'),[
