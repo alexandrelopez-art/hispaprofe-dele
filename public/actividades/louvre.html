@@ -60,6 +60,9 @@ details[open] summary::after{transform:rotate(225deg)}.dentro{padding:0 20px 20p
 .cartas small{font-size:1rem;font-weight:600;color:var(--mute)}.cartas button:disabled{opacity:1}.cartas button:disabled:not(.mal,.bien,.tapada){border-color:var(--line)}
 .bandera{display:block;width:54px;height:36px;margin-top:6px;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px #143a4f33}.bandera svg{display:block;width:100%;height:100%}
 .cartas .mal{background:var(--coral-bg);border-color:var(--coral)}.cartas .bien{background:var(--ok-bg);border-color:var(--ok)}
+#mesa{text-align:center}#mesa .frase{font-size:clamp(1.5rem,4.500vw,2.1rem);font-weight:600;line-height:1.35;margin:28px 0 20px;text-wrap:balance}
+#mesa .ops{justify-content:center;gap:14px}#mesa .ops button{font-size:1.4rem;font-weight:800;min-width:92px;min-height:60px;text-align:center}
+.junta{white-space:nowrap}
 .cartas .tapada{background:var(--lila-bg);border-color:var(--lila)}
 @media(max-width:600px){.cartas{grid-template-columns:1fr 1fr}.cartas button{min-height:92px}.dentro{padding-left:20px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -201,7 +204,7 @@ const bandera=i=>{const b=el('span','bandera');b.setAttribute('role','img');b.se
    if(i!==3){limpio=false;fallos.push(`Buscar «${es}» → ${pal[i]} (${LENG[i]})`);b.className='mal';b.disabled=true;b.append(bandera(i));fb.className='fb';fb.textContent=pal[i]==='primo'?'Es italiano. En español «primo» existe, pero es el hijo de tu tío.':`«${pal[i]}» es ${LENG[i]}. Sigue buscando.`;return}
    cs.forEach(c=>{c.disabled=true});completar()};g.append(b);return b});
   function completar(){z.replaceChildren();fb.textContent='';cs.forEach(c=>{c.className='tapada';c.replaceChildren('?',bandera(c.dataset.i))});
-   const p=el('p','frase'),o=el('div','ops'),h=el('span','hueco','…'),[a,c]=frase.split('___');p.append(a,h,c);
+   const p=el('p','frase'),o=el('div','ops'),h=el('span','hueco','…'),[a,c]=frase.split('___'),ia=a.lastIndexOf(' ')+1,ic=(c+' ').search(/[ .]/),w=el('span','junta');w.append(a.slice(ia),h,c.slice(0,ic));p.append(a.slice(0,ia),w,c.slice(ic));
    ['e','ie','ei'].forEach(k=>{const b=el('button','',k);b.onclick=()=>{
     if(k!==ok){limpio=false;fallos.push(`${frase} → ${k}`);b.classList.add('mal');b.disabled=true;fb.className='fb';fb.textContent=ok==='e'?'Aquí no hay diptongo: basta una vocal.':k==='e'?'Falta una vocal. ¿Va antes o después de la e?':'Las vocales están al revés. Dila despacio.';return}
     h.textContent=k;h.classList.add('ok');o.remove();if(limpio)bien++;fb.className='fb ok';fb.textContent=porque;
