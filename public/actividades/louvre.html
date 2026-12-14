@@ -63,6 +63,13 @@ details[open] summary::after{transform:rotate(225deg)}.dentro{padding:0 20px 20p
 .boton{display:inline-block;background:var(--sky);color:#fff;font-weight:800;text-decoration:none;border-radius:12px;padding:12px 22px;margin:4px 0 14px}.boton:hover{background:var(--ink)}
 .titular{font-size:1.6rem;font-weight:800;line-height:1.25;text-wrap:balance}.articulo{border-left:6px solid var(--coral)}
 .card details{border:1px solid var(--line);border-radius:12px}.card details summary{padding:12px 16px}.card details .tit{font-size:1rem;font-weight:600}.dentro2{padding:0 16px 8px}
+.marca{padding:1px 5px;border-radius:4px;font-weight:700}.marca.c{background:#ffd98a;text-decoration:underline solid 2px;text-underline-offset:4px}.marca.p{background:#bfe6d4;text-decoration:underline dashed 2px;text-underline-offset:4px}.marca.x{background:#bfe3fb;text-decoration:underline dotted 2px;text-underline-offset:4px}
+.familias{display:flex;flex-wrap:wrap;gap:12px 48px}.familias ul{margin-top:6px}
+#marcadores button{border-radius:12px;padding:8px 16px;border:3px solid transparent}#marcadores button[aria-pressed=true]{border-color:var(--ink)}
+.mapa{display:grid;grid-template-columns:1fr 230px;gap:26px;margin-top:18px}#mapaTexto{font-size:1.15rem;line-height:2}#mapaTexto button{all:unset;cursor:pointer;border-radius:4px}#mapaTexto button:hover{background:var(--sky-bg)}#mapaTexto button:focus-visible{outline:3px solid var(--lila)}
+#mapaTexto button.marca{padding:1px 4px;font-weight:700}#mapaTexto button.c{background:#ffd98a;text-decoration:underline solid 2px;text-underline-offset:4px}#mapaTexto button.p{background:#bfe6d4;text-decoration:underline dashed 2px;text-underline-offset:4px}#mapaTexto button.x{background:#bfe3fb;text-decoration:underline dotted 2px;text-underline-offset:4px}
+#mapaListas{background:var(--bg);border-radius:12px;padding:14px;align-self:start;font-size:1rem}#mapaListas ul{min-height:1.6em;margin:6px 0 14px}
+@media(max-width:700px){.mapa{grid-template-columns:1fr}}
 .parejas{display:grid;grid-template-columns:1fr 1fr;gap:20px}.parejas>div{display:flex;flex-direction:column;gap:10px}.parejas button{font-size:1.1rem;font-weight:700;min-height:52px}
 #verbos button{border-color:var(--coral);background:var(--coral-bg)}#verbos button[aria-pressed=true]{background:var(--coral);color:#fff}#nombres button{border-color:var(--lila);background:var(--lila-bg)}
 #hechas{margin-top:14px}#hechas li{padding:8px 0;border-top:1px solid var(--line)}#hechas b{color:var(--ok)}
@@ -127,13 +134,21 @@ details[open] summary::after{transform:rotate(225deg)}.dentro{padding:0 20px 20p
 <div class="card articulo"><p class="mute">AFP, en la revista Expansión (México) · 14 de enero de 2026 · 5 minutos</p>
 <p class="titular">Los visitantes extranjeros del Louvre se quejan del nuevo precio</p>
 <a class="boton" href="https://expansion.mx/tendencias/2026/01/14/visitantes-extranjeros-al-museo-de-louvre-pagan-45-mas-es-injusto-se-quejan" target="_blank" rel="noopener">Leer el artículo en Expansión</a>
-<p class="mute">Se abre en otra pestaña y es gratis. Si pide permiso para usar tus datos, puedes rechazarlo.</p></div>
+<p class="mute">Se abre en otra pestaña y es gratis. Si pide permiso para usar tus datos, puedes rechazarlo. Si te molestan los anuncios, activa la vista de lectura del navegador.</p></div>
 <div class="card"><h3>Mientras lees</h3><ol><li>Comprueba tus predicciones sobre los tres turistas.</li><li>Busca dos argumentos a favor del nuevo precio y dos en contra.</li><li>Apunta cuatro palabras con <b>ie</b> y léelas en voz alta.</li><li>Los periodistas también se equivocan: en el párrafo sobre Venecia hay una palabra que no existe. ¿Cuál es y qué querían decir?</li></ol>
 <details><summary><span class="tit">Comprobar la palabra inventada</span></summary><div class="dentro2"><p>«Architurística». Quizá querían decir «muy turística»: el prefijo <i>archi-</i> refuerza algunos adjetivos, como en <i>archiconocido</i>. Aquí se entiende, pero suena a invento.</p></div></details></div>
 </div>
 <div data-paso="Comprende">
 <div class="card"><h3>¿Quién lo piensa?</h3><div id="quien"></div></div>
 <div class="card"><h3>¿Qué dice exactamente el artículo?</h3><div id="comprension"></div></div>
+</div>
+<div data-paso="Mapa">
+<div class="card"><h3>El texto, mapeado</h3><p>Este resumen usa expresiones del artículo. Elige un marcador y toca las que correspondan. Hay 16.</p>
+<div class="fila" id="marcadores" role="group" aria-label="Marcadores"></div>
+<div class="mapa"><div id="mapaTexto"></div><div id="mapaListas"></div></div>
+<p class="fb" id="mapaFb" aria-live="polite"></p><div class="fila"><button id="mapaTodo">Ver el mapa completo</button></div></div>
+<div class="card" id="mapaOriginal" hidden><h3>Búscalas en el artículo</h3><p>Estas expresiones salen tal cual en el original. <a href="https://expansion.mx/tendencias/2026/01/14/visitantes-extranjeros-al-museo-de-louvre-pagan-45-mas-es-injusto-se-quejan" target="_blank" rel="noopener">Ábrelo</a>, localízalas y lee la frase completa.</p><div class="familias" id="mapaEnlaces"></div></div>
+<div class="card"><h3>Úsalo</h3><p class="reto">Cuenta la historia de un cliente con un conector, una colocación y un verbo con preposición del mapa.</p></div>
 </div>
 <div data-paso="Parejas">
 <div class="card"><h3>Palabras que van juntas</h3><p>Cada verbo tiene una pareja habitual. Casi todas salen en el artículo. Toca un verbo y después su pareja. <b>Sobran dos</b> de la derecha.</p>
@@ -196,7 +211,7 @@ const guarda=(k,v)=>{try{localStorage.setItem(k,v)}catch{}},lee=k=>{try{return l
 
 /* orden del día: [minutos, qué se consigue, ejercicios] */
 const ORDEN=[[12,'Distinguir e, ie y ei',['Grabar la frase inicial','Encontrar la palabra española entre cuatro lenguas','Completarla de memoria','Descubrir una familia con sorpresa','Formular la regla','Practicar con «preferir»']],
-[20,'Entender y contar una noticia',['Predecir y preparar el vocabulario','Leer un artículo de prensa','Comprender quién piensa qué','Formar colocaciones y evitar las trampas de otras lenguas','Resumirlo y contestar a una turista']],
+[20,'Entender y contar una noticia',['Predecir y preparar el vocabulario','Leer un artículo de prensa','Comprender quién piensa qué','Mapear las expresiones del texto','Formar colocaciones y evitar las trampas de otras lenguas','Resumirlo y contestar a una turista']],
 [10,'Opinar y calmar a un cliente',['Completar frases con subjuntivo','Defender una opinión','Juego de rol: el cliente difícil']],
 [13,'Responder a una agencia',['Elegir la frase adecuada','Escribir el correo','Leerlo como nota de voz']],
 [5,'Comparar y cerrar',['Grabar otra vez la frase inicial','Elegir tus tres palabras','Corrección y tarea']]];
@@ -299,6 +314,22 @@ elegir($('#comprension'),[
  C('En Venecia, los vecinos entran gratis en el Palacio Ducal.','Verdadero','Exacto: es una de las excepciones que cita el artículo.','Busca las excepciones, después de la lista de museos.','Sí se dice, entre las excepciones.'),
  C('Los guías turísticos apoyan el nuevo precio.','No se dice','El artículo da voz a turistas y a sindicatos del museo. ¿Y a los guías?','No puedes negarlo con este texto: no habla de los guías.','Exacto: nadie les ha preguntado. ¿Qué dirías tú?'),
  C('Los sindicatos critican solo sus condiciones de trabajo.','Falso','Lee el último párrafo.','Exacto: también consideran ofensivos los precios según el país.','Sí se dice, en el último párrafo.')]);
+
+/* mapa: c = colocaciones, p = preposiciones, x = conectores. El artículo no se copia: se mapea un resumen propio */
+const MAPA={c:['Colocaciones','Dos o más palabras que suelen ir juntas.',['entra en vigor','motivos financieros','reciben el mismo trato','condiciones de trabajo','convocar un paro','cerró sus puertas']],
+ p:['Con preposición','La palabra pide una preposición concreta.',['se quejan de','fuera de Europa','a punto de entrar','similar a','protesta por']],
+ x:['Conectores','Unen ideas: añaden, oponen o sacan una consecuencia.',['sobre todo','es decir','en cambio','así que','Aunque','además']]};
+const RESUMEN=['Visitar el Louvre cuesta más si vienes de lejos. El nuevo precio {c:entró en vigor} en enero y afecta {x:sobre todo} a quienes viven {p:fuera de} Europa. Dos turistas lo ven mal: una {p:se queja de} lo que ya cuesta el viaje y otra cree que un país rico no debería cobrar más a quien tiene menos. A un tercero, {x:en cambio}, la cifra le parece normal, {p:similar a} la de otros lugares.',
+ '{x:Aunque} el Gobierno alega {c:motivos financieros}, pocos museos europeos hacen lo mismo: en la mayoría, todos {c:reciben el mismo trato}. {x:Además}, el Louvre no pasa por su mejor momento. El personal {p:protesta por} sus {c:condiciones de trabajo} y decidió {c:convocar un paro}, {x:así que} el museo {c:cerró sus puertas} un lunes de enero. {x:Mientras} los visitantes discuten el precio, los sindicatos critican la idea misma de cobrar por pasaporte.'];
+(()=>{ let sel='c',n=0,total=0;const fb=$('#mapaFb'),listas={},exprs=[];
+ for(const k in MAPA){const [nom,def,fr]=MAPA[k],a=el('div'),au=el('ul');a.append(el('b','marca '+k,nom),au);fr.forEach(f=>au.append(el('li','',f)));$('#mapaEnlaces').append(a);
+  const b=el('button','marca '+k,nom);b.setAttribute('aria-pressed',k===sel);b.onclick=()=>{sel=k;[...$('#marcadores').children].forEach(x=>x.setAttribute('aria-pressed',x===b));fb.className='fb ok';fb.textContent=`${nom}: ${def[0].toLowerCase()+def.slice(1)}`};$('#marcadores').append(b);
+  const d=el('div'),u=el('ul');d.append(el('b','marca '+k,nom),u);listas[k]=u;$('#mapaListas').append(d)}
+ const pinta=e=>{if(e.hecha)return;e.hecha=true;if(++n===total)$('#mapaOriginal').hidden=false;e.els.forEach(x=>x.classList.add('marca',e.k));listas[e.k].append(el('li','',e.t))};
+ RESUMEN.forEach(par=>{const p=el('p');par.split(/(\{.:[^}]+\})/).forEach(tr=>{const m=tr.match(/^\{(.):(.+)\}$/);
+   if(m){const e={k:m[1],t:m[2],els:[]};exprs.push(e);total++;const b=el('button','',m[2]);e.els.push(b);b.onclick=()=>{if(e.hecha)return;if(e.k!==sel){fallos.push(`Mapa: «${e.t}» como ${MAPA[sel][0]}`);fb.className='fb';fb.textContent=`«${e.t}» sí está en el mapa, pero es de otra familia. ¿Une ideas, pide preposición o es una pareja fija?`;return}pinta(e);fb.className='fb ok';fb.textContent=n===total?'Mapa completo. Léelo en voz alta y fíjate en cómo los conectores mueven el texto.':`Bien: «${e.t}». Llevas ${n} de ${total}.`};p.append(b)}
+   else tr.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)||!/\p{L}/u.test(w)){p.append(w);return}const b=el('button','',w);b.tabIndex=-1;b.onclick=()=>{fb.className='fb';fb.textContent=`«${w.replace(/[.,:]/g,'')}» no forma parte de ninguna expresión del mapa.`};p.append(b)})});$('#mapaTexto').append(p)});
+ $('#mapaTodo').onclick=()=>{exprs.forEach(pinta);fb.className='fb ok';fb.textContent='Este es el mapa completo. Elige cinco expresiones para tu cuaderno.'}})();
 
 /* colocaciones: [verbo, pareja, ejemplo, pista del verbo] */
 const COLO=[
