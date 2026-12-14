@@ -11,14 +11,16 @@ const MAX_BYTES = 30 * 1024 * 1024;
 const PIEZAS = {
   antes: "1 frase inicial",
   resumen: "2 resumen de la noticia",
-  correo: "3 correo leido",
-  despues: "4 frase final",
-  trabajo: "5 correo y respuestas",
+  marcia: "3 respuesta a Marcia",
+  debate: "4 debate",
+  correo: "5 correo leido",
+  despues: "6 frase final",
+  trabajo: "7 correo y respuestas",
 } as const;
 
 const cuerpo = z.object({
   codigo: z.string().max(100),
-  pieza: z.enum(["antes", "resumen", "correo", "despues", "trabajo"]),
+  pieza: z.enum(["antes", "resumen", "marcia", "debate", "correo", "despues", "trabajo"]),
   tipoMime: z.string().max(100),
   bytes: z.number().int().positive().max(MAX_BYTES),
 });

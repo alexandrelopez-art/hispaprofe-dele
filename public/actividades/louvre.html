@@ -166,7 +166,7 @@ details[open] summary::after{transform:rotate(225deg)}.dentro{padding:0 20px 20p
 <div class="card"><h3>Explícaselo a un colega</h3><p>Resume el artículo en un minuto, sin mirarlo: qué ha cambiado, quién se queja y por qué. Usa al menos cuatro de estas palabras y márcalas cuando las hayas dicho:</p>
 <div class="usadas" id="usadas"></div><p id="usadasN" aria-live="polite"></p><div data-rec="resumen"></div></div>
 <div class="card"><h3>Tu mini baremo</h3><p>Léelo antes de grabar. Después, escúchate y puntúate con sinceridad.</p><div id="baremo"></div><p class="nota" id="nota" aria-live="polite"></p></div>
-<div class="card"><h3>Contesta a Marcia</h3><p class="reto">Marcia es brasileña y cree que, en un país rico, ella no debería pagar más. Si fuera clienta tuya, ¿qué le dirías?</p></div>
+<div class="card"><h3>Contesta a Marcia</h3><p class="reto">Marcia es brasileña y cree que, en un país rico, ella no debería pagar más. Si fuera clienta tuya, ¿qué le dirías?</p><p>Contéstale como si la tuvieras delante, sin preparar el texto.</p><div data-rec="marcia"></div></div>
 </div>
 </section>
 
@@ -175,7 +175,7 @@ details[open] summary::after{transform:rotate(225deg)}.dentro{padding:0 20px 20p
 <div class="card"><h3>Si cambiara la situación…</h3><p>Escribe el verbo en la forma correcta.</p><div id="subj"></div></div>
 <div class="card"><h3>Defiende tu opinión</h3><p>Saca una pregunta. Da dos razones y un ejemplo de tu trabajo.</p>
 <p class="reto" id="pregunta" aria-live="polite">¿Prefieres un precio único o que paguen más los visitantes de fuera?</p><button class="main" id="otraP">Sacar otra pregunta</button>
-<p style="margin-top:16px"><span class="chip">Prefiero que…</span><span class="chip">No creo que…</span><span class="chip">Si yo fuera…</span><span class="chip">Entiendo que…, pero…</span><span class="chip">No me parece justo que…</span></p></div>
+<p style="margin-top:16px"><span class="chip">Prefiero que…</span><span class="chip">No creo que…</span><span class="chip">Si yo fuera…</span><span class="chip">Entiendo que…, pero…</span><span class="chip">No me parece justo que…</span></p><p>Graba tu respuesta: uno o dos minutos, sin leer.</p><div data-rec="debate"></div></div>
 <div class="card"><h3>Cliente difícil</h3><p>Tu profesor es el cliente. Escúchalo, cálmalo y ofrécele dos soluciones. Tenéis cinco minutos.</p>
 <p class="reto" id="rol" aria-live="polite">«He venido desde São Paulo y nadie me avisó de que iba a pagar más que un italiano. ¡Esto es una vergüenza!»</p>
 <div class="fila"><button id="otroR">Cambiar de cliente</button><button class="main" id="crono">Empezar 5:00</button></div></div>
@@ -386,6 +386,7 @@ const COLO=[
 
 /* cartas */
 function baraja(btn,caja,lista){let m=[];btn.onclick=()=>{if(!m.length)m=mezcla(lista.filter(x=>x!==caja.textContent));caja.textContent=m.pop()}}
+const preguntaGrabada=()=>$('#pregunta').textContent;
 baraja($('#otraP'),$('#pregunta'),['¿Prefieres un precio único o que paguen más los visitantes de fuera?','Si fueras la directora del Louvre, ¿de dónde sacarías el dinero para las obras?','Si todos los guías de París protestaran juntos, ¿cambiaría algo?','¿Quién pierde más con esta medida: el turista, el guía o el museo?','¿Debería pagar menos quien vive en la ciudad? ¿Y en Venecia o en Roma?','¿Prefieres que tus clientes sepan el precio desde el principio o explicárselo en persona?']);
 baraja($('#otroR'),$('#rol'),['«He venido desde São Paulo y nadie me avisó de que iba a pagar más que un italiano. ¡Esto es una vergüenza!»','«Somos veintitrés amigos y no pienso separarme del grupo. Usted es la guía: arréglelo.»','«En internet ponía 22 euros. O me respeta ese precio o le dejo una mala reseña.»','«Mi marido es francés y yo soy argentina. ¿De verdad pagamos distinto? Explíquemelo, porque no entiendo nada.»']);
 let tic;$('#crono').onclick=e=>{const b=e.currentTarget;if(tic){clearInterval(tic);tic=0;b.textContent='Empezar 5:00';return}const fin=Date.now()+300000;const pinta=()=>{const s=Math.max(0,Math.ceil((fin-Date.now())/1000));b.textContent=s?`Parar ${s/60|0}:${String(s%60).padStart(2,'0')}`:'Tiempo. Empezar otra vez';if(!s){clearInterval(tic);tic=0}};tic=setInterval(pinta,500);pinta()};
@@ -411,13 +412,14 @@ $('#copiar').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipb
 
 /* entrega: solo con el enlace de la clase (#clase=código) */
 const codigo=new URLSearchParams(location.hash.slice(1)).get('clase')||'';
+let preguntaDebate='';
 const blobs={},enviado=new Set();
 if(codigo)['#aviso','#enviarT','#entrega'].forEach(x=>$(x).hidden=false);
 async function enviar(pieza,blob){const tipoMime=blob.type.split(';')[0];
  const p=await fetch('/actividades/louvre/permiso',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codigo,pieza,tipoMime,bytes:blob.size})});
  const d=await p.json().catch(()=>({}));if(!p.ok)throw new Error(d.error||'No se pudo enviar.');
  const s=await fetch(d.url,{method:'PUT',headers:{'Content-Type':tipoMime},body:blob});if(!s.ok)throw new Error('La subida se ha cortado. Vuelve a intentarlo.')}
-const trabajo=()=>new Blob([`CORREO\n${tx.value.trim()||'(sin escribir)'}\n\nTRES PALABRAS\n${[...el3].join(', ')||'(sin elegir)'}\n\nMINI BAREMO DEL RESUMEN (autoevaluación, 0 a 2)\n${BAREMO.map(([c])=>`${c}: ${puntos[c]??'sin puntuar'}`).join('\n')}\nPalabras marcadas: ${[...usadas].join(', ')||'(ninguna)'}\n\nFALLOS EN LOS EJERCICIOS\n${fallos.join('\n')||'(ninguno)'}\n`],{type:'text/plain'});
+const trabajo=()=>new Blob([`CORREO\n${tx.value.trim()||'(sin escribir)'}\n\nTRES PALABRAS\n${[...el3].join(', ')||'(sin elegir)'}\n\nPREGUNTA DEL DEBATE\n${preguntaDebate||'(sin grabar)'}\n\nMINI BAREMO DEL RESUMEN (autoevaluación, 0 a 2)\n${BAREMO.map(([c])=>`${c}: ${puntos[c]??'sin puntuar'}`).join('\n')}\nPalabras marcadas: ${[...usadas].join(', ')||'(ninguna)'}\n\nFALLOS EN LOS EJERCICIOS\n${fallos.join('\n')||'(ninguno)'}\n`],{type:'text/plain'});
 const mensaje=e=>e instanceof TypeError?'No hay conexión. Vuelve a intentarlo.':e.message;
 $('#enviarT').onclick=async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='Enviando…';try{await enviar('trabajo',trabajo());b.textContent='Enviado. Enviar otra vez'}catch(x){b.textContent=mensaje(x)}b.disabled=false};
 $('#enviarTodo').onclick=async e=>{const b=e.currentTarget,f=$('#entregaFb');b.disabled=true;f.className='fb ok';f.textContent='Enviando…';
@@ -432,7 +434,7 @@ $$('[data-rec]').forEach(c=>{const k=c.dataset.rec,f=el('div','fila'),b=el('butt
  en.onclick=async()=>{const x=blobs[k];en.disabled=true;en.textContent='Enviando…';fb.textContent='';try{await enviar(k,x);if(blobs[k]===x){enviado.add(k);listo()}}catch(y){fb.textContent=mensaje(y);en.disabled=false;en.textContent='Enviar al profesor'}};
  b.onclick=async()=>{if(activa){if(activa.k===k)activa.r.stop();else fb.textContent='Ya hay otra grabación en marcha. Párala primero.';return}
  fb.textContent='';activa={k,r:{stop(){}}};let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true});const r=new MediaRecorder(st),t=[];activa={k,r};r.ondataavailable=e=>t.push(e.data);
- r.onstop=()=>{st.getTracks().forEach(x=>x.stop());const bl=new Blob(t,{type:r.mimeType});blobs[k]=bl;enviado.delete(k);en.hidden=!codigo;en.disabled=false;en.textContent='Enviar al profesor';if(audios[k])URL.revokeObjectURL(audios[k]);audios[k]=au.src=dl.href=URL.createObjectURL(bl);dl.download=`louvre-${k}.${/mp4/.test(r.mimeType)?'m4a':'webm'}`;au.hidden=dl.hidden=false;b.textContent='Grabar otra vez';activa=null;if(k==='despues')compara()};
+ r.onstop=()=>{st.getTracks().forEach(x=>x.stop());const bl=new Blob(t,{type:r.mimeType});blobs[k]=bl;if(k==='debate')preguntaDebate=preguntaGrabada();enviado.delete(k);en.hidden=!codigo;en.disabled=false;en.textContent='Enviar al profesor';if(audios[k])URL.revokeObjectURL(audios[k]);audios[k]=au.src=dl.href=URL.createObjectURL(bl);dl.download=`louvre-${k}.${/mp4/.test(r.mimeType)?'m4a':'webm'}`;au.hidden=dl.hidden=false;b.textContent='Grabar otra vez';activa=null;if(k==='despues')compara()};
  r.start();b.textContent='Parar'}catch{if(st)st.getTracks().forEach(x=>x.stop());activa=null;fb.textContent='No puedo usar el micrófono. Permítelo en el navegador y vuelve a pulsar «Grabar».'}}});
 
 /* tres palabras */

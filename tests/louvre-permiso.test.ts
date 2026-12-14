@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
@@ -35,6 +36,14 @@ describe("entrega de la lección del Louvre", () => {
         nombre: expect.stringMatching(/^Clase Louvre .* - 1 frase inicial\.webm$/),
       }),
     );
+  });
+
+  // La página y la ruta llevan cada una su lista: si se separan, un audio no se puede entregar.
+  it("admite todas las grabadoras que hay en la página", async () => {
+    const pagina = readFileSync("public/actividades/louvre.html", "utf8");
+    const piezas = [...pagina.matchAll(/data-rec="(\w+)"/g)].map((m) => m[1]);
+    expect(piezas).toHaveLength(6);
+    for (const pieza of piezas) expect((await pedir({ pieza })).status, pieza).toBe(200);
   });
 
   it.each([
