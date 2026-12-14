@@ -66,8 +66,7 @@ details[open] summary::after{transform:rotate(225deg)}.dentro{padding:0 20px 20p
 .marca{padding:1px 5px;border-radius:4px;font-weight:700}.marca.c{background:#ffd98a;text-decoration:underline solid 2px;text-underline-offset:4px}.marca.p{background:#bfe6d4;text-decoration:underline dashed 2px;text-underline-offset:4px}.marca.x{background:#bfe3fb;text-decoration:underline dotted 2px;text-underline-offset:4px}
 .prepo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:1.15rem}.prepo input[type=text]{flex:1 1 300px;width:auto}.prepo input.bien{border-color:var(--ok);background:var(--ok-bg)}
 .usadas{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}.usada{display:inline-flex;align-items:center;gap:10px;background:var(--lila-bg);border:2px solid transparent;border-radius:12px;padding:8px 16px;cursor:pointer;font-weight:600}.usada input{width:20px;height:20px;accent-color:var(--ok);margin:0}.usada:has(:checked){background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
-#usadasN{font-weight:700;color:var(--mute)}.criterio{display:grid;grid-template-columns:1fr auto;gap:8px 20px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.criterio span{display:block}.criterio .ops{flex-wrap:nowrap}.criterio button{padding:6px 12px;font-size:1rem}.criterio button[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
-.nota{font-size:1.25rem;font-weight:800;margin:16px 0 0}@media(max-width:700px){.criterio{grid-template-columns:1fr}}
+#usadasN{font-weight:700;color:var(--mute)}.tarea{border-left:6px solid var(--lila)}.criterios{margin:18px 0}.criterios caption{text-align:left;font-weight:800;padding-bottom:8px}.criterios thead th{background:var(--lila-bg)}.criterios th,.criterios td{padding:10px 12px;vertical-align:top}.criterios td:last-child,.criterios th:last-child{text-align:center}.criterios tfoot{font-weight:800}.criterios tfoot th,.criterios tfoot td{border-bottom:0}
 .familias{display:flex;flex-wrap:wrap;gap:12px 48px}.familias ul{margin-top:6px}
 #marcadores button{border-radius:12px;padding:8px 16px;border:3px solid transparent}#marcadores button[aria-pressed=true]{border-color:var(--ink)}
 .mapa{display:grid;grid-template-columns:1fr 230px;gap:26px;margin-top:18px}#mapaTexto{font-size:1.15rem;line-height:2}#mapaTexto button{all:unset;cursor:pointer;border-radius:4px}#mapaTexto button:hover{background:var(--sky-bg)}#mapaTexto button:focus-visible{outline:3px solid var(--lila)}
@@ -169,10 +168,18 @@ main{padding-bottom:35vh}#mesa{text-align:center;min-height:400px;scroll-margin:
 <div class="card"><h3>Ahora tú</h3><p class="reto">Cuenta una anécdota con un cliente. Usa tres: presentar una queja, hacer una pregunta, tomar una decisión, prestar atención, sacar una foto, dar un paseo.</p></div>
 </div>
 <div data-paso="Cuéntala">
-<div class="card"><h3>Explícaselo a un colega</h3><p>Resume el artículo en un minuto, sin mirarlo: qué ha cambiado, quién se queja y por qué. Usa al menos cuatro de estas palabras y márcalas cuando las hayas dicho:</p>
+<div class="card"><h3>Para empezar: resume el artículo</h3><p>En un minuto y sin mirarlo: qué ha cambiado, quién se queja y por qué. Usa al menos cuatro de estas palabras y márcalas cuando las hayas dicho:</p>
 <div class="usadas" id="usadas"></div><p id="usadasN" aria-live="polite"></p><div data-rec="resumen"></div></div>
-<div class="card"><h3>Tu mini baremo</h3><p>Léelo antes de grabar. Después, escúchate y puntúate con sinceridad.</p><div id="baremo"></div><p class="nota" id="nota" aria-live="polite"></p></div>
-<div class="card"><h3>Contesta a Marcia</h3><p class="reto">Marcia es brasileña y cree que, en un país rico, ella no debería pagar más. Si fuera clienta tuya, ¿qué le dirías?</p><p>Contéstale como si la tuvieras delante, sin preparar el texto.</p><div data-rec="marcia"></div></div>
+<div class="card tarea"><h3>Mini tarea final: contesta a Marcia</h3><p class="reto">Marcia es brasileña y cree que, en un país rico, ella no debería pagar más. Imagina que es clienta tuya y acaba de ver el precio. ¿Qué le dices?</p>
+<p>Contéstale de viva voz, como si la tuvieras delante. Habla entre uno y dos minutos.</p>
+<table class="criterios"><caption>Qué tendrá en cuenta tu profesor</caption><thead><tr><th scope="col">Criterio</th><th scope="col">Qué se espera</th><th scope="col">Puntos</th></tr></thead><tbody>
+<tr><th scope="row">Contenido</th><td>Comprendes su queja, explicas por qué paga más y le ofreces una solución.</td><td>2</td></tr>
+<tr><th scope="row">Trato</th><td>Le hablas de usted, con calma y cortesía.</td><td>2</td></tr>
+<tr><th scope="row">Vocabulario</th><td>Usas dos expresiones trabajadas: una colocación y un verbo con preposición.</td><td>2</td></tr>
+<tr><th scope="row">Conectores</th><td>Unes las ideas con dos o más: aunque, en cambio, así que…</td><td>2</td></tr>
+<tr><th scope="row">Pronunciación</th><td>Distingues <b>ie</b> y <b>e</b>: entiendo, tiene, pero dinero, primero.</td><td>2</td></tr>
+</tbody><tfoot><tr><th scope="row" colspan="2">Total</th><td>10</td></tr></tfoot></table>
+<div data-rec="marcia"></div></div>
 </div>
 </section>
 
@@ -221,7 +228,7 @@ const guarda=(k,v)=>{try{localStorage.setItem(k,v)}catch{}},lee=k=>{try{return l
 
 /* orden del día: [minutos, qué se consigue, ejercicios] */
 const ORDEN=[[12,'Distinguir e, ie y ei',['Grabar la frase inicial','Encontrar la palabra española entre cuatro lenguas','Completarla de memoria','Descubrir una familia con sorpresa','Formular la regla','Practicar con «preferir»']],
-[20,'Entender y contar una noticia',['Predecir y preparar el vocabulario','Leer un artículo de prensa','Comprender quién piensa qué','Mapear las expresiones del texto','Terminar frases con verbos preposicionales','Formar colocaciones y evitar las trampas de otras lenguas','Resumirlo y contestar a una turista']],
+[20,'Entender y contar una noticia',['Predecir y preparar el vocabulario','Leer un artículo de prensa','Comprender quién piensa qué','Mapear las expresiones del texto','Terminar frases con verbos preposicionales','Formar colocaciones y evitar las trampas de otras lenguas','Resumirlo','Mini tarea final: contestar a Marcia']],
 [10,'Opinar y calmar a un cliente',['Completar frases con subjuntivo','Defender una opinión','Juego de rol: el cliente difícil']],
 [13,'Responder a una agencia',['Elegir la frase adecuada','Escribir el correo','Leerlo como nota de voz']],
 [5,'Comparar y cerrar',['Grabar otra vez la frase inicial','Elegir tus tres palabras','Corrección y tarea']]];
@@ -327,17 +334,11 @@ elegir($('#comprension'),[
  C('Los guías turísticos apoyan el nuevo precio.','No se dice','El artículo da voz a turistas y a sindicatos del museo. ¿Y a los guías?','No puedes negarlo con este texto: no habla de los guías.','Exacto: nadie les ha preguntado. ¿Qué dirías tú?'),
  C('Los sindicatos critican solo sus condiciones de trabajo.','Falso','Lee el último párrafo.','Exacto: también consideran ofensivos los precios según el país.','Sí se dice, en el último párrafo.')]);
 
-/* resumen oral: palabras usadas y mini baremo (0, 1 o 2 puntos por criterio) */
-const usadas=new Set(),puntos={};
-const BAREMO=[['Contenido','Digo qué ha cambiado, quién se queja y por qué.'],['Palabras','Uso cuatro o más de la lista. Se puntúa solo al marcarlas.'],['Conectores','Uno las ideas con dos o más: además, en cambio, así que…'],['Pronunciación','Digo bien ie y e: tiene, quieren, pero dinero, primero.'],['Fluidez','Hablo cerca de un minuto, sin leer y sin pararme mucho.']];
-function nota(){const n=usadas.size;puntos.Palabras=n>=4?2:n>=2?1:0;$('#usadasN').textContent=n?(n>=4?`Llevas ${n}. Objetivo cumplido.`:`Llevas ${n} de 4.`):'Todavía no has marcado ninguna.';
- $$('#baremo .criterio').forEach(f=>f.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',puntos[f.dataset.c]===i)));
- const faltan=BAREMO.filter(([c])=>puntos[c]===undefined).length,t=Object.values(puntos).reduce((a,b)=>a+b,0);
- $('#nota').textContent=faltan?`Te faltan ${faltan} criterios por puntuar.`.replace('faltan 1 criterios','falta 1 criterio'):`Tu nota: ${t} de 10. ${t>=8?'Muy bien. Elige un detalle que pulir.':t>=5?'Buen trabajo. Mejora el criterio más bajo y graba otra vez.':'Vuelve a mirar el mapa y graba otra vez.'}`}
-['tiene','dinero','también','quieren','siente','primero','manera'].forEach(w=>{const l=el('label','usada'),c=el('input');c.type='checkbox';c.onchange=()=>{c.checked?usadas.add(w):usadas.delete(w);nota()};l.append(c,w);$('#usadas').append(l)});
-BAREMO.forEach(([c,d])=>{const f=el('div','criterio'),t=el('div'),g=el('div','ops');f.dataset.c=c;t.append(el('b','',c),el('span','',d));g.setAttribute('role','group');g.setAttribute('aria-label',c);
- ['Todavía no','A medias','Sí'].forEach((x,i)=>{const b=el('button','',x);if(c==='Palabras')b.disabled=true;else b.onclick=()=>{puntos[c]=i;nota()};g.append(b)});f.append(t,g);$('#baremo').append(f)});
-nota();
+/* resumen oral: palabras usadas */
+const usadas=new Set();
+const cuentaUsadas=()=>{const n=usadas.size;$('#usadasN').textContent=n?(n>=4?`Llevas ${n}. Objetivo cumplido.`:`Llevas ${n} de 4.`):'Todavía no has marcado ninguna.'};
+['tiene','dinero','también','quieren','siente','primero','manera'].forEach(w=>{const l=el('label','usada'),c=el('input');c.type='checkbox';c.onchange=()=>{c.checked?usadas.add(w):usadas.delete(w);cuentaUsadas()};l.append(c,w);$('#usadas').append(l)});
+cuentaUsadas();
 
 /* mapa: c = colocaciones, p = preposiciones, x = conectores. El artículo no se copia: se mapea un resumen propio */
 const MAPA={c:['Colocaciones','Dos o más palabras que suelen ir juntas.',['entra en vigor','motivos financieros','reciben el mismo trato','condiciones de trabajo','convocar un paro','cerró sus puertas']],
@@ -449,7 +450,7 @@ async function enviar(pieza,blob){const tipoMime=blob.type.split(';')[0];
  const p=await fetch('/actividades/louvre/permiso',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codigo,pieza,tipoMime,bytes:blob.size})});
  const d=await p.json().catch(()=>({}));if(!p.ok)throw new Error(d.error||'No se pudo enviar.');
  const s=await fetch(d.url,{method:'PUT',headers:{'Content-Type':tipoMime},body:blob});if(!s.ok)throw new Error('La subida se ha cortado. Vuelve a intentarlo.')}
-const trabajo=()=>new Blob([`CORREO\n${tx.value.trim()||'(sin escribir)'}\n\nTRES PALABRAS\n${[...el3].join(', ')||'(sin elegir)'}\n\nPREGUNTA DEL DEBATE\n${preguntaDebate||'(sin grabar)'}\n\nMINI BAREMO DEL RESUMEN (autoevaluación, 0 a 2)\n${BAREMO.map(([c])=>`${c}: ${puntos[c]??'sin puntuar'}`).join('\n')}\nPalabras marcadas: ${[...usadas].join(', ')||'(ninguna)'}\n\nFRASES CON PREPOSICIÓN (último intento)\n${escritas.filter(Boolean).join('\n')||'(sin hacer)'}\n\nFALLOS EN LOS EJERCICIOS\n${fallos.join('\n')||'(ninguno)'}\n`],{type:'text/plain'});
+const trabajo=()=>new Blob([`CORREO\n${tx.value.trim()||'(sin escribir)'}\n\nTRES PALABRAS\n${[...el3].join(', ')||'(sin elegir)'}\n\nPREGUNTA DEL DEBATE\n${preguntaDebate||'(sin grabar)'}\n\nRESUMEN\nPalabras marcadas: ${[...usadas].join(', ')||'(ninguna)'}\n\nFRASES CON PREPOSICIÓN (último intento)\n${escritas.filter(Boolean).join('\n')||'(sin hacer)'}\n\nFALLOS EN LOS EJERCICIOS\n${fallos.join('\n')||'(ninguno)'}\n`],{type:'text/plain'});
 const mensaje=e=>e instanceof TypeError?'No hay conexión. Vuelve a intentarlo.':e.message;
 $('#enviarT').onclick=async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='Enviando…';try{await enviar('trabajo',trabajo());b.textContent='Enviado. Enviar otra vez'}catch(x){b.textContent=mensaje(x)}b.disabled=false};
 $('#enviarTodo').onclick=async e=>{const b=e.currentTarget,f=$('#entregaFb');b.disabled=true;f.className='fb ok';f.textContent='Enviando…';
