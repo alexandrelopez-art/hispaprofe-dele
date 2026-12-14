@@ -60,6 +60,10 @@ details[open] summary::after{transform:rotate(225deg)}.dentro{padding:0 20px 20p
 .cartas small{font-size:1rem;font-weight:600;color:var(--mute)}.cartas button:disabled{opacity:1}.cartas button:disabled:not(.mal,.bien,.tapada){border-color:var(--line)}
 .bandera{display:block;width:54px;height:36px;margin-top:6px;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px #143a4f33}.bandera svg{display:block;width:100%;height:100%}
 .cartas .mal{background:var(--coral-bg);border-color:var(--coral)}.cartas .bien{background:var(--ok-bg);border-color:var(--ok)}
+.pasos{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0 20px;border-bottom:2px solid var(--line)}
+.pasos button{border:0;background:none;border-radius:0;padding:8px 2px;color:var(--mute);border-bottom:4px solid transparent;margin-bottom:-2px}
+.pasos button:hover{color:var(--ink)}.pasos button[aria-current]{color:var(--sky);border-color:var(--sky);font-weight:800}
+.mueve{justify-content:space-between}
 #mesa{text-align:center}#mesa .frase{font-size:clamp(1.5rem,4.500vw,2.1rem);font-weight:600;line-height:1.35;margin:28px 0 20px;text-wrap:balance}
 #mesa .ops{justify-content:center;gap:14px}#mesa .ops button{font-size:1.4rem;font-weight:800;min-width:92px;min-height:60px;text-align:center}
 .junta{white-space:nowrap}
@@ -82,11 +86,19 @@ details[open] summary::after{transform:rotate(225deg)}.dentro{padding:0 20px 20p
 
 <section data-t="Sonido">
 <h2>¿E, ie o ei?</h2>
-<p class="mute" id="aviso" hidden>Tus grabaciones solo salen de este navegador si pulsas «Enviar». Se guardan en el Drive privado de tu profesor, que las escucha y prepara la corrección con ayuda de una inteligencia artificial.</p>
+<div class="pasos" id="pasos"></div>
+<div data-paso="Grabación">
 <p>Graba esta frase antes de empezar. La escucharás otra vez al final.</p>
+<p class="mute" id="aviso" hidden>Tus grabaciones solo salen de este navegador si pulsas «Enviar». Se guardan en el Drive privado de tu profesor, que las escucha y prepara la corrección con ayuda de una inteligencia artificial.</p>
 <div class="card"><p class="reto">Prefiero que el cliente tenga tiempo y no pierda dinero.</p><div data-rec="antes"></div></div>
+</div>
+<div data-paso="Palabras">
 <div class="card" id="juego"><h3>Cuatro lenguas, una española</h3><p>Todas significan lo mismo. Fíjate bien y toca la palabra <b>española</b>: en cuanto aciertes, se esconden todas y tendrás que completarla de memoria.</p><div id="mesa"></div></div>
+</div>
+<div data-paso="Familia">
 <div class="card"><h3>Una familia con sorpresa</h3><p>Conoces siete, fiesta e invierno. ¿Qué pasa con sus parientes?</p><div id="familia"></div></div>
+</div>
+<div data-paso="Regla">
 <div class="card"><h3>Formula la regla</h3><div id="regla"></div></div>
 <div class="card" id="reglaVista" hidden><h3>La regla</h3>
 <ul><li>El <b>ei</b> portugués suele ser <b>e</b> en español: <i>janeiro → enero, solteiro → soltero</i>.</li>
@@ -94,7 +106,10 @@ details[open] summary::after{transform:rotate(225deg)}.dentro{padding:0 20px 20p
 <li>Unas pocas palabras sí llevan <b>ei</b>: <i>aceite, peine, veinte</i>.</li>
 <li>En <b>ie</b>, la i es muy breve y la fuerza cae en la <b>e</b>. Ya lo dices en italiano: <i>piede, vieni, ieri</i>.</li></ul>
 <p>Dilo en cadena: <b>ro → fiero → prefiero</b>. Después: <b>piede → pie → piedra</b>.</p></div>
+</div>
+<div data-paso="Práctica">
 <div class="card"><h3>Practica con «preferir»</h3><p>El diptongo aparece y desaparece. ¿Qué vocal falta?</p><div id="preferir"></div></div>
+</div>
 </section>
 
 <section data-t="Noticia">
@@ -157,7 +172,7 @@ const ORDEN=[[12,'Distinguir e, ie y ei',['Grabar la frase inicial','Encontrar l
 [6,'Comparar y cerrar',['Grabar otra vez la frase inicial','Elegir tus tres palabras','Corrección y tarea']]];
 /* pestañas */
 const secs=$$('section');
-function ir(i,subir=true){secs.forEach((s,j)=>s.hidden=j!==i);$$('#nav button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));if(subir)scrollTo({top:0});if(i===5)compara()}
+function ir(i,subir=true){secs.forEach((s,j)=>s.hidden=j!==i);$$('#nav button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));if(subir)scrollTo({top:0});if(activa)activa.r.stop();if(i===1)paso(0,false);if(i===5)compara()}
 secs.forEach((s,i)=>{const b=el('button','',i?`${i}. ${s.dataset.t}`:s.dataset.t);b.setAttribute('role','tab');b.onclick=()=>ir(i);$('#nav').append(b);s.setAttribute('role','tabpanel');
  if(i<secs.length-1){const p=el('div','pie'),n=el('button','main',`Seguir: ${secs[i+1].dataset.t}`);n.onclick=()=>ir(i+1);p.append(n);s.append(p)}});
 
@@ -311,6 +326,11 @@ $$('[data-rec]').forEach(c=>{const k=c.dataset.rec,f=el('div','fila'),b=el('butt
 
 /* tres palabras */
 const el3=new Set();['prefiero','tiempo','siempre','cliente','también','dinero','primero','manera','viernes','quiere','siguiente','treinta'].forEach(w=>{const b=el('button','',w);b.setAttribute('aria-pressed','false');b.onclick=()=>{if(el3.has(w))el3.delete(w);else if(el3.size<3)el3.add(w);const s=el3.has(w);b.setAttribute('aria-pressed',s);b.style.background=s?'var(--lila-bg)':'';$('#tresFb').textContent=el3.size===3?`Tus palabras: ${[...el3].join(', ')}.`:''};$('#tres').append(b)});
+/* la parte 1 va por pantallas, una cada vez */
+const pas=$$('[data-paso]'),pieSonido=$('section[data-t=Sonido] > .pie');
+function paso(n,subir=true){if(activa)activa.r.stop();pas.forEach((d,i)=>d.hidden=i!==n);$$('#pasos button').forEach((b,i)=>i===n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));pieSonido.hidden=n!==pas.length-1;if(subir)$('#pasos').scrollIntoView({block:'start'})}
+pas.forEach((d,i)=>{const b=el('button','',d.dataset.paso);b.onclick=()=>paso(i,false);$('#pasos').append(b);
+ const f=el('div','fila mueve'),a=el('button','','Anterior'),s=el('button','main',i<pas.length-1?`Siguiente: ${pas[i+1].dataset.paso}`:'');a.onclick=()=>paso(i-1);s.onclick=()=>paso(i+1);a.style.visibility=i?'':'hidden';f.append(a);if(i<pas.length-1)f.append(s);d.append(f)});
 ir(0,false);
 </script>
 </body>
