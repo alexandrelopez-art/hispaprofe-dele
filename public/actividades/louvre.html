@@ -37,9 +37,6 @@ nav button[aria-selected=true],.main{background:var(--sky);border-color:var(--sk
 .ops .mal{border-color:var(--coral);background:var(--coral-bg)}
 .fb{margin:10px 0 0;padding:10px 14px;border-radius:10px;background:var(--coral-bg)}.fb.ok{background:var(--ok-bg)}
 .fb:empty{display:none}
-.noticia{font-size:1.15rem;line-height:1.9}.noticia button{all:unset;cursor:pointer;border-radius:6px;padding:1px 2px}
-.noticia button:hover{background:var(--sky-bg)}.noticia button:focus-visible{outline:3px solid var(--lila)}
-.noticia .si{background:var(--ok-bg);color:var(--ok);font-weight:800}.noticia .no{background:var(--coral-bg)}
 .chip{display:inline-block;background:var(--lila-bg);border-radius:10px;padding:4px 12px;margin:0 6px 8px 0}
 .reto{font-size:1.35rem;line-height:1.4;font-weight:600;background:var(--sky-bg);border-radius:12px;padding:20px;margin:12px 0}
 textarea{width:100%;min-height:260px;padding:14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);resize:vertical}
@@ -63,6 +60,9 @@ details[open] summary::after{transform:rotate(225deg)}.dentro{padding:0 20px 20p
 .pasos{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0 20px;border-bottom:2px solid var(--line)}
 .pasos button{border:0;background:none;border-radius:0;padding:8px 2px;color:var(--mute);border-bottom:4px solid transparent;margin-bottom:-2px}
 .pasos button:hover{color:var(--ink)}.pasos button[aria-current]{color:var(--sky);border-color:var(--sky);font-weight:800}
+.boton{display:inline-block;background:var(--sky);color:#fff;font-weight:800;text-decoration:none;border-radius:12px;padding:12px 22px;margin:4px 0 14px}.boton:hover{background:var(--ink)}
+.titular{font-size:1.6rem;font-weight:800;line-height:1.25;text-wrap:balance}.articulo{border-left:6px solid var(--coral)}
+.card details{border:1px solid var(--line);border-radius:12px}.card details summary{padding:12px 16px}.card details .tit{font-size:1rem;font-weight:600}.dentro2{padding:0 16px 8px}
 .mueve{justify-content:space-between}
 #mesa{text-align:center}#mesa .frase{font-size:clamp(1.5rem,4.500vw,2.1rem);font-weight:600;line-height:1.35;margin:28px 0 20px;text-wrap:balance}
 #mesa .ops{justify-content:center;gap:14px}#mesa .ops button{font-size:1.4rem;font-weight:800;min-width:92px;min-height:60px;text-align:center}
@@ -86,7 +86,7 @@ details[open] summary::after{transform:rotate(225deg)}.dentro{padding:0 20px 20p
 
 <section data-t="Sonido">
 <h2>¿E, ie o ei?</h2>
-<div class="pasos" id="pasos"></div>
+<div class="pasos"></div>
 <div data-paso="Grabación">
 <p>Graba esta frase antes de empezar. La escucharás otra vez al final.</p>
 <p class="mute" id="aviso" hidden>Tus grabaciones solo salen de este navegador si pulsas «Enviar». Se guardan en el Drive privado de tu profesor, que las escucha y prepara la corrección con ayuda de una inteligencia artificial.</p>
@@ -113,13 +113,29 @@ details[open] summary::after{transform:rotate(225deg)}.dentro{padding:0 20px 20p
 </section>
 
 <section data-t="Noticia">
-<h2>La noticia</h2>
-<p>Léela en voz alta. Después toca todas las palabras que tienen <b>ie</b>.</p>
-<div class="card"><p class="noticia" id="noticia"></p><p id="caza" aria-live="polite"><b></b></p><p class="fb" id="cazaFb" aria-live="polite"></p>
-<p class="mute">Texto adaptado a partir de <a href="https://www.euronews.com/2026/01/14/paris-louvre-leads-french-museums-in-raising-entry-fees-for-non-europeans">Euronews</a>, 14 de enero de 2026. Las tarifas pueden haber cambiado: consulta la web del museo antes de informar a un cliente.</p></div>
-<div class="card"><h3>¿Qué dice exactamente el texto?</h3><div id="comprension"></div></div>
-<div class="card"><h3>Cuéntala tú</h3><p>Resume la noticia en tres frases, sin mirar el texto. Usa al menos cuatro palabras:</p>
-<span class="chip">tiene</span><span class="chip">cliente</span><span class="chip">dinero</span><span class="chip">siempre</span><span class="chip">siguiente</span><span class="chip">primero</span><span class="chip">también</span><div data-rec="resumen"></div></div>
+<h2>«Es injusto», se quejan</h2>
+<div class="pasos"></div>
+<div data-paso="Antes de leer">
+<div class="card"><h3>¿Quién dirá qué?</h3><p>Desde enero de 2026, los visitantes de fuera de Europa pagan más por entrar en el Louvre. En el artículo opinan tres turistas: una <b>uruguaya</b>, una <b>brasileña</b> y un <b>australiano</b>.</p><p class="reto">¿A quién le parecerá justo? ¿Qué argumento dará cada uno?</p><p>Dilo en voz alta. Después comprobarás si has acertado.</p></div>
+<div class="card"><h3>Palabras que vas a encontrar</h3><div id="lexico"></div></div>
+</div>
+<div data-paso="Lee">
+<div class="card articulo"><p class="mute">AFP, en la revista Expansión (México) · 14 de enero de 2026 · 5 minutos</p>
+<p class="titular">Los visitantes extranjeros del Louvre se quejan del nuevo precio</p>
+<a class="boton" href="https://expansion.mx/tendencias/2026/01/14/visitantes-extranjeros-al-museo-de-louvre-pagan-45-mas-es-injusto-se-quejan" target="_blank" rel="noopener">Leer el artículo en Expansión</a>
+<p class="mute">Se abre en otra pestaña y es gratis. Si pide permiso para usar tus datos, puedes rechazarlo.</p></div>
+<div class="card"><h3>Mientras lees</h3><ol><li>Comprueba tus predicciones sobre los tres turistas.</li><li>Busca dos argumentos a favor del nuevo precio y dos en contra.</li><li>Apunta cuatro palabras con <b>ie</b> y léelas en voz alta.</li><li>Los periodistas también se equivocan: en el párrafo sobre Venecia hay una palabra que no existe. ¿Cuál es y qué querían decir?</li></ol>
+<details><summary><span class="tit">Comprobar la palabra inventada</span></summary><div class="dentro2"><p>«Architurística». Quizá querían decir «muy turística»: el prefijo <i>archi-</i> refuerza algunos adjetivos, como en <i>archiconocido</i>. Aquí se entiende, pero suena a invento.</p></div></details></div>
+</div>
+<div data-paso="Comprende">
+<div class="card"><h3>¿Quién lo piensa?</h3><div id="quien"></div></div>
+<div class="card"><h3>¿Qué dice exactamente el artículo?</h3><div id="comprension"></div></div>
+</div>
+<div data-paso="Cuéntala">
+<div class="card"><h3>Explícaselo a un colega</h3><p>Resume el artículo en un minuto, sin mirarlo: qué ha cambiado, quién se queja y por qué. Usa al menos cuatro palabras:</p>
+<span class="chip">tiene</span><span class="chip">dinero</span><span class="chip">también</span><span class="chip">quieren</span><span class="chip">siente</span><span class="chip">primero</span><span class="chip">manera</span><div data-rec="resumen"></div></div>
+<div class="card"><h3>Contesta a Marcia</h3><p class="reto">Marcia es brasileña y cree que, en un país rico, ella no debería pagar más. Si fuera clienta tuya, ¿qué le dirías?</p></div>
+</div>
 </section>
 
 <section data-t="Debate">
@@ -139,12 +155,13 @@ details[open] summary::after{transform:rotate(225deg)}.dentro{padding:0 20px 20p
 <p>Buenos días:</p><p>Tenemos un grupo de 24 adultos argentinos y nos gustaría contratar una visita guiada al Louvre este viernes por la mañana. Entendemos que la entrada cuesta 22 euros por persona y que iremos todos juntos. ¿Nos lo puede confirmar?</p><p>Un saludo cordial,<br>Lucía Ferreyra</p></div>
 <div class="card"><h3>¿Qué frase enviarías?</h3><div id="registro"></div></div>
 <div class="card"><h3>Responde a Lucía</h3><p>Escribe entre 100 y 120 palabras. Corrige sus dos errores con tacto y propón una solución.</p>
+<div class="card" style="background:var(--sky-bg)"><b>Datos del museo</b><ul style="margin:6px 0 0"><li>Entrada individual: 22 € para residentes del Espacio Económico Europeo, 32 € para los demás.</li><li>Grupo con guía: 28 € por persona, más la reserva. Máximo, 20 participantes.</li></ul><p class="mute" style="margin:8px 0 0">Fuente: <a href="https://www.louvre.fr/es/visita/en-grupo" target="_blank" rel="noopener">web del Louvre</a>, consultada en diciembre de 2026.</p></div>
 <p><span class="chip">Le agradezco…</span><span class="chip">Lamento informarle de que…</span><span class="chip">Le propondría que dividiéramos…</span><span class="chip">Quedo pendiente de…</span></p>
 <label for="correo"><b>Tu respuesta</b></label><textarea id="correo" lang="es" spellcheck="false"></textarea>
 <p class="mute"><b id="npal">0</b> palabras. El borrador se guarda solo en este navegador.</p>
 <ul class="lista" id="check"></ul><p class="fb" id="ei" aria-live="polite"></p>
 <div class="fila"><button class="main" id="enviarT" hidden>Enviar el correo al profesor</button><button id="copiar">Copiar el correo</button><button id="verModelo" disabled>Ver un modelo (desde 80 palabras)</button></div>
-<div id="modelo" class="carta" style="margin-top:20px" hidden><p>Estimada Lucía:</p><p>Le agradezco su mensaje y el interés de su agencia.</p><p>Lamento informarle de que la tarifa ha cambiado: los visitantes que no residen en el Espacio Económico Europeo pagan ahora 28 euros por persona si vienen en grupo con guía. Además, cada grupo tiene un límite de veinte personas, de modo que no podríamos entrar todos juntos.</p><p>Le propondría que dividiéramos a sus clientes en dos grupos de doce, con una hora de diferencia. Si lo prefiere, también podemos buscar otro día con más disponibilidad.</p><p>¿Sería tan amable de confirmarme qué opción les conviene? En cuanto tenga su respuesta, le enviaré el presupuesto definitivo.</p><p>Quedo pendiente de sus noticias.</p><p>Un cordial saludo,</p></div></div>
+<div id="modelo" class="carta" style="margin-top:20px" hidden><p>Estimada Lucía:</p><p>Le agradezco su mensaje y el interés de su agencia.</p><p>Lamento informarle de que la entrada para grupos con guía cuesta 28 euros por persona, más los gastos de reserva. Los 22 euros corresponden a la entrada individual de los residentes europeos. Además, cada grupo tiene un límite de veinte personas, de modo que no podríamos entrar todos juntos.</p><p>Le propondría que dividiéramos a sus clientes en dos grupos de doce, con una hora de diferencia. Si lo prefiere, también podemos buscar otro día con más disponibilidad.</p><p>¿Sería tan amable de confirmarme qué opción les conviene? En cuanto tenga su respuesta, le enviaré el presupuesto definitivo.</p><p>Quedo pendiente de sus noticias.</p><p>Un cordial saludo,</p></div></div>
 <div class="card"><h3>Ahora, como nota de voz</h3><p>Lee tu correo en voz alta, con calma. Cuida cada <b>ie</b>.</p><div data-rec="correo"></div></div>
 </section>
 
@@ -166,13 +183,13 @@ const guarda=(k,v)=>{try{localStorage.setItem(k,v)}catch{}},lee=k=>{try{return l
 
 /* orden del día: [minutos, qué se consigue, ejercicios] */
 const ORDEN=[[12,'Distinguir e, ie y ei',['Grabar la frase inicial','Encontrar la palabra española entre cuatro lenguas','Completarla de memoria','Descubrir una familia con sorpresa','Formular la regla','Practicar con «preferir»']],
-[13,'Entender y contar una noticia',['Leer en voz alta y cazar los ie','Verdadero, falso o no se dice','Resumen oral en tres frases']],
+[13,'Entender y contar una noticia',['Predecir y preparar el vocabulario','Leer un artículo de prensa','Comprender quién piensa qué','Resumirlo y contestar a una turista']],
 [15,'Opinar y calmar a un cliente',['Completar frases con subjuntivo','Defender una opinión','Juego de rol: el cliente difícil']],
 [14,'Responder a una agencia',['Elegir la frase adecuada','Escribir el correo','Leerlo como nota de voz']],
 [6,'Comparar y cerrar',['Grabar otra vez la frase inicial','Elegir tus tres palabras','Corrección y tarea']]];
 /* pestañas */
 const secs=$$('section');
-function ir(i,subir=true){secs.forEach((s,j)=>s.hidden=j!==i);$$('#nav button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));if(subir)scrollTo({top:0});if(activa)activa.r.stop();if(i===1)paso(0,false);if(i===5)compara()}
+function ir(i,subir=true){secs.forEach((s,j)=>s.hidden=j!==i);$$('#nav button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));if(subir)scrollTo({top:0});if(activa)activa.r.stop();if(pasear[i])pasear[i](0,false);if(i===5)compara()}
 secs.forEach((s,i)=>{const b=el('button','',i?`${i}. ${s.dataset.t}`:s.dataset.t);b.setAttribute('role','tab');b.onclick=()=>ir(i);$('#nav').append(b);s.setAttribute('role','tabpanel');
  if(i<secs.length-1){const p=el('div','pie'),n=el('button','main',`Seguir: ${secs[i+1].dataset.t}`);n.onclick=()=>ir(i+1);p.append(n);s.append(p)}});
 
@@ -248,18 +265,27 @@ elegir($('#preferir'),[
  P('Podemos empezar a las nueve, a menos que usted pref___ra otra hora.','ie','Subjuntivo con «usted»: la sílaba es fuerte y la e se abre.',{x:'«A menos que» pide subjuntivo, y la sílaba fuerte es la de la raíz.'})
 ]);
 
-/* noticia */
-const N='Desde enero de 2026, los visitantes de fuera del Espacio Económico Europeo pagan treinta y dos euros por entrar en el Louvre, diez más que antes. Si vienen en grupo con guía, la entrada cuesta veintiocho euros por persona y el grupo no puede pasar de veinte. El museo quiere financiar así su renovación. Los menores de dieciocho años siguen entrando gratis. Sin embargo, la medida tiene enemigos: los sindicatos del museo la consideran chocante desde el punto de vista filosófico, social y humano. Versalles también cobra ya precios diferentes.';
-let tot=0,hall=0;const cuenta=()=>$('#caza b').textContent=hall===tot?`Las tienes todas: ${tot} de ${tot}. Léelas ahora en voz alta.`:`${hall} de ${tot} encontradas`;
-N.split(' ').forEach(w=>{const b=el('button','',w),si=/i[eé]/i.test(w);if(si)tot++;b.onclick=()=>{const f=$('#cazaFb'),l=w.replace(/[.,:]/g,'');if(si){if(!b.classList.contains('si')){b.className='si';hall++;cuenta()}f.textContent=''}
- else{b.className='no';f.textContent=/ei/.test(w)?`«${l}» lleva ei, no ie. Di las dos seguidas: «${l}», «tiene».`:`«${l}» no tiene ie.`}};$('#noticia').append(b,' ')});cuenta();
+/* noticia: preguntas sobre el artículo de AFP en Expansión */
+const O=(f,ok,bien,o)=>({f,ok,ops:{[ok]:bien,...o}});
+elegir($('#lexico'),[
+ O('El museo quiere ___ más dinero para las obras.','recaudar','Recaudar es reunir dinero de muchas personas, por ejemplo con entradas o impuestos.',{recargar:'Recargar es volver a cargar: el móvil, una tarjeta.',recortar:'Recortar dinero es gastar menos, justo lo contrario.'}),
+ O('Tras el robo, el museo está ___: todos lo critican.','en el ojo del huracán','Significa estar en el centro de una polémica.',{'a la vuelta de la esquina':'Eso significa que algo está muy cerca.','en las nubes':'Estar en las nubes es estar distraído.'}),
+ O('Los trabajadores han convocado un ___: mañana no abrirá el museo.','paro','En este contexto, «paro» es lo mismo que «huelga». En España también significa desempleo.',{robo:'Un robo no se convoca. Piensa en una protesta laboral.',trato:'Un trato es un acuerdo. Aquí no hay acuerdo: no van a trabajar.'}),
+ O('El precio cambia según la ___ del visitante.','procedencia','La procedencia es el lugar de donde viene alguien.',{precedencia:'Precedencia es ir delante en un orden. Solo cambia una letra.',pertenencia:'Pertenencia es formar parte de algo o ser de alguien.'})]);
+const T=(f,ok,bien,mal)=>({f,ok,fijo:true,ops:Object.fromEntries(['La uruguaya','La brasileña','El australiano'].map(k=>[k,k===ok?bien:mal]))});
+elegir($('#quien'),[
+ T('Con el vuelo y el cambio de moneda, el viaje ya sale caro.','La uruguaya','Exacto: suma el pasaje, la estancia y el cambio.','Busca quién habla del pasaje y de los kilómetros.'),
+ T('Los precios distintos pueden ser justos, pero no en un país rico.','La brasileña','Exacto: acepta la idea en la India, pero no en París.','Busca quién compara París con la India.'),
+ T('Se paga algo parecido en otros lugares de Europa.','El australiano','Exacto: lo compara con Italia y Malta.','Busca quién menciona Italia y Malta.'),
+ T('Se beneficia a quien ya vive cerca.','La uruguaya','Exacto: ella viene de muy lejos y se siente perjudicada.','Busca quién se queja de la distancia.')]);
 const C=(f,ok,v,m,n)=>({f,ok,fijo:true,ops:{Verdadero:v,Falso:m,'No se dice':n}});
 elegir($('#comprension'),[
- C('Un turista brasileño que entra solo paga 28 euros.','Falso','Ese precio tiene una condición. Busca «si vienen en grupo…».','Exacto: solo paga 32. Los 28 son para grupos con guía.','Sí se dice. Busca las dos tarifas.'),
- C('Antes de la subida, esos visitantes pagaban 22 euros.','Verdadero','Exacto: 32 euros son diez más que antes.','Haz la resta: «diez más que antes».','No aparece la cifra, pero puedes calcularla.'),
- C('Un grupo de 24 personas tiene que dividirse.','Verdadero','Exacto: el máximo es de veinte personas.','Busca el límite de personas por grupo.','Se deduce del límite de personas por grupo.'),
- C('Los guías han ido a la huelga contra la medida.','No se dice','El texto habla de críticas, pero ¿de quién? ¿Y habla de huelga?','No puedes negarlo con este texto: no habla de huelgas.','Exacto: solo menciona las críticas de los sindicatos del museo.'),
- C('El Louvre es el único lugar con precios distintos.','Falso','Relee la última frase.','Exacto: Versalles también los aplica.','Sí se dice, al final del texto.')]);
+ C('Los tres turistas rechazan la medida.','Falso','Vuelve a las palabras del australiano.','Exacto: al australiano le parece un precio normal.','Sí se dice. Compara las tres opiniones.'),
+ C('El Gobierno francés espera ingresar al menos 20 millones de euros más al año.','Verdadero','Exacto: entre 20 y 30 millones, para renovar el museo.','Busca la cifra del Ministerio de Cultura.','Sí aparece, junto al Ministerio de Cultura.'),
+ C('En el British Museum, los extranjeros pagan más que los británicos.','Falso','Busca Londres en la lista de museos.','Exacto: la entrada es gratuita y todos reciben el mismo trato.','Sí se dice, en la lista de museos europeos.'),
+ C('En Venecia, los vecinos entran gratis en el Palacio Ducal.','Verdadero','Exacto: es una de las excepciones que cita el artículo.','Busca las excepciones, después de la lista de museos.','Sí se dice, entre las excepciones.'),
+ C('Los guías turísticos apoyan el nuevo precio.','No se dice','El artículo da voz a turistas y a sindicatos del museo. ¿Y a los guías?','No puedes negarlo con este texto: no habla de los guías.','Exacto: nadie les ha preguntado. ¿Qué dirías tú?'),
+ C('Los sindicatos critican solo sus condiciones de trabajo.','Falso','Lee el último párrafo.','Exacto: también consideran ofensivos los precios según el país.','Sí se dice, en el último párrafo.')]);
 
 /* subjuntivo: escribir */
 [['Si los guías ',' (protestar), el museo tendría que escucharlos.',['protestaran','protestasen'],'protestaron'],
@@ -326,11 +352,13 @@ $$('[data-rec]').forEach(c=>{const k=c.dataset.rec,f=el('div','fila'),b=el('butt
 
 /* tres palabras */
 const el3=new Set();['prefiero','tiempo','siempre','cliente','también','dinero','primero','manera','viernes','quiere','siguiente','treinta'].forEach(w=>{const b=el('button','',w);b.setAttribute('aria-pressed','false');b.onclick=()=>{if(el3.has(w))el3.delete(w);else if(el3.size<3)el3.add(w);const s=el3.has(w);b.setAttribute('aria-pressed',s);b.style.background=s?'var(--lila-bg)':'';$('#tresFb').textContent=el3.size===3?`Tus palabras: ${[...el3].join(', ')}.`:''};$('#tres').append(b)});
-/* la parte 1 va por pantallas, una cada vez */
-const pas=$$('[data-paso]'),pieSonido=$('section[data-t=Sonido] > .pie');
-function paso(n,subir=true){if(activa)activa.r.stop();pas.forEach((d,i)=>d.hidden=i!==n);$$('#pasos button').forEach((b,i)=>i===n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));pieSonido.hidden=n!==pas.length-1;if(subir)$('#pasos').scrollIntoView({block:'start'})}
-pas.forEach((d,i)=>{const b=el('button','',d.dataset.paso);b.onclick=()=>paso(i,false);$('#pasos').append(b);
- const f=el('div','fila mueve'),a=el('button','','Anterior'),s=el('button','main',i<pas.length-1?`Siguiente: ${pas[i+1].dataset.paso}`:'');a.onclick=()=>paso(i-1);s.onclick=()=>paso(i+1);a.style.visibility=i?'':'hidden';f.append(a);if(i<pas.length-1)f.append(s);d.append(f)});
+/* las partes con [data-paso] van por pantallas, una cada vez */
+const pasear={};
+secs.forEach((sec,q)=>{const pas=[...sec.querySelectorAll('[data-paso]')];if(!pas.length)return;const menu=sec.querySelector('.pasos'),pie=sec.querySelector(':scope > .pie');
+ const paso=pasear[q]=(n,subir=true)=>{if(activa)activa.r.stop();pas.forEach((d,i)=>d.hidden=i!==n);[...menu.children].forEach((b,i)=>i===n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));pie.hidden=n!==pas.length-1;if(subir)menu.scrollIntoView({block:'start'})};
+ pas.forEach((d,i)=>{const b=el('button','',d.dataset.paso);b.onclick=()=>paso(i,false);menu.append(b);
+  const f=el('div','fila mueve'),a=el('button','','Anterior');a.onclick=()=>paso(i-1);a.style.visibility=i?'':'hidden';f.append(a);
+  if(i<pas.length-1){const z=el('button','main',`Siguiente: ${pas[i+1].dataset.paso}`);z.onclick=()=>paso(i+1);f.append(z)}d.append(f)})});
 ir(0,false);
 </script>
 </body>
