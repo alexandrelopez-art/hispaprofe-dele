@@ -78,7 +78,8 @@ details[open] summary::after{transform:rotate(225deg)}.dentro{padding:0 20px 20p
 #hechas{margin-top:14px}#hechas li{padding:8px 0;border-top:1px solid var(--line)}#hechas b{color:var(--ok)}
 .trampa{border-top:1px solid var(--line);padding:18px 0 6px}.trampa .item{border:0;padding-top:8px}.trampa .frase{font-size:1.25rem;font-weight:600}.pistas{display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--mute)}.pista{display:inline-flex;align-items:center;gap:8px}.pista .bandera{width:30px;height:20px;margin:0;border-radius:4px;flex:none}
 .mueve{justify-content:space-between}
-#mesa{text-align:center}#mesa .frase{font-size:clamp(1.5rem,4.500vw,2.1rem);font-weight:600;line-height:1.35;margin:28px 0 20px;text-wrap:balance}
+main{padding-bottom:35vh}#mesa{text-align:center;min-height:400px;scroll-margin:16px}@media(max-width:600px){#mesa{min-height:620px}}
+#mesa .frase{font-size:clamp(1.5rem,4.500vw,2.1rem);font-weight:600;line-height:1.35;margin:28px 0 20px;text-wrap:balance}
 #mesa .ops{justify-content:center;gap:14px}#mesa .ops button{font-size:1.4rem;font-weight:800;min-width:92px;min-height:60px;text-align:center}
 .junta{white-space:nowrap}
 .cartas .tapada{background:var(--lila-bg);border-color:var(--lila)}
@@ -261,6 +262,8 @@ const BAND=['<path fill="#009739" d="M0 0h60v40H0z"/><path fill="#fedd00" d="M30
  '<path fill="#aa151b" d="M0 0h60v40H0z"/><path fill="#f1bf00" d="M0 10h60v20H0z"/>'];
 const bandera=i=>{const b=el('span','bandera');b.setAttribute('role','img');b.setAttribute('aria-label',LENG[i]);b.title=LENG[i];b.innerHTML=`<svg viewBox="0 0 60 40" aria-hidden="true">${BAND[i]}</svg>`;return b};
 (()=>{const orden=[...mezcla(JUEGO.slice(0,-1)),JUEGO.at(-1)],mesa=$('#mesa');let n=0,bien=0;
+ /* si la mesa no se ve entera, la pone entera en pantalla, y ya no se mueve más */
+ const encuadra=()=>mesa.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
  function ronda(){mesa.replaceChildren();const [,,,es,frase,ok,porque]=orden[n],pal=orden[n];let limpio=true;
   const m=el('div','marcha'),g=el('div','cartas'),z=el('div'),fb=el('p','fb');fb.setAttribute('aria-live','polite');
   m.append(el('span','',`Palabra ${n+1} de ${orden.length}`),el('span','',`Sin fallos: ${bien}`));
@@ -273,8 +276,8 @@ const bandera=i=>{const b=el('span','bandera');b.setAttribute('role','img');b.se
     if(k!==ok){limpio=false;fallos.push(`${frase} → ${k}`);b.classList.add('mal');b.disabled=true;fb.className='fb';fb.textContent=ok==='e'?'Aquí no hay diptongo: basta una vocal.':k==='e'?'Falta una vocal. ¿Va antes o después de la e?':'Las vocales están al revés. Dila despacio.';return}
     h.textContent=k;h.classList.add('ok');o.remove();if(limpio)bien++;fb.className='fb ok';fb.textContent=porque;
     cs.forEach(x=>{const i=+x.dataset.i;x.className=i===3?'bien':'';x.replaceChildren(pal[i],bandera(i))});
-    const s=el('button','main',n+1<orden.length?'Siguiente palabra':'Ver el resultado');s.style.marginTop='14px';s.onclick=()=>{n++;n<orden.length?ronda():final()};fb.after(s);s.focus({preventScroll:true})};o.append(b)});
-   z.append(p,o)}
+    const s=el('button','main',n+1<orden.length?'Siguiente palabra':'Ver el resultado');s.style.marginTop='14px';s.onclick=()=>{n++;n<orden.length?ronda():final()};fb.after(s);s.focus({preventScroll:true});encuadra()};o.append(b)});
+   z.append(p,o);encuadra()}
   mesa.append(m,g,z,fb)}
  function final(){const b=el('button','','Jugar otra vez');b.onclick=()=>{n=bien=0;ronda()};mesa.replaceChildren(el('p','reto',`${bien} de ${orden.length} sin ningún fallo.`),el('p','','Di seguidas: piedra, siete, miedo, prefiero. Y ahora: primero, entero, manera, dinero.'),b)}
  ronda()})();
