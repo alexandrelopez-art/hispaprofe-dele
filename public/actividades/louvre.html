@@ -98,7 +98,7 @@ main{padding-bottom:35vh}#mesa{text-align:center;min-height:400px;scroll-margin:
 
 <section data-t="Hoy">
 <h2>Orden del día</h2>
-<p>Una hora de clase, cinco partes y una tarea para casa. Abre cada parte para ver sus ejercicios. Al terminar sabrás explicar un cambio de precio a un cliente, por teléfono y por escrito, sin tropezar con <b>ie</b>.</p>
+<p>Una hora de clase, en la que leemos juntos el artículo, y una tarea para casa. Abre cada parte para ver sus ejercicios. Al terminar sabrás explicar un cambio de precio a un cliente, por teléfono y por escrito, sin tropezar con <b>ie</b>.</p>
 <div id="orden"></div>
 </section>
 
@@ -133,11 +133,11 @@ main{padding-bottom:35vh}#mesa{text-align:center;min-height:400px;scroll-margin:
 <section data-t="Noticia">
 <h2>«Es injusto», se quejan</h2>
 <div class="pasos"></div>
-<div data-cuando="antes" data-paso="Antes de leer">
+<div data-paso="Antes de leer">
 <div class="card"><h3>¿Quién dirá qué?</h3><p>Desde enero de 2026, los visitantes de fuera de Europa pagan más por entrar en el Louvre. En el artículo opinan tres turistas: una <b>uruguaya</b>, una <b>brasileña</b> y un <b>australiano</b>.</p><p class="reto">¿A quién le parecerá justo? ¿Qué argumento dará cada uno?</p><p>Dilo en voz alta. Después comprobarás si has acertado.</p></div>
 <div class="card"><h3>Palabras que vas a encontrar</h3><div id="lexico"></div></div>
 </div>
-<div data-cuando="antes" data-paso="Lee">
+<div data-paso="Lee">
 <div class="card articulo"><p class="mute">AFP, en la revista Expansión (México) · 14 de enero de 2026 · 5 minutos</p>
 <p class="titular">Los visitantes extranjeros del Louvre se quejan del nuevo precio</p>
 <a class="boton" href="https://expansion.mx/tendencias/2026/01/14/visitantes-extranjeros-al-museo-de-louvre-pagan-45-mas-es-injusto-se-quejan" target="_blank" rel="noopener">Leer el artículo en Expansión</a>
@@ -203,8 +203,8 @@ main{padding-bottom:35vh}#mesa{text-align:center;min-height:400px;scroll-margin:
 <h2>Un correo profesional</h2>
 <div class="card carta"><p><b>De:</b> Lucía Ferreyra, agencia Rumbo Sur (Buenos Aires)<br><b>Asunto:</b> Visita al Louvre del viernes</p>
 <p>Buenos días:</p><p>Tenemos un grupo de 24 adultos argentinos y nos gustaría contratar una visita guiada al Louvre este viernes por la mañana. Entendemos que la entrada cuesta 22 euros por persona y que iremos todos juntos. ¿Nos lo puede confirmar?</p><p>Un saludo cordial,<br>Lucía Ferreyra</p></div>
-<div class="card"><h3>¿Qué frase enviarías?</h3><div id="registro"></div></div>
-<div class="card"><span class="etq casa">Empieza en clase, termina en casa</span><h3>Responde a Lucía</h3><p>Escribe entre 100 y 120 palabras. Corrige sus dos errores con tacto y propón una solución.</p>
+<div class="card"><span class="etq casa">Para casa</span><h3>¿Qué frase enviarías?</h3><div id="registro"></div></div>
+<div class="card"><span class="etq casa">Para casa</span><h3>Responde a Lucía</h3><p>Escribe entre 100 y 120 palabras. Corrige sus dos errores con tacto y propón una solución.</p>
 <div class="card" style="background:var(--sky-bg)"><b>Datos del museo</b><ul style="margin:6px 0 0"><li>Entrada individual: 22 € para residentes del Espacio Económico Europeo, 32 € para los demás.</li><li>Grupo con guía: 28 € por persona, más la reserva. Máximo, 20 participantes.</li></ul><p class="mute" style="margin:8px 0 0">Fuente: <a href="https://www.louvre.fr/es/visita/en-grupo" target="_blank" rel="noopener">web del Louvre</a>, consultada en diciembre de 2026.</p></div>
 <p><span class="chip">Le agradezco…</span><span class="chip">Lamento informarle de que…</span><span class="chip">Le propondría que dividiéramos…</span><span class="chip">Quedo pendiente de…</span></p>
 <div class="contador"><label for="correo"><b>Tu respuesta</b></label><span id="cuenta"><b id="npal">0</b> palabras <span id="npalMsg"></span></span></div><div class="barra" aria-hidden="true"><i id="barra"></i></div><textarea id="correo" lang="es" spellcheck="false"></textarea>
@@ -233,9 +233,9 @@ const guarda=(k,v)=>{try{localStorage.setItem(k,v)}catch{}},lee=k=>{try{return l
 
 /* orden del día: [minutos, qué se consigue, en clase, para casa]; para casa = [texto, parte, pantalla] */
 const ORDEN=[[10,'Distinguir e, ie y ei',['Grabar la frase inicial','Encontrar la palabra española y completarla','Formular la regla'],[['Una familia con sorpresa',1,'Familia'],['Practicar con «preferir»',1,'Práctica']]],
-[23,'Entender una noticia y contestar a una clienta',['Comprender quién piensa qué','Evitar las trampas de otras lenguas','Mini tarea final: contestar a Marcia'],[['Mapear las expresiones del texto',2,'Mapa'],['Elegir la preposición de cada verbo',2,'Preposiciones'],['Formar parejas de palabras',2,'Parejas'],['Resumir el artículo en un minuto',2,'Resumen']]],
+[33,'Leer una noticia y contestar a una clienta',['Leer el artículo (10 min)','Comprender quién piensa qué','Evitar las trampas de otras lenguas','Mini tarea final: contestar a Marcia'],[['Mapear las expresiones del texto',2,'Mapa'],['Elegir la preposición de cada verbo',2,'Preposiciones'],['Formar parejas de palabras',2,'Parejas'],['Resumir el artículo en un minuto',2,'Resumen']]],
 [10,'Calmar a un cliente',['Juego de rol: el cliente difícil'],[['Completar frases con subjuntivo y grabar tu opinión',3]]],
-[12,'Responder a una agencia',['Elegir la frase adecuada','Empezar el correo'],[['Terminar el correo y leerlo como nota de voz',4]]],
+[0,'Responder a una agencia',[],[['Escribir el correo a la agencia y leerlo como nota de voz',4]]],
 [5,'Comparar y cerrar',['Grabar otra vez la frase inicial','Elegir tus tres palabras','Enviar lo hecho al profesor'],[]]];
 const irA=(q,pantalla)=>{ir(q);if(pantalla)pasear[q](secs[q].pantallas.indexOf(pantalla))};
 /* pestañas */
@@ -245,8 +245,7 @@ secs.forEach((s,i)=>{const b=el('button','',i?`${i}. ${s.dataset.t}`:s.dataset.t
  if(i<secs.length-1){const p=el('div','pie'),n=el('button','main',`Seguir: ${secs[i+1].dataset.t}`);n.onclick=()=>ir(i+1);p.append(n);s.append(p)}});
 
 const TONOS=['#0878b8','#c93f58','#6a5ad8','#0f7569','#0878b8'];
-{const c=el('div','card previa');c.append(el('h3','','Antes de la clase'),el('p','','Lee el artículo y prepara el vocabulario. Unos 10 minutos.'));const b=el('button','','Ir al artículo');b.onclick=()=>irA(2,'Antes de leer');c.append(b);$('#orden').append(c)}
-ORDEN.forEach(([min,meta,ej,casa],i)=>{const c=el('details','card'),h=el('summary'),n=el('span','num',i+1),t=el('span','tit',secs[i+1].dataset.t),d=el('div','dentro'),u=el('ul'),b=el('button','main',`Empezar ${secs[i+1].dataset.t}`);c.name='orden';c.style.setProperty('--c',TONOS[i]);t.append(el('small','',`${meta} · ${min} min`));h.append(n,t);ej.forEach(x=>u.append(el('li','',x)));const deberes=el('div');if(casa.length){const v=el('ul');casa.forEach(([x])=>v.append(el('li','',x)));deberes.append(el('span','etq casa','Para casa'),v)}casa.forEach(([x,q,pa])=>{const l=el('li'),e=el('button','enlace',x);e.onclick=()=>irA(q,pa);l.append(e);$('#tareas').append(l)});b.onclick=()=>ir(i+1);d.append(u,deberes,b);c.append(h,d);$('#orden').append(c)});
+ORDEN.forEach(([min,meta,ej,casa],i)=>{const c=el('details','card'),h=el('summary'),n=el('span','num',i+1),t=el('span','tit',secs[i+1].dataset.t),d=el('div','dentro'),u=el('ul'),b=el('button','main',`Empezar ${secs[i+1].dataset.t}`);c.name='orden';c.style.setProperty('--c',TONOS[i]);t.append(el('small','',min?`${meta} · ${min} min`:`${meta} · para casa`));h.append(n,t);ej.forEach(x=>u.append(el('li','',x)));if(!ej.length)u.hidden=true;const deberes=el('div');if(casa.length){const v=el('ul');casa.forEach(([x])=>v.append(el('li','',x)));deberes.append(el('span','etq casa','Para casa'),v)}casa.forEach(([x,q,pa])=>{const l=el('li'),e=el('button','enlace',x);e.onclick=()=>irA(q,pa);l.append(e);$('#tareas').append(l)});b.onclick=()=>ir(i+1);d.append(u,deberes,b);c.append(h,d);$('#orden').append(c)});
 
 /* ejercicios de elegir: f lleva ___ ; ops = {opción: explicación}; ok = correcta */
 const fallos=[];
