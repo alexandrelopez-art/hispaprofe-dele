@@ -9,12 +9,12 @@ vi.mock("@/lib/lecciones/louvre", () => ({
   HUELLA: createHash("sha256").update("codigo-de-prueba").digest("hex"),
 }));
 
-import { POST } from "@/app/actividades/turismo-viral/permiso/route";
+import { POST } from "@/app/actividades/museos/permiso/route";
 
 const VALIDO = { codigo: "codigo-de-prueba", pieza: "s1", tipoMime: "audio/webm;codecs=opus", bytes: 1000 };
 const pedir = (cambios: object = {}) =>
   POST(
-    new NextRequest("http://x/actividades/turismo-viral/permiso", {
+    new NextRequest("http://x/actividades/museos/permiso", {
       method: "POST",
       body: JSON.stringify({ ...VALIDO, ...cambios }),
     }),
@@ -25,7 +25,7 @@ beforeEach(() => {
   abrirSesionDeSubida.mockResolvedValue("https://drive/sesion");
 });
 
-describe("entrega de la clase de turismo viral", () => {
+describe("entrega de la clase de los museos", () => {
   it("con el código de la clase devuelve solo la dirección de subida", async () => {
     const r = await pedir();
     expect(r.status).toBe(200);
@@ -33,17 +33,17 @@ describe("entrega de la clase de turismo viral", () => {
     expect(abrirSesionDeSubida).toHaveBeenCalledWith(
       expect.objectContaining({
         tipoMime: "audio/webm",
-        nombre: expect.stringMatching(/^Clase turismo viral .* - situacion 1 mirador cerrado\.webm$/),
+        nombre: expect.stringMatching(/^Clase museos .* - situacion 1 cola de dos horas\.webm$/),
       }),
     );
   });
 
   // La página y la ruta llevan cada una su lista: si se separan, un audio no se puede entregar.
   it("admite todas las grabaciones que hay en la página", async () => {
-    const pagina = readFileSync("public/actividades/turismo-viral.html", "utf8");
+    const pagina = readFileSync("public/actividades/museos.html", "utf8");
     const frases = [...pagina.matchAll(/data-rec="(\w+)"/g)].map((m) => m[1]);
     const situaciones = [...pagina.matchAll(/^\s*(?:const S=\{)?(s\d):\[/gm)].map((m) => m[1]);
-    expect(frases).toEqual(["antes", "despues"]);
+    expect(frases).toEqual(["antes", "subj", "despues"]);
     expect(situaciones).toHaveLength(9);
     for (const pieza of [...frases, ...situaciones]) expect((await pedir({ pieza })).status, pieza).toBe(200);
   });

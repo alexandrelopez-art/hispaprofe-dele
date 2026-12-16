@@ -11,15 +11,16 @@ const MAX_BYTES = 30 * 1024 * 1024;
 // El nombre del fichero en Drive lo pone esta lista, nunca el navegador.
 const PIEZAS = {
   antes: "0 frase inicial",
-  s1: "situacion 1 mirador cerrado",
-  s2: "situacion 2 calle de las fotos",
-  s3: "situacion 3 vecino enfadado",
-  s4: "situacion 4 influencer en el museo",
-  s5: "situacion 5 restaurante viral",
-  s6: "situacion 6 cambio de ruta",
-  s7: "situacion 7 Fontana de Trevi",
-  s8: "situacion 8 mala resena",
-  s9: "situacion 9 Montmartre",
+  subj: "subjuntivo si fueras directora",
+  s1: "situacion 1 cola de dos horas",
+  s2: "situacion 2 sala de la Mona Lisa",
+  s3: "situacion 3 prohibido hacer fotos",
+  s4: "situacion 4 selfi en los Uffizi",
+  s5: "situacion 5 aforo completo",
+  s6: "situacion 6 una hora en el Louvre",
+  s7: "situacion 7 Capilla Sixtina",
+  s8: "situacion 8 museos gratis",
+  s9: "situacion 9 nino que toca",
   despues: "9 frase final",
 } as const;
 
@@ -54,14 +55,14 @@ export async function POST(request: NextRequest) {
   const momento = new Date().toISOString().slice(0, 19).replace("T", " ").replaceAll(":", "-");
   try {
     const url = await abrirSesionDeSubida({
-      nombre: `Clase turismo viral ${momento} - ${PIEZAS[pieza]}.${extension}`,
+      nombre: `Clase museos ${momento} - ${PIEZAS[pieza]}.${extension}`,
       tipoMime,
       origen: direccionDelSitio(request.headers),
     });
     return NextResponse.json({ url });
   } catch (error) {
     // El detalle puede llevar un trozo de la credencial: se queda en el registro del servidor.
-    console.error("No se pudo abrir la entrega de la clase de turismo viral", error);
+    console.error("No se pudo abrir la entrega de la clase de los museos", error);
     return NextResponse.json({ error: "No se pudo enviar. Descarga el audio y mándaselo a tu profesor." }, { status: 502 });
   }
 }
