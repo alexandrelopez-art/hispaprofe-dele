@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Turismo viral: la guía tiene la palabra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4f9fc;--ink:#143a4f;--mute:#4f6f81;--card:#fff;--line:#c9ebfc;--sky:#0878b8;--sky-bg:#eaf7fe;--coral:#c93f58;--coral-bg:#fdeaef;--lila:#6a5ad8;--lila-bg:#ece5ff;--ok:#0f7569;--ok-bg:#e4f5ef}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Nunito,system-ui,sans-serif}
+main,header,nav{max-width:880px;margin:auto;padding:0 20px}
+header{padding-top:36px}h1{font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+h2{font-size:1.5rem;line-height:1.25;margin:28px 0 8px}h3{font-size:1.15rem;margin:0 0 8px}
+p{margin:0 0 12px}.mute{color:var(--mute)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px 16px;font-weight:600;min-height:44px}
+button:hover{border-color:var(--sky)}:focus-visible{outline:3px solid var(--lila);outline-offset:2px}button:disabled{opacity:.55;cursor:default}
+nav button[aria-selected=true],.main{background:var(--sky);border-color:var(--sky);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}
+.fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.fb{margin:10px 0 0;padding:10px 14px;border-radius:10px;background:var(--coral-bg)}.fb.ok{background:var(--ok-bg)}.fb:empty{display:none}
+.agenda{margin:0;padding-left:1.3em}.agenda li{margin:4px 0}.agenda b{color:var(--sky)}
+.leer{font-size:1.35rem;font-weight:700;line-height:1.5;background:var(--sky-bg);border-radius:12px;padding:16px 18px;margin:0 0 8px}
+.flash{text-align:center;padding:24px 12px}.flash .pide{font-size:1.5rem;font-weight:800}.flash .resp{font-size:2rem;font-weight:800;color:var(--ok);min-height:1.6em}
+.flash .por{color:var(--mute);min-height:1.6em}.reloj{font-size:3.2rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.situ{font-size:1.3rem;font-weight:700;line-height:1.45;margin:4px 0 12px}
+.chip{display:inline-block;background:var(--lila-bg);border-radius:10px;padding:4px 12px;margin:0 6px 6px 0;font-weight:700}
+.fase{display:inline-block;border-radius:999px;padding:2px 12px;font-weight:800;font-size:.9rem}
+.fase.piensa{background:var(--sky-bg);color:var(--sky)}.fase.habla{background:var(--coral-bg);color:var(--coral)}
+.grabando{color:var(--coral);font-weight:800}.hechas{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.hecha{background:var(--ok-bg);color:var(--ok);border-radius:10px;padding:2px 10px;font-weight:700;font-size:.9rem}
+audio{width:100%;margin-top:10px}a{color:var(--sky);font-weight:700}
+footer{max-width:880px;margin:40px auto;padding:0 20px;color:var(--mute);font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+<p class="mute">Clase de español B2 · en ordenador, por Meet</p>
+<h1>Turismo viral: la guía tiene la palabra</h1>
+<p>Hoy trabajamos la <b>erre</b> y hablamos rápido, como en el trabajo de verdad.</p>
+</header>
+<nav id="nav" role="tablist">
+<button role="tab" aria-selected="true">1. Empezamos</button>
+<button role="tab">2. La erre</button>
+<button role="tab">3. Situaciones</button>
+<button role="tab">4. Terminamos</button>
+</nav>
+<main>
+
+<section>
+<div class="card"><h3>Orden del día</h3>
+<ol class="agenda">
+<li><b>Empezamos</b> · una frase grabada y repaso rápido de verbos (7 min)</li>
+<li><b>La erre</b> · el vídeo, la regla y ejercicios de escucha (25 min)</li>
+<li><b>Situaciones</b> · eres guía y un vídeo de TikTok te complica el día (15 min)</li>
+<li><b>Terminamos</b> · la misma frase del principio (3 min)</li>
+</ol>
+<p class="mute" id="avisoEnvio" hidden>Tus grabaciones llegan solas a tu profesor.</p>
+</div>
+
+<div class="card"><h3>Lee esta frase en voz alta y grábala</h3>
+<p class="leer" id="fraseControl">Prefiero que el grupo no pierda tiempo: el recorrido empieza a las tres, en la puerta roja del barrio antiguo.</p>
+<div data-rec="antes"></div>
+</div>
+
+<div class="card"><h3>Rápido: ¿cómo se dice?</h3>
+<p>Mira el verbo y dilo en voz alta antes de que acabe la cuenta. Luego sale la respuesta.</p>
+<div class="flash"><div class="pide" id="fPide">Pulsa «Empezar»</div><div class="por" id="fPor"></div><div class="resp" id="fResp"></div></div>
+<div class="fila"><button class="main" id="fBtn">Empezar</button><span class="reloj" id="fReloj" aria-live="off"></span></div>
+</div>
+<div class="fila"><button class="main" data-ir="1">Siguiente: la erre</button></div>
+</section>
+
+<section hidden>
+<div class="card"><h3>Abre la página de la erre</h3>
+<p>Mira el vídeo, entiende la regla y practica. Tu profesor te dirá cuándo pasar a cada parte.</p>
+<p><a href="/actividades/erre" target="_blank" rel="noopener">¿Dónde está la R? (se abre en otra pestaña)</a></p>
+</div>
+<div class="card"><h3>Escucha</h3>
+<p>Ahora tu profesor comparte su pantalla con ejercicios de escucha: <i>pera</i> o <i>perra</i>, <i>caro</i> o <i>carro</i>… Solo tienes que escuchar y contestar.</p>
+</div>
+<div class="fila"><button class="main" data-ir="2">Siguiente: situaciones</button></div>
+</section>
+
+<section hidden>
+<div class="card"><h3>Eres guía</h3>
+<p>Un vídeo de TikTok ha llenado de gente uno de los sitios de tu ruta. Te sale una situación: tienes <b>unos segundos para pensar</b> y luego <b>hablas sin parar</b>. La grabación empieza y termina sola.</p>
+<p>Intenta usar las tres palabras de la tarjeta.</p>
+<div class="fila"><label for="tiempo">Tiempo para hablar</label><select id="tiempo"><option value="45">45 segundos</option><option value="60" selected>1 minuto</option><option value="90">1 minuto y medio</option></select></div>
+</div>
+<div class="card" id="tarjeta">
+<p class="mute" id="tNum">Pulsa «Nueva situación».</p>
+<p class="situ" id="tTexto"></p>
+<div id="tPal"></div>
+<div class="fila"><span class="fase" id="tFase" hidden></span><span class="reloj" id="tReloj"></span><span class="grabando" id="tRec" hidden>● Grabando</span></div>
+<div class="fila"><button class="main" id="tNueva">Nueva situación</button><button id="tEmpieza" hidden>Empezar</button><button id="tFin" hidden>He terminado</button></div>
+<p class="fb" id="tFb" aria-live="polite"></p>
+<div id="tAudio"></div>
+</div>
+<div class="card"><h3>Hechas</h3><div class="hechas" id="hechas"><span class="mute">Todavía ninguna.</span></div></div>
+<div class="fila"><button class="main" data-ir="3">Siguiente: terminamos</button></div>
+</section>
+
+<section hidden>
+<div class="card"><h3>La misma frase, otra vez</h3>
+<p class="leer" id="fraseControl2"></p>
+<div data-rec="despues"></div>
+</div>
+<div class="card" id="compara" hidden><h3>Compara</h3>
+<p>Escucha la del principio y la de ahora. ¿Suenan distintas las erres?</p>
+<p class="mute">Al principio:</p><audio controls id="audioAntes"></audio>
+<p class="mute">Ahora:</p><audio controls id="audioDespues"></audio>
+</div>
+<div class="card"><h3>Para casa</h3>
+<p>Vuelve a la <a href="/actividades/erre" target="_blank" rel="noopener">página de la erre</a> y haz las fases 3 y 4. En la próxima clase leemos un artículo sobre el efecto de TikTok en el turismo.</p>
+</div>
+</section>
+
+</main>
+<footer>hispaprofe</footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const mezcla=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const secs=$$('main>section'),tabs=$$('#nav button');
+function ir(i){secs.forEach((s,j)=>s.hidden=j!==i);tabs.forEach((b,j)=>b.setAttribute('aria-selected',j===i));scrollTo({top:0})}
+tabs.forEach((b,i)=>b.onclick=()=>ir(i));$$('[data-ir]').forEach(b=>b.onclick=()=>ir(+b.dataset.ir));
+$('#fraseControl2').textContent=$('#fraseControl').textContent;
+
+/* envío: solo con el enlace de la clase (#clase=código) */
+const codigo=new URLSearchParams(location.hash.slice(1)).get('clase')||'';
+if(codigo)$('#avisoEnvio').hidden=false;
+const mensaje=e=>e instanceof TypeError?'No hay conexión. Vuelve a intentarlo.':e.message;
+async function enviar(pieza,blob){const tipoMime=blob.type.split(';')[0];
+ const p=await fetch('/actividades/turismo-viral/permiso',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codigo,pieza,tipoMime,bytes:blob.size})});
+ const d=await p.json().catch(()=>({}));if(!p.ok)throw new Error(d.error||'No se pudo enviar.');
+ const s=await fetch(d.url,{method:'PUT',headers:{'Content-Type':tipoMime},body:blob});if(!s.ok)throw new Error('La subida se ha cortado. Vuelve a intentarlo.')}
+const pendientes=new Set();
+addEventListener('beforeunload',e=>{if(pendientes.size)e.preventDefault()});
+/* muestra el audio y lo envía solo; si falla, deja reintentar y descargar */
+function entrega(caja,pieza,blob,nombre){caja.replaceChildren();const au=el('audio');au.controls=true;au.src=URL.createObjectURL(blob);
+ const fb=el('p','fb'),f=el('div','fila'),dl=el('a','','Descargar'),re=el('button','','Enviar otra vez');re.hidden=true;dl.href=au.src;dl.download=`${nombre}.${/mp4/.test(blob.type)?'m4a':'webm'}`;f.append(dl,re);caja.append(au,f,fb);
+ if(!codigo){fb.className='fb ok';fb.textContent='El audio se queda en tu navegador. Descárgalo si quieres guardarlo.';return au}
+ const va=async()=>{pendientes.add(pieza);re.hidden=true;fb.className='fb ok';fb.textContent='Enviando a tu profesor…';
+  try{await enviar(pieza,blob);pendientes.delete(pieza);fb.textContent='Enviado a tu profesor.'}catch(x){fb.className='fb';fb.textContent=mensaje(x);re.hidden=false}};
+ re.onclick=va;va();return au}
+
+/* grabadora sencilla: frase inicial y final */
+let ocupado=false;const audios={};
+async function micro(){return navigator.mediaDevices.getUserMedia({audio:true})}
+function grabadora(stream){const r=new MediaRecorder(stream),t=[];r.ondataavailable=e=>t.push(e.data);
+ const listo=new Promise(ok=>r.onstop=()=>{stream.getTracks().forEach(x=>x.stop());ok(new Blob(t,{type:r.mimeType}))});r.start();return{r,listo}}
+$$('[data-rec]').forEach(c=>{const k=c.dataset.rec,b=el('button','main','Grabar'),fb=el('p','fb'),caja=el('div');const f=el('div','fila');f.append(b);c.append(f,fb,caja);let g=null;
+ b.onclick=async()=>{if(g){g.r.stop();return}if(ocupado){fb.textContent='Ya hay otra grabación en marcha.';return}
+  fb.textContent='';try{ocupado=true;g=grabadora(await micro());b.textContent='Parar';const blob=await g.listo;g=null;ocupado=false;b.textContent='Grabar otra vez';
+   const au=entrega(caja,k,blob,`frase-${k}`);audios[k]=au.src;if(audios.antes&&audios.despues){$('#audioAntes').src=audios.antes;$('#audioDespues').src=audios.despues;$('#compara').hidden=false}}
+  catch{g=null;ocupado=false;fb.textContent='No puedo usar el micrófono. Permítelo en el navegador y vuelve a pulsar «Grabar».'}}});
+
+/* repaso rápido: e→ie solo cuando la sílaba lleva el acento */
+const V=[['perder','yo, ahora','pierdo','La e lleva el acento: se abre en ie.'],['preferir','yo, ahora','prefiero','Pre-FIE-ro: ie, nunca «ei».'],['cerrar','el museo, ahora','cierra','Erre fuerte y además ie.'],['querer','nosotros, ahora','queremos','Trampa: el acento va en «re», así que no cambia.'],['perder','espero que el grupo no…','pierda','Subjuntivo, y la e acentuada se abre: pierda.'],['recomendar','yo, ahora','recomiendo','Erre inicial fuerte y ie.'],['empezar','la visita, ahora','empieza','Em-PIE-za.'],['preferir','vosotros, ahora','preferís','Trampa: el acento va en «rís», así que no cambia.'],['sentir','lo… mucho (yo)','siento','Lo siento: ie.'],['tener','ella, ahora','tiene','Tie-ne: ie.']];
+let fl=[],ft=0;
+function flash(){clearInterval(ft);if(!fl.length)fl=mezcla(V);const[v,p,r,x]=fl.pop();$('#fPide').textContent=v;$('#fPor').textContent=p;$('#fResp').textContent='';$('#fBtn').textContent='Siguiente';
+ const fin=Date.now()+5000;const t=()=>{const s=Math.ceil((fin-Date.now())/1000);if(s>0){$('#fReloj').textContent=s;return}clearInterval(ft);$('#fReloj').textContent='';$('#fResp').textContent=r;$('#fPor').textContent=x};ft=setInterval(t,200);t()}
+$('#fBtn').onclick=flash;
+
+/* situaciones con tiempo */
+const S={s1:['Un cliente quiere ir sí o sí al mirador que vio en TikTok, pero hoy está cerrado por obras. Convéncelo de otra opción.',['cerrado','recomiendo','rápido']],
+s2:['Una pareja quiere parar veinte minutos en la calle de colores que se hizo viral, para hacer fotos. El resto del grupo tiene prisa.',['prefiero','recorrido','retraso']],
+s3:['Un vecino se acerca enfadado a tu grupo: dice que el barrio ya no es para la gente que vive en él. Respóndele con respeto.',['ruido','barrio','entiendo']],
+s4:['Una influencer de tu grupo graba vídeos sin parar y no deja ver los cuadros a los demás. Habla con ella.',['grabar','respeto','quiero']],
+s5:['Un cliente quiere comer en el restaurante viral de la ciudad, con dos horas de cola. Propón otro sitio y explica por qué.',['restaurante','pierda','terraza']],
+s6:['La agencia cambia la ruta: mañana visitáis un barrio tranquilo en vez de los sitios famosos. Explícaselo al grupo.',['ruta','tranquilo','empieza']],
+s7:['En Roma hay una multitud delante de la Fontana de Trevi y un cliente quiere tirar una moneda ahora mismo. Explícale qué vais a hacer.',['Roma','tirar','tiempo']],
+s8:['Un cliente dice que va a poner una mala reseña porque no lo llevaste al sitio de TikTok. Defiende tu trabajo con calma.',['error','correcto','siento']],
+s9:['En Montmartre, una clienta te pregunta si de verdad merece la pena subir con tanta gente. Dale tu opinión de guía.',['arriba','merece','prefiero']]};
+const PIENSA=20;let mazo=[],actual=null,reloj=0,gS=null,fase='';
+const hechas=new Set();
+function pintaHechas(){const h=$('#hechas');h.replaceChildren(...[...hechas].map(k=>el('span','hecha',`${k.slice(1)} ✓`)))}
+function para(){clearInterval(reloj);reloj=0;$('#tReloj').textContent='';$('#tFase').hidden=true;$('#tRec').hidden=true;$('#tFin').hidden=true}
+function cuenta(seg,alAcabar){const fin=Date.now()+seg*1000;const t=()=>{const s=Math.max(0,Math.ceil((fin-Date.now())/1000));$('#tReloj').textContent=`${s/60|0}:${String(s%60).padStart(2,'0')}`;if(!s){clearInterval(reloj);reloj=0;alAcabar()}};clearInterval(reloj);reloj=setInterval(t,250);t()}
+$('#tNueva').onclick=()=>{if(fase)return;if(!mazo.length)mazo=mezcla(Object.keys(S).filter(k=>k!==actual));actual=mazo.pop();const[x,p]=S[actual];
+ $('#tNum').textContent=`Situación ${actual.slice(1)}`;$('#tTexto').textContent=x;$('#tPal').replaceChildren(...p.map(w=>el('span','chip',w)));$('#tFb').textContent='';$('#tAudio').replaceChildren();$('#tEmpieza').hidden=false;$('#tEmpieza').textContent='Empezar'};
+$('#tEmpieza').onclick=async()=>{if(fase)return;if(ocupado){$('#tFb').textContent='Para primero la otra grabación.';return}
+ let st;try{st=await micro()}catch{$('#tFb').textContent='No puedo usar el micrófono. Permítelo en el navegador y vuelve a pulsar «Empezar».';return}
+ ocupado=true;fase='piensa';$('#tEmpieza').hidden=true;$('#tNueva').disabled=true;$('#tFb').textContent='';$('#tAudio').replaceChildren();
+ const f=$('#tFase');f.hidden=false;f.className='fase piensa';f.textContent='Piensa';
+ cuenta(PIENSA,()=>{fase='habla';f.className='fase habla';f.textContent='¡Habla!';$('#tRec').hidden=false;$('#tFin').hidden=false;gS=grabadora(st);cuenta(+$('#tiempo').value,()=>gS.r.stop());
+  const k=actual;gS.listo.then(blob=>{para();gS=null;fase='';ocupado=false;$('#tNueva').disabled=false;$('#tNueva').textContent='Otra situación';$('#tEmpieza').hidden=false;$('#tEmpieza').textContent='Repetir esta';hechas.add(k);pintaHechas();entrega($('#tAudio'),k,blob,`situacion-${k.slice(1)}`)})})};
+$('#tFin').onclick=()=>{if(gS)gS.r.stop()};
+</script>
+</body>
+</html>
