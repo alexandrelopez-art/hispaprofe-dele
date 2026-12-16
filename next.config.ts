@@ -19,6 +19,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/actividades/gustar", destination: "/actividades/gustar.html" },
       { source: "/actividades/louvre", destination: "/actividades/louvre.html" },
+      { source: "/actividades/erre", destination: "/actividades/erre.html" },
     ];
   },
 };

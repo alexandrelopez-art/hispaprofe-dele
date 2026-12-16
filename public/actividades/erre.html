@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>¿Dónde está la R?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: profesor cercano y claro; sirve a un collège (A1-A2) y a una adulta B2.
+   IDEA: dos colores para dos erres, los mismos del vídeo: azul suave, rojo fuerte. */
+:root{--bg:#f4f9fc;--ink:#143a4f;--mute:#4f6f81;--card:#fff;--line:#c9ebfc;--sky:#0878b8;--sky-bg:#eaf7fe;--coral:#c93f58;--coral-bg:#fdeaef;--lila:#6a5ad8;--lila-bg:#ece5ff;--ok:#0f7569;--ok-bg:#e4f5ef}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.55 Nunito,system-ui,sans-serif}
+main{max-width:780px;margin:0 auto;padding:28px 18px 35vh}
+h1{font-size:2.1rem;margin:0 0 4px;line-height:1.15}h2{font-size:1.4rem;margin:0 0 12px}h3{font-size:1.05rem;margin:0 0 8px}
+p{margin:0 0 10px}.mute{color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 16px}
+button{font:inherit;font-weight:700;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 16px;cursor:pointer;min-height:44px}
+button:hover:not(:disabled){border-color:var(--sky)}button:focus-visible{outline:3px solid var(--lila);outline-offset:2px}
+button.main{background:var(--sky);border-color:var(--sky);color:#fff}
+button:disabled{cursor:default}
+button.mal{background:var(--coral-bg);border-color:var(--coral);opacity:.75}
+button.bien{background:var(--ok-bg);border-color:var(--ok)}
+.fases{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.fases button[aria-current]{background:var(--sky);border-color:var(--sky);color:#fff}
+.fases span{font-weight:400;opacity:.8}
+section[hidden]{display:none}
+.video{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--sky-bg);display:grid;place-items:center;text-align:center;padding:20px}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.suave{color:var(--sky);font-weight:800}.fuerte{color:var(--coral);font-weight:800}
+.grupos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.grupo{border-radius:12px;padding:12px 16px;font-size:1.3rem}.grupo b{display:block;font-size:.95rem;margin-bottom:6px}
+.ga{background:var(--sky-bg)}.gb{background:var(--coral-bg)}
+.ops{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.ops.col{flex-direction:column;align-items:stretch}.ops.col button{text-align:left}
+.fb{min-height:1.5em;border-radius:10px;padding:0}
+.fb:not(:empty){padding:8px 12px;background:var(--coral-bg)}.fb.ok:not(:empty){background:var(--ok-bg)}
+.item{padding:14px 0;border-top:1px solid var(--line)}.item:first-child{border-top:0}
+.palabra{font-size:1.7rem;font-weight:800;letter-spacing:.02em}
+.palabra u{text-decoration:none;border-bottom:4px solid var(--lila);padding:0 1px}
+.frase{font-size:1.35rem;font-weight:600}
+.hueco{display:inline-block;min-width:4.5em;border-bottom:3px solid var(--sky);text-align:center;color:var(--sky)}
+.regla{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.regla>div{border-radius:12px;padding:14px 16px}.regla ul{margin:6px 0 0;padding-left:20px}
+.puente{border-left:6px solid var(--lila)}
+.cuenta{font-weight:700;color:var(--mute)}
+.di{font-size:1.4rem;font-weight:600;line-height:1.7;margin:0 0 12px}
+.leyenda{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.rec{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+.rec audio{width:100%;max-width:420px}
+.punto{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--coral);margin-right:6px;animation:p 1s infinite}
+@keyframes p{50%{opacity:.25}}
+.sig{margin-top:6px}
+@media(max-width:560px){.grupos,.regla{grid-template-columns:1fr}h1{font-size:1.7rem}}
+@media(prefers-reduced-motion:reduce){.punto{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>¿Dónde está la R?</h1>
+<p class="mute">En español hay dos erres: una <span class="suave">suave</span> y una <span class="fuerte">fuerte</span>. Las dos se hacen con la punta de la lengua.</p>
+<nav class="fases" aria-label="Fases"></nav>
+
+<section data-fase="1. Mira">
+<div class="card"><h2>Mira el vídeo</h2><div class="video" id="video"></div></div>
+<div class="card"><h2>Dos grupos de palabras</h2><p>Lee las palabras en voz alta. Las del grupo A tienen una <span class="suave">r suave</span>; las del grupo B, una <span class="fuerte">r fuerte</span>.</p>
+<div class="grupos"><div class="grupo ga"><b>Grupo A · suave</b>pero · caro · hora · María · tres</div><div class="grupo gb"><b>Grupo B · fuerte</b>perro · carro · rojo · Roma · Enrique</div></div>
+<h3>¿Cuándo es fuerte la r? Fíjate en el grupo B.</h3><div class="ops col" id="descubre"></div><p class="fb" id="descubreFb" aria-live="polite"></p></div>
+</section>
+
+<section data-fase="2. Entiende" hidden>
+<div class="card"><h2>La regla</h2>
+<div class="regla"><div class="ga"><h3 class="suave">R suave [ɾ]</h3><p>La punta de la lengua toca <b>una vez</b>, muy rápido, detrás de los dientes de arriba.</p><ul><li>Una sola <b>r</b> entre vocales: pe<b>r</b>o, ca<b>r</b>o</li><li>Detrás de otra consonante en la misma sílaba: t<b>r</b>es, g<b>r</b>ande</li><li>Al final de la sílaba: ma<b>r</b>, come<b>r</b>, pue<b>r</b>ta</li></ul></div>
+<div class="gb"><h3 class="fuerte">R fuerte [r]</h3><p>La punta de la lengua toca <b>varias veces</b>: vibra.</p><ul><li>Siempre con <b>rr</b>: pe<b>rr</b>o, ca<b>rr</b>o</li><li>Al principio de la palabra: <b>r</b>ojo, <b>R</b>oma</li><li>Después de <b>n</b>, <b>l</b> o <b>s</b>: En<b>r</b>ique, al<b>r</b>ededor, Is<b>r</b>ael</li></ul></div></div></div>
+<div class="card puente"><h3>Si hablas francés o portugués</h3><p>La r francesa (<i>Paris, rouge</i>) y la r fuerte de Brasil (<i>Rio, carro</i>) se hacen en la <b>garganta</b>. En español, <b>nunca</b>: la lengua sube delante, detrás de los dientes.</p><p><b>Si hablas italiano, ya sabes hacerla:</b> <i>Roma, terra, carro</i> suenan casi igual en español.</p></div>
+<div class="card"><h3>Dos trucos</h3><ol><li><b>Para la suave:</b> di «pada, pada, pada» muy rápido. Esa <i>d</i> rápida es casi una r suave: «para».</li><li><b>Para la fuerte:</b> pon la lengua en la posición de la <i>d</i> y sopla, como un motor: «trrrr». Después, «t-rrrojo».</li></ol></div>
+</section>
+
+<section data-fase="3. Practica" hidden>
+<div class="card"><h2>¿Suave o fuerte?</h2><p>Mira la r <u style="text-decoration:none;border-bottom:4px solid var(--lila)">subrayada</u>. ¿Cómo suena? <span class="cuenta" id="sfN"></span></p><div id="sf"></div></div>
+<div class="card"><h2>¿Qué palabra es?</h2><p>Una r más o una r menos cambia el sentido. Elige la palabra de cada frase y dila en voz alta. <span class="cuenta" id="pmN"></span></p><div id="pm"></div></div>
+</section>
+
+<section data-fase="4. Dilo" hidden>
+<div class="card"><h2>Grábate</h2><p>Elige una frase, grábala y escúchate. ¿Vibra la lengua en las rojas? ¿Toca solo una vez en las azules?</p>
+<div class="leyenda"><span class="suave">● r suave</span><span class="fuerte">● r fuerte</span></div>
+<p class="di" id="frase"></p>
+<div class="ops"><button id="otra">Otra frase</button></div>
+<div class="rec"><button class="main" id="grabar">Grabar</button><span id="estado" class="mute" aria-live="polite"></span></div>
+<div class="rec" id="oir" hidden></div>
+<p class="mute">Tu grabación no sale de este dispositivo: nadie más la oye.</p></div>
+</section>
+</main>
+<script>
+/* Pon aquí el identificador del vídeo de YouTube (lo que va detrás de «v=» o de «youtu.be/»). */
+const VIDEO='';
+
+const $=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const mezcla=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* fases */
+const secs=[...document.querySelectorAll('section')],nav=$('.fases');
+const ir=i=>{secs.forEach((s,k)=>s.hidden=k!==i);[...nav.children].forEach((b,k)=>k===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));scrollTo({top:0})};
+secs.forEach((s,i)=>{const b=el('button','',s.dataset.fase);b.onclick=()=>ir(i);nav.append(b);
+ if(i<secs.length-1){const n=el('button','main sig',`Siguiente: ${secs[i+1].dataset.fase.replace(/^\d+\. /,'')}`);n.onclick=()=>ir(i+1);s.append(n)}});
+ir(0);
+
+/* vídeo: versión sin cookies de YouTube */
+if(VIDEO){const f=el('iframe');f.src=`https://www.youtube-nocookie.com/embed/${VIDEO}?rel=0`;f.title='¿Dónde está la R? Vídeo';f.allow='encrypted-media; picture-in-picture; fullscreen';f.loading='lazy';$('#video').append(f)}
+else $('#video').append(el('p','mute','El vídeo llegará pronto. Mientras tanto, mira las palabras de abajo.'));
+
+/* fase 1: descubrir */
+(()=>{const ops=[['Cuando hay rr, cuando la palabra empieza por r o cuando va después de n.',''],
+ ['Cuando la palabra es larga.','No: «María» es larga y su r es suave; «rojo» es corta y su r es fuerte.'],
+ ['Cuando la r va antes de una vocal.','No: en «pero» y «caro» también va antes de una vocal, y son suaves. Mira qué hay justo antes de la r.'],
+ ['Cuando la palabra es un nombre propio.','No del todo: «María» es un nombre y su r es suave. Busca otra pista en las letras.']];
+ const fb=$('#descubreFb');mezcla(ops).forEach(([t,mal])=>{const b=el('button','',t);b.onclick=()=>{if(!mal){b.classList.add('bien');document.querySelectorAll('#descubre button').forEach(x=>x.disabled=true);fb.className='fb ok';fb.textContent='¡Eso es! En «perro» y «carro» hay rr; «rojo» y «Roma» empiezan por r; en «Enrique», la r va después de n. En la fase 2 tienes la regla completa.'}else{b.disabled=true;b.classList.add('mal');fb.className='fb';fb.textContent=mal}};$('#descubre').append(b)})})();
+
+/* fase 3a: suave o fuerte. [palabra, posición de la r que se mira, fuerte?, explicación] */
+const SF=[['ratón',0,1,'Empieza por r: fuerte.'],['tren',1,0,'Va detrás de t en la misma sílaba (tren): suave.'],['honra',3,1,'Va después de n: fuerte.'],
+ ['cara',2,0,'Una sola r entre vocales: suave.'],['barrio',2,1,'Con rr siempre es fuerte.'],['Israel',2,1,'Va después de s: fuerte.'],
+ ['comer',4,0,'Al final de la palabra: suave.'],['color',4,0,'Al final de la palabra: suave.'],['radio',0,1,'Empieza por r: fuerte. ¡Ojo! En francés es de garganta; en español, punta de la lengua.'],
+ ['puerta',3,0,'Al final de la sílaba (puer-ta): suave.'],['alrededor',2,1,'Va después de l: fuerte. La última r de «alrededor» es suave: va al final.'],['primo',1,0,'Va detrás de p en la misma sílaba (pri-mo): suave.']];
+(()=>{let n=0;const cuenta=()=>$('#sfN').textContent=`${n} de ${SF.length}`;cuenta();
+ mezcla(SF).forEach(([w,i,f,exp])=>{const d=el('div','item'),p=el('p','palabra'),o=el('div','ops'),fb=el('p','fb');fb.setAttribute('aria-live','polite');
+  p.append(w.slice(0,i),el('u','',w[i]),w.slice(i+1));
+  [['Suave',0],['Fuerte',1]].forEach(([t,v])=>{const b=el('button','',t);b.onclick=()=>{
+   if(v===f){b.classList.add('bien');o.querySelectorAll('button').forEach(x=>x.disabled=true);p.querySelector('u').className=f?'fuerte':'suave';fb.className='fb ok';fb.textContent=exp;n++;cuenta()}
+   else{b.disabled=true;b.classList.add('mal');fb.className='fb';fb.textContent=f?'No. Mira la letra que va justo antes de la r, o si la r empieza la palabra.':'No. Mira la letra de antes: una sola r entre vocales, detrás de t, p, b… o al final, es suave.'}};o.append(b)});
+  d.append(p,o,fb);$('#sf').append(d)})})();
+
+/* fase 3b: pares. [frase, correcta, otra, por qué la otra no] */
+const PM=[['Mi ___ se llama Toby y le encanta correr.','perro','pero','«Pero» une dos ideas: «quiero, pero no puedo». Toby es un animal.'],
+ ['Quiero ir al cine, ___ no tengo dinero.','pero','perro','Aquí une dos ideas opuestas: necesitas «pero», con r suave.'],
+ ['Este bolso cuesta 300 euros: es muy ___.','caro','carro','Un «carro» tiene ruedas, como el del supermercado. Algo que cuesta mucho es «caro».'],
+ ['Pon la compra en el ___ del supermercado.','carro','caro','«Caro» habla del precio. Aquí hace falta el objeto con ruedas: «carro».'],
+ ['Saqué un ___ en el examen: no contesté nada.','cero','cerro','Un «cerro» es una montaña pequeña. La nota más baja es «cero».'],
+ ['Subimos al ___ para ver toda la ciudad.','cerro','cero','«Cero» es un número. Para subir y ver la ciudad, un «cerro».']];
+(()=>{let n=0;const cuenta=()=>$('#pmN').textContent=`${n} de ${PM.length}`;cuenta();
+ mezcla(PM).forEach(([f,ok,otra,por])=>{const d=el('div','item'),p=el('p','frase'),o=el('div','ops'),fb=el('p','fb'),[a,b]=f.split('___'),h=el('span','hueco','…');fb.setAttribute('aria-live','polite');p.append(a,h,b);
+  mezcla([ok,otra]).forEach(w=>{const bt=el('button','',w);bt.onclick=()=>{
+   if(w===ok){h.textContent=ok;h.className=/rr/.test(ok)?'fuerte':'suave';bt.remove();o.querySelectorAll('button').forEach(x=>x.disabled=true);fb.className='fb ok';fb.textContent=`Sí: «${ok}», con r ${/rr/.test(ok)?'fuerte':'suave'}. Ahora di la frase en voz alta.`;n++;cuenta()}
+   else{bt.disabled=true;bt.classList.add('mal');fb.className='fb';fb.textContent=por}};o.append(bt)});
+  d.append(p,o,fb);$('#pm').append(d)})})();
+
+/* fase 4: grabarse. En las frases, [..] = r fuerte y {..} = r suave; se pintan de color. */
+const FRASES=['El pe[rr]o de [R]osa co[rr]e po{r} el ba[rr]io.','Pe{r}o el ca[rr]o es muy ca{r}o.','En[r]ique tiene t{r}es he{r}manos en [R]oma.','E[rr]e con e[rr]e, ciga[rr]o; e[rr]e con e[rr]e, ba[rr]il.','[R]ápido [r]uedan los ca[rr]os ca{r}gados de azúca{r} del fe[rr]oca[rr]il.','Quie{r}o una pue{r}ta [r]oja pa{r}a mi ca[rr]o.'];
+const pinta=t=>{const p=$('#frase');p.textContent='';t.split(/(\[[^\]]+\]|\{[^}]+\})/).forEach(x=>{if(!x)return;if(x[0]==='[')p.append(el('span','fuerte',x.slice(1,-1)));else if(x[0]==='{')p.append(el('span','suave',x.slice(1,-1)));else p.append(x)})};
+let fi=-1;const otra=()=>{fi=(fi+1)%FRASES.length;pinta(FRASES[fi])};$('#otra').onclick=otra;otra();
+let rec,trozos=[];
+$('#grabar').onclick=async()=>{const b=$('#grabar'),st=$('#estado');
+ if(rec&&rec.state==='recording'){rec.stop();return}
+ try{const s=await navigator.mediaDevices.getUserMedia({audio:true});trozos=[];rec=new MediaRecorder(s);
+  rec.ondataavailable=e=>trozos.push(e.data);
+  rec.onstop=()=>{s.getTracks().forEach(t=>t.stop());const a=el('audio');a.controls=true;a.src=URL.createObjectURL(new Blob(trozos,{type:rec.mimeType}));const o=$('#oir');o.replaceChildren(a);o.hidden=false;b.textContent='Grabar otra vez';st.textContent='Escúchate.'};
+  rec.start();b.textContent='Parar';st.replaceChildren(el('span','punto'),'Grabando…')}
+ catch{st.textContent='No hay acceso al micrófono. Permítelo en el navegador y vuelve a probar.'}};
+</script>
+</body>
+</html>
